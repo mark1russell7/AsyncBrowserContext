@@ -44,7 +44,8 @@ name: Release
 on:
   push:
     branches: [main]
-    paths: ["package.json", "packages/*/package.json"]
+    # .changeset/*.md: the merge of a changeset opens or updates the version pull request
+    paths: ["package.json", "packages/*/package.json", ".changeset/*.md"]
   workflow_dispatch:
 
 permissions: {}
@@ -67,9 +68,28 @@ jobs:
     permissions:
       contents: read
 
+  # Changesets wait: open or update the pull request "Version the packages", and publish nothing. The
+  # merge of that pull request removes the changesets, so the run of the merge publishes.
+  version:
+    name: Version pull request
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.build.outputs.mode == 'version' }}
+    uses: mark1russell7/template/.github/workflows/reusable-release-version.yml@27910b1fe5fe4a5f47f5ba86642b345d2e35872a # main
+    permissions:
+      # The branch changeset-release/main and the pull request
+      contents: write
+      pull-requests: write
+    # The version App: its push of the version pull request starts the checks with no approval. With no
+    # variable, app-id is empty, and the job uses the workflow token.
+    with:
+      app-id: ${{ vars.VERSION_PR_APP_ID }}
+    secrets:
+      app-key: ${{ secrets.VERSION_PR_APP_KEY }}
+
   publish:
     name: Publish to npm
     needs: build
+    if: ${{ success() && needs.build.outputs.mode != 'version' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -88,7 +108,7 @@ jobs:
     name: Git tag and GitHub release
     needs: [build, publish]
     # Also after a failed publish: each version that it published before the failure gets its tag.
-    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.build.outputs.mode != 'version' }}
     uses: mark1russell7/template/.github/workflows/reusable-release-tag.yml@27910b1fe5fe4a5f47f5ba86642b345d2e35872a # main
     permissions:
       contents: write
