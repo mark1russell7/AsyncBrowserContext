@@ -34,7 +34,7 @@ importers:
         version: 3.1.0
       '@mark1russell7/conventions':
         specifier: ^0.59.0
-        version: 0.59.0
+        version: 0.59.1
       '@mark1russell7/rigor-generators':
         specifier: ^0.2.0
         version: 0.2.9
@@ -91,7 +91,7 @@ importers:
         version: 5.3.0
       '@mark1russell7/quantity':
         specifier: ^0.5.0
-        version: 0.5.2(zod@4.6.7)
+        version: 0.5.3(zod@4.6.7)
       '@mark1russell7/site-pages':
         specifier: ^0.8.0
         version: 0.8.10
@@ -879,13 +879,13 @@ packages:
     resolution: {integrity: sha512-gUZF7TJ4cQRvh4V3jQNSIzRNzMpGcI8u9MdfGbrR7rE7pkiOB+xbM45b3EWwK0YXu2FQpDEHUx/JjIQIMDOIXg==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/conventions@0.59.0':
-    resolution: {integrity: sha512-LYn7CDE8P0mMyrc+sx1gnTiHKEdOCLcSrQ7YjfILhaltlZeZflDCazjgX2y9WrtruftRK3EUdqtfNgbJCN/uoQ==}
+  '@mark1russell7/conventions@0.59.1':
+    resolution: {integrity: sha512-iNNpqyQ8+53S7ojHRAqxJxPC+WFiKNG1t5Rdq2b+LnFwJ9ZkFR/5+OTaAnsEXB3mdf2x3q28wnZeZLzCGy67+A==}
     engines: {node: '>=22'}
     hasBin: true
 
-  '@mark1russell7/quantity@0.5.2':
-    resolution: {integrity: sha512-m/dDRjpeStNdFY9nttGTI3SF6hPI6iS5HYiC87AYmBZDMeKlKoWIJNAqMLIWz+KXmDtB4FAzRSgctRtgI7dZRQ==}
+  '@mark1russell7/quantity@0.5.3':
+    resolution: {integrity: sha512-7Ta0M9qnmKPqweZpSWIA6gkBPiiN9iPCqyNlvIr8RYN1I7+XuoVyaUBJp2SOCcnCfiNNnp6gumKQMUkaz0N7mw==}
     engines: {node: '>=22.19'}
     peerDependencies:
       zod: ^4.1.0
@@ -3792,13 +3792,13 @@ snapshots:
 
   '@mark1russell7/code-shape@0.0.2': {}
 
-  '@mark1russell7/conventions@0.59.0':
+  '@mark1russell7/conventions@0.59.1':
     dependencies:
       '@mark1russell7/code-shape': 0.0.2
       '@mark1russell7/text': 0.0.28
       yaml: 2.9.1
 
-  '@mark1russell7/quantity@0.5.2(zod@4.6.7)':
+  '@mark1russell7/quantity@0.5.3(zod@4.6.7)':
     dependencies:
       '@mark1russell7/rational': 0.1.2
     optionalDependencies:
