@@ -34,7 +34,7 @@ importers:
         version: 3.1.0
       '@mark1russell7/conventions':
         specifier: ^0.59.0
-        version: 0.59.1
+        version: 0.59.2
       '@mark1russell7/rigor-generators':
         specifier: ^0.2.0
         version: 0.2.9
@@ -879,8 +879,8 @@ packages:
     resolution: {integrity: sha512-gUZF7TJ4cQRvh4V3jQNSIzRNzMpGcI8u9MdfGbrR7rE7pkiOB+xbM45b3EWwK0YXu2FQpDEHUx/JjIQIMDOIXg==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/conventions@0.59.1':
-    resolution: {integrity: sha512-iNNpqyQ8+53S7ojHRAqxJxPC+WFiKNG1t5Rdq2b+LnFwJ9ZkFR/5+OTaAnsEXB3mdf2x3q28wnZeZLzCGy67+A==}
+  '@mark1russell7/conventions@0.59.2':
+    resolution: {integrity: sha512-bifsEeUIL6bCoVywwT7Nkfu1fd6iX9/F+xMNqPdDh+w32CqJG/hXO40n6yUA+2PjMV5rUpoYw65mDsbtHdJDJw==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -3792,7 +3792,7 @@ snapshots:
 
   '@mark1russell7/code-shape@0.0.2': {}
 
-  '@mark1russell7/conventions@0.59.1':
+  '@mark1russell7/conventions@0.59.2':
     dependencies:
       '@mark1russell7/code-shape': 0.0.2
       '@mark1russell7/text': 0.0.28

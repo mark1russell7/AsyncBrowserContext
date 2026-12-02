@@ -182,12 +182,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: mark1russell7/template/.github/actions/release-check@b9a3306274be6ddb52a682c7ddad376e0c813d4b # main
+      - uses: mark1russell7/template/.github/actions/release-check@edc6eea6f13c3453d052849166b4b4398a168853 # main
 
   # The site of .github/site.json: the build, the site check and the probe, with no deploy (CI.md of the
   # template, "The site config"). The Pages workflow deploys the same site from main.
   site-check:
-    uses: mark1russell7/template/.github/workflows/reusable-pages-check.yml@b9a3306274be6ddb52a682c7ddad376e0c813d4b # main
+    uses: mark1russell7/template/.github/workflows/reusable-pages-check.yml@edc6eea6f13c3453d052849166b4b4398a168853 # main
     permissions:
       contents: read
     with:
@@ -203,7 +203,7 @@ jobs:
     timeout-minutes: 2
     permissions: {}
     steps:
-      - uses: mark1russell7/template/.github/actions/gate-summary@b9a3306274be6ddb52a682c7ddad376e0c813d4b # main
+      - uses: mark1russell7/template/.github/actions/gate-summary@edc6eea6f13c3453d052849166b4b4398a168853 # main
         with:
           needs: ${{ toJSON(needs) }}
           # The jobs that their own if can skip. Each other job must pass.
