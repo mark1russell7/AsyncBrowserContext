@@ -64,7 +64,7 @@ jobs:
   build:
     name: Build and pack
     needs: verify
-    uses: mark1russell7/template/.github/workflows/reusable-release-build.yml@eef6e67354531cb0681f19e4fb1ab1d45cf6a544 # main
+    uses: mark1russell7/template/.github/workflows/reusable-release-build.yml@82167edb9b96ab54079fa06815a990c28ce77560 # main
     permissions:
       contents: read
 
@@ -73,8 +73,8 @@ jobs:
   version:
     name: Version pull request
     needs: build
-    if: ${{ !cancelled() && needs.build.result == 'success' && needs.build.outputs.mode == 'version' }}
-    uses: mark1russell7/template/.github/workflows/reusable-release-version.yml@eef6e67354531cb0681f19e4fb1ab1d45cf6a544 # main
+    if: ${{ !cancelled() && needs.build.result == 'success' && (needs.build.outputs.mode == 'version' || needs.build.outputs.drift != '') }}
+    uses: mark1russell7/template/.github/workflows/reusable-release-version.yml@82167edb9b96ab54079fa06815a990c28ce77560 # main
     permissions:
       # The branch changeset-release/main and the pull request
       contents: write
@@ -102,14 +102,14 @@ jobs:
       # this repository and release.yml. It downloads the artifact "release" and publishes each
       # version that npm does not have, with provenance (.github/actions/npm-publish of the template).
       - id: publish
-        uses: mark1russell7/template/.github/actions/npm-publish@eef6e67354531cb0681f19e4fb1ab1d45cf6a544 # main
+        uses: mark1russell7/template/.github/actions/npm-publish@82167edb9b96ab54079fa06815a990c28ce77560 # main
 
   tag:
     name: Git tag and GitHub release
     needs: [build, publish]
     # Also after a failed publish: each version that it published before the failure gets its tag.
     if: ${{ !cancelled() && needs.build.result == 'success' && needs.build.outputs.mode != 'version' }}
-    uses: mark1russell7/template/.github/workflows/reusable-release-tag.yml@eef6e67354531cb0681f19e4fb1ab1d45cf6a544 # main
+    uses: mark1russell7/template/.github/workflows/reusable-release-tag.yml@82167edb9b96ab54079fa06815a990c28ce77560 # main
     permissions:
       contents: write
     with:
