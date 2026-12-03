@@ -33,8 +33,8 @@ importers:
         specifier: ^3.1.0
         version: 3.1.0
       '@mark1russell7/conventions':
-        specifier: ^0.61.1
-        version: 0.61.1
+        specifier: ^0.62.3
+        version: 0.62.3
       '@mark1russell7/rigor-generators':
         specifier: ^0.2.0
         version: 0.2.10
@@ -94,7 +94,7 @@ importers:
         version: 0.5.3(zod@4.6.7)
       '@mark1russell7/site-pages':
         specifier: ^0.8.0
-        version: 0.8.13
+        version: 0.8.14
       '@observablehq/plot':
         specifier: ^0.6.17
         version: 0.6.19
@@ -879,8 +879,8 @@ packages:
     resolution: {integrity: sha512-gUZF7TJ4cQRvh4V3jQNSIzRNzMpGcI8u9MdfGbrR7rE7pkiOB+xbM45b3EWwK0YXu2FQpDEHUx/JjIQIMDOIXg==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/conventions@0.61.1':
-    resolution: {integrity: sha512-B8W9qFzJ3xHmTgpEwwI05AHahZirJFZ9ey78mED4Wvl3EuV49z9u6r/HiVXUdyD6pd+4HdCQZwtA0Ym3orkgwA==}
+  '@mark1russell7/conventions@0.62.3':
+    resolution: {integrity: sha512-DAC+cWqZ3PEOQnCLEEjSvWNV9bNJgg/2ZUreYPOpf5ar9kZxAIuQNVZRAHXHuqdmBUYpBDlqnfY1qBOXkgEVWg==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -909,13 +909,13 @@ packages:
     resolution: {integrity: sha512-0L075rT+toD6edxEwDdZHiFzHP4+dJrI64Pw5gh9V33VwCfNRUMQY90AooDpMgVcC9cuxHNXegDLSOYU9ZMIlA==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/site-pages@0.8.13':
-    resolution: {integrity: sha512-QGIaOFO6IdNde2X8/2FH4YAIwQLXqwqDkxxYGCMUdAIChjlFYoSdAyJuyO3L2C/v+hrLYqxrKo/CP324PdtY/Q==}
+  '@mark1russell7/site-pages@0.8.14':
+    resolution: {integrity: sha512-anPTKTWBR/jkgwkZnXGSEPkMyy+fEzKnridy4ztaRR4M2TOdFmpC35VZc4xQSVbVuFSjztDCkpt9HE7ltoevNw==}
     engines: {node: '>=22'}
     hasBin: true
 
-  '@mark1russell7/text@0.0.29':
-    resolution: {integrity: sha512-LM1uVuIOSrGd2oOOJ2gOMHNX5DbLc7PRqyH5eT93Na26thdNyTb7nQ3RhB6N0WuhcdmFDvlMGF2rDWQ/3uLowg==}
+  '@mark1russell7/text@0.0.30':
+    resolution: {integrity: sha512-QGryxFTutzBexpnOS/rZFs0fDpTH3XB+Vv+DbN6p87ftvnfNU4NZ/SPY0FXKUYRnoXtvq1mxgYiaCZ7faQaJgA==}
     engines: {node: '>=22.12'}
 
   '@mdx-js/mdx@3.1.1':
@@ -3792,10 +3792,10 @@ snapshots:
 
   '@mark1russell7/code-shape@0.0.2': {}
 
-  '@mark1russell7/conventions@0.61.1':
+  '@mark1russell7/conventions@0.62.3':
     dependencies:
       '@mark1russell7/code-shape': 0.0.2
-      '@mark1russell7/text': 0.0.29
+      '@mark1russell7/text': 0.0.30
       yaml: 2.9.1
 
   '@mark1russell7/quantity@0.5.3(zod@4.6.7)':
@@ -3814,11 +3814,11 @@ snapshots:
     dependencies:
       '@mark1russell7/rigor-generators': 0.1.18
 
-  '@mark1russell7/site-pages@0.8.13':
+  '@mark1russell7/site-pages@0.8.14':
     dependencies:
       '@mark1russell7/rigor-statistics': 0.2.4
 
-  '@mark1russell7/text@0.0.29': {}
+  '@mark1russell7/text@0.0.30': {}
 
   '@mdx-js/mdx@3.1.1':
     dependencies:
