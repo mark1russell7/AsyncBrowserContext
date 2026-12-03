@@ -1,5 +1,5 @@
 import { assertCallbackHook, type CallbackHook } from "./callback-hook.js";
-import { store, type HookEntry } from "./store.js";
+import { reportToHost, store, type HookEntry } from "./store.js";
 
 export type { CallbackHook } from "./callback-hook.js";
 
@@ -7,9 +7,9 @@ let warned = false;
 
 /**
  * Version 0.1 of the library has no callback hooks. If a copy of version 0.1 installed some
- * patches first, the callbacks of those patches do not start the hooks. The function tells
- * this one time on the console. The patches of version 0.2 start the hooks, and the patch of
- * `Function.prototype.toString` has no callbacks.
+ * patches first, the callbacks of those patches do not start the hooks. The function reports
+ * this one time to the host, as an error. The patches of version 0.2 start the hooks, and the
+ * patch of `Function.prototype.toString` has no callbacks.
  */
 function warnAboutOldPatches() : void {
     if (warned) {
@@ -18,7 +18,7 @@ function warnAboutOldPatches() : void {
     const without = [...(store.oldCopyPatches ?? [])].filter((name) => name !== "Function.prototype.toString");
     if (without.length > 0) {
         warned = true;
-        console.warn(`async-browser-context: an older copy of the library installed these patches, and their callbacks do not start the callback hooks: ${without.join(", ")}`);
+        reportToHost(new Error(`async-browser-context: an older copy of the library installed these patches, and their callbacks do not start the callback hooks: ${without.join(", ")}`));
     }
 }
 

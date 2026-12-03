@@ -192,9 +192,9 @@
   "conventions": {
     "rules": {
       "no-console": {
-        "baseline": 2,
-        "failFrom": "2027-01-20",
-        "reason": "The sources of async-browser-context had 2 console calls on 2026-11-25: a warning in src/core/hooks.ts and an error in src/core/store.ts. The count only gets lower. Each console call fails from 2027-01-20. A diagnostic of the library goes to a log record of @mark1russell7/otel-ts."
+        "baseline": 0,
+        "failFrom": "2026-12-03",
+        "reason": "The sources have no console calls. Each new call fails. An error of the library goes to the host through reportToHost in src/core/store.ts."
       },
       "no-local-paths": {
         "ignore": [

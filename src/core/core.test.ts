@@ -365,10 +365,10 @@ describe("callback hooks", () => {
         expect([many?.(1, 2), one?.(4)]).toEqual([3, 8]);
     });
 
-    it("gives an error of a hook to console.error when the host has no reportError", () => {
+    it("gives an error of a hook to process.emitWarning when the host has no reportError", () => {
         vi.stubGlobal("reportError", undefined);
         const errors : unknown[] = [];
-        const spy = vi.spyOn(console, "error").mockImplementation((error : unknown) => { errors.push(error); });
+        const spy = vi.spyOn(process, "emitWarning").mockImplementation((error : string | Error) => { errors.push(error); });
         const error = new Error("hook");
         const remove = addCallbackHook({ before() { throw error; } });
         try {
