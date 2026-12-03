@@ -222,15 +222,22 @@ export function findValue(frame : Frame, variable : object) : unknown {
     return ValueFrame.find(frame, variable);
 }
 
-/** This function gives the error of a hook to the host. A hook error does not stop the callback. */
-function reportHookError(error : unknown) : void {
+/**
+ * This function gives an error of the library to the host, and it does not throw. A browser gets the error through
+ * `reportError`, as an uncaught error of the page. Node.js gets it through `process.emitWarning`. With neither
+ * function, the error stops here. The library does not write to the console.
+ */
+export function reportToHost(error : unknown) : void {
     try {
-        const report = (globalThis as { reportError? : unknown }).reportError;
-        if (typeof report === "function") {
-            Reflect.apply(report, globalThis, [error]);
+        const host = globalThis as { reportError? : unknown; process? : { emitWarning? : unknown } };
+        if (typeof host.reportError === "function") {
+            Reflect.apply(host.reportError, globalThis, [error]);
             return;
         }
-        console.error(error);
+        const emitWarning = host.process?.emitWarning;
+        if (typeof emitWarning === "function") {
+            Reflect.apply(emitWarning, host.process, [error instanceof Error ? error : String(error)]);
+        }
     } catch {
         // The report itself failed. The callback must operate, so the error stops here.
     }
@@ -255,7 +262,8 @@ function callHooks(hooks : readonly HookEntry[], phase : "before" | "after", cal
                     Reflect.apply(method, hook, [callback, source]);
                 }
             } catch (error) {
-                reportHookError(error);
+                // A hook error does not stop the callback
+                reportToHost(error);
             }
             store.current = frame;
         }

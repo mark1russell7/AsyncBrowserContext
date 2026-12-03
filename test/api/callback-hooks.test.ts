@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { addCallbackHook, AsyncLocalStorage, Variable, type CallbackHook } from "async-browser-context";
 import { deferred, delay, inBrowser, preset, runtime } from "../helpers.js";
 
@@ -472,13 +472,12 @@ describe.skipIf(runtime !== "browser")("callback hooks (browser runtime)", () =>
         expect(afterSend).toBe(0);
     });
 
-    it("tells one time on the console when an older copy without hooks installed some patches", () => {
+    it("reports one time to the host when an older copy without hooks installed some patches", () => {
         const holder = globalThis as unknown as Record<symbol, unknown>;
         const store = holder[Symbol.for("async-browser-context/store/v1")] as { oldCopyPatches? : ReadonlySet<string> | undefined };
         const saved = store.oldCopyPatches;
         const warnings : unknown[] = [];
-        const nativeWarn = console.warn;
-        console.warn = (...args : unknown[]) => { warnings.push(args.join(" ")); };
+        vi.stubGlobal("reportError", (error : unknown) => { warnings.push(error instanceof Error ? error.message : error); });
         try {
             // Patches of version 0.2 and later start the hooks: no warning
             removers.push(addCallbackHook({}));
@@ -488,7 +487,7 @@ describe.skipIf(runtime !== "browser")("callback hooks (browser runtime)", () =>
             removers.push(addCallbackHook({}));
             removers.push(addCallbackHook({}));
         } finally {
-            console.warn = nativeWarn;
+            vi.unstubAllGlobals();
             store.oldCopyPatches = saved;
         }
         expect(warnings).toHaveLength(1);

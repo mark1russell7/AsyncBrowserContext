@@ -101,9 +101,9 @@ The store keeps the hooks in an array, and each change makes a new array. Each w
 
 The hooks get the generator function of an async function, because the coroutine starts it. Babel gives no name to this function. Thus, the preset records the name of each async function and each async generator before the async transform. It adds the name as the second argument of `coroutine` or `asyncGenerator`. The driver sets the name on the generator function when a hook operates for the first time.
 
-A hook error goes to `reportError()`, because a hook must not stop the callback. An error of a getter of a hook method, or of `reportError()` itself, also does not stop the callback. While a hook operates, callbacks do not start the hooks. A callback that a hook registers, for example a timer or an event listener, also does not start the hooks later. Thus, a hook cannot start itself again without end.
+A hook error goes to `reportError()`, because a hook must not stop the callback. With no `reportError()`, as in Node.js, it goes to `process.emitWarning()`. An error of a getter of a hook method, or of `reportError()` itself, also does not stop the callback. While a hook operates, callbacks do not start the hooks. A callback that a hook registers, for example a timer or an event listener, also does not start the hooks later. Thus, a hook cannot start itself again without end.
 
-The patches of version 0.1 have no hooks. The store records the patches of the copies with hooks. When a copy of version 0.1 installed some patches first, `addCallbackHook()` writes a warning on the console one time.
+The patches of version 0.1 have no hooks. The store records the patches of the copies with hooks. When a copy of version 0.1 installed some patches first, `addCallbackHook()` reports an error to the host one time. A browser gets it through `reportError`, and Node.js through `process.emitWarning`. The library does not write to the console.
 
 ### Node.js
 
