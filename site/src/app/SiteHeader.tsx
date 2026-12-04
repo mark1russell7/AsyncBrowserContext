@@ -1,8 +1,8 @@
+import { ThemeToggle } from "@mark1russell7/site-pages/react";
+import { classNames } from "@mark1russell7/text/class-names";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { cx } from "../lib/cx";
 import { SearchButton } from "../search/Search";
-import { ThemeToggle } from "../theme/ThemeToggle";
 import { BrandMark } from "./BrandMark";
 import { useSections } from "./SectionsContext";
 import { SITE_NAME } from "./site";
@@ -88,7 +88,7 @@ export function SiteHeader() {
                     <ul id={listId} className={styles.list} data-open={open ? "true" : undefined}>
                         {sections.map(section => (
                             <li key={section.id}>
-                                <NavLink to={section.path} end={section.path === "/"} className={cx(styles.link)}>
+                                <NavLink to={section.path} end={section.path === "/"} className={classNames(styles.link)}>
                                     {section.label}
                                 </NavLink>
                             </li>

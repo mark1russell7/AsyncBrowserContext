@@ -1,5 +1,5 @@
+import { useContentRegistry } from "@mark1russell7/site-pages/react";
 import { Link } from "react-router";
-import { useContentRegistry } from "../content/ContentRegistryContext";
 import { formatCount } from "../lib/format";
 import styles from "./Home.module.css";
 

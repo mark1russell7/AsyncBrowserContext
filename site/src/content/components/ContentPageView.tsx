@@ -1,13 +1,9 @@
+import { Callout, PageFooter, SectionSidebar, TableOfContents, useContentRegistry } from "@mark1russell7/site-pages/react";
 import { Suspense, use } from "react";
-import { Callout } from "../../components/Callout/Callout";
 import { ErrorBoundary } from "../../components/ErrorBoundary";
 import { useMdxComponents } from "../../mdx/MdxComponentsContext";
 import { SITE_NAME } from "../../app/site";
-import { useContentRegistry } from "../ContentRegistryContext";
-import type { ContentPage, PageMeta } from "../types";
-import { PageFooter } from "./PageFooter";
-import { SectionSidebar } from "./SectionSidebar";
-import { TableOfContents } from "./TableOfContents";
+import type { ContentModule, ContentPage, PageMeta } from "../types";
 import styles from "./ContentPageView.module.css";
 
 function PageHeader({ meta } : { meta : PageMeta }) {
@@ -72,7 +68,7 @@ export type ContentPageViewProps = {
 
 /** A content page: the section sidebar, the article and the table of contents. */
 export function ContentPageView({ page, sectionLabel } : ContentPageViewProps) {
-    const registry = useContentRegistry();
+    const registry = useContentRegistry<ContentModule>();
     return (
         <div className={styles.layout} data-layout={page.meta.layout}>
             <title>{`${page.meta.title} – ${SITE_NAME}`}</title>

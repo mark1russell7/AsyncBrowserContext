@@ -1,6 +1,5 @@
+import { useTheme, useThemeColors, type ThemeColors } from "@mark1russell7/site-pages/react";
 import { useEffect, useId, useState, type ReactNode } from "react";
-import { useThemeColors, type ThemeColors } from "../../theme/colors";
-import { useTheme } from "../../theme/ThemeProvider";
 import styles from "./Mermaid.module.css";
 
 type MermaidApi = typeof import("mermaid")["default"];

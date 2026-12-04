@@ -1,6 +1,6 @@
+import { createBrowserPreferenceStore } from "@mark1russell7/site-pages/react";
 import { siteContent } from "../content/site-content";
 import { createHttpDataSource } from "../data/source";
-import { createBrowserPreferenceStore } from "../theme/preferences";
 import { siteSections } from "./sections";
 import type { SiteServices } from "./SiteProviders";
 

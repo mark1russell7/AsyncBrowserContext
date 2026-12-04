@@ -1,6 +1,7 @@
+import { useContentRegistry } from "@mark1russell7/site-pages/react";
 import { Link, Navigate, useParams } from "react-router";
-import { useContentRegistry } from "../ContentRegistryContext";
 import { firstPageBelow } from "../registry";
+import type { ContentModule } from "../types";
 import { ContentPageView } from "./ContentPageView";
 import styles from "./ContentPageView.module.css";
 
@@ -17,7 +18,7 @@ export type ContentRouteProps = {
  * The build writes the same redirect for each such folder (refer to `build/static-routes.ts`).
  */
 export function ContentRoute({ section, label } : ContentRouteProps) {
-    const registry = useContentRegistry();
+    const registry = useContentRegistry<ContentModule>();
     const params = useParams();
     const slug = (params["*"] ?? "").replace(/^\/+|\/+$/g, "");
     const page = registry.page(section, slug);
