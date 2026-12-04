@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Outlet, ScrollRestoration, useLocation } from "react-router";
 import { getHandoffState, subscribeHandoff } from "./prerender-handoff";
+import { RouterSiteLinks } from "./site-links";
 import { documentEntryKey, scrollKey, useScrollToHashTarget } from "./scroll";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -64,17 +65,19 @@ export function RootLayout() {
     const handoff = useSyncExternalStore(subscribeHandoff, getHandoffState, getHandoffState);
     useScrollToHashTarget();
     return (
-        <div className={styles.shell}>
-            <a className={styles.skip} href="#main">Skip to the content</a>
-            <SiteHeader />
-            <main id="main" className={styles.main} tabIndex={-1}>
-                <Suspense fallback={<p className={styles.loading} aria-busy="true" data-loading="">Loading the page.</p>}>
-                    <Outlet />
-                </Suspense>
-            </main>
-            <SiteFooter />
-            <RouteAnnouncer />
-            {handoff === "pending" ? null : <SiteScrollRestoration afterSwap={handoff === "done"} />}
-        </div>
+        <RouterSiteLinks>
+            <div className={styles.shell}>
+                <a className={styles.skip} href="#main">Skip to the content</a>
+                <SiteHeader />
+                <main id="main" className={styles.main} tabIndex={-1}>
+                    <Suspense fallback={<p className={styles.loading} aria-busy="true" data-loading="">Loading the page.</p>}>
+                        <Outlet />
+                    </Suspense>
+                </main>
+                <SiteFooter />
+                <RouteAnnouncer />
+                {handoff === "pending" ? null : <SiteScrollRestoration afterSwap={handoff === "done"} />}
+            </div>
+        </RouterSiteLinks>
     );
 }

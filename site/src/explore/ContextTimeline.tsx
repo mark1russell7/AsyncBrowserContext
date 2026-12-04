@@ -1,8 +1,7 @@
+import { useThemeColors, type ThemeColors } from "@mark1russell7/site-pages/react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { PlotFigure } from "../components/PlotFigure/PlotFigure";
 import { useScrolls } from "../lib/use-scrolls";
-import type { ThemeColors } from "../theme/colors";
-import { useThemeColors } from "../theme/colors";
 import {
     IMPLEMENTATIONS,
     implementationById,

@@ -1,94 +1,106 @@
-@import "./tokens.css";
-
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
-
-html {
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-    scroll-padding-top: calc(var(--header-height) + var(--space-4));
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--color-page);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-    font-size: var(--text-base);
-    line-height: 1.6;
-    font-optical-sizing: auto;
-    text-rendering: optimizeLegibility;
-}
-
 /*
- * Only images and video. Libraries (React Flow, Plot, Mermaid) size their
- * own SVG; React Flow uses SVG layers with no size, which max-width hides.
+ * The element rules of the site are in the layer `base`. The stylesheet of the
+ * React kit of site-pages has no layer, so a part keeps its own link and button
+ * styles over an element rule. Each selector of the kit starts with the class of
+ * its part. A class of the site wins when it has the same specificity, because
+ * it comes after the kit.
  */
-img,
-video {
-    max-width: 100%;
-    height: auto;
-}
+@layer base;
 
-h1,
-h2,
-h3,
-h4 {
-    line-height: 1.2;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-}
+@import "./tokens.css";
+@import "@mark1russell7/site-pages/react.css";
 
-p {
-    text-wrap: pretty;
-}
+@layer base {
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
 
-a {
-    color: var(--color-accent);
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
-}
+    html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        scroll-padding-top: calc(var(--header-height) + var(--space-4));
+    }
 
-a:hover {
-    color: var(--color-accent-strong);
-    text-decoration-thickness: 2px;
-}
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--color-page);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        font-size: var(--text-base);
+        line-height: 1.6;
+        font-optical-sizing: auto;
+        text-rendering: optimizeLegibility;
+    }
 
-:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-    border-radius: var(--radius-small);
-}
+    /*
+     * Only images and video. Libraries (React Flow, Plot, Mermaid) size their
+     * own SVG; React Flow uses SVG layers with no size, which max-width hides.
+     */
+    img,
+    video {
+        max-width: 100%;
+        height: auto;
+    }
 
-code,
-kbd,
-samp,
-pre {
-    font-family: var(--font-mono);
-    font-size: 0.92em;
-}
+    h1,
+    h2,
+    h3,
+    h4 {
+        line-height: 1.2;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+    }
 
-/* A long path or name can break, so it does not make the page scroll sideways. */
-:not(pre) > code {
-    overflow-wrap: anywhere;
-}
+    p {
+        text-wrap: pretty;
+    }
 
-button,
-input,
-select,
-textarea {
-    font: inherit;
-    color: inherit;
-}
+    a {
+        color: var(--color-accent);
+        text-decoration-line: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.18em;
+    }
 
-table {
-    font-variant-numeric: tabular-nums;
+    a:hover {
+        color: var(--color-accent-strong);
+        text-decoration-thickness: 2px;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+        border-radius: var(--radius-small);
+    }
+
+    code,
+    kbd,
+    samp,
+    pre {
+        font-family: var(--font-mono);
+        font-size: 0.92em;
+    }
+
+    /* A long path or name can break, so it does not make the page scroll sideways. */
+    :not(pre) > code {
+        overflow-wrap: anywhere;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        font: inherit;
+        color: inherit;
+    }
+
+    table {
+        font-variant-numeric: tabular-nums;
+    }
 }
 
 .visually-hidden {

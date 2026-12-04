@@ -1,7 +1,7 @@
+import { useThemeColors, type ThemeColors } from "@mark1russell7/site-pages/react";
 import type * as PlotTypes from "@observablehq/plot";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useElementWidth } from "../../lib/use-element-width";
-import { useThemeColors, type ThemeColors } from "../../theme/colors";
 import { DataTableDisclosure, type DataTableSpec } from "../DataTable/DataTable";
 import styles from "./PlotFigure.module.css";
 

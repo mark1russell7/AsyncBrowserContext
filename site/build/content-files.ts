@@ -1,7 +1,7 @@
+import { createContentRegistry, parseContentKey, parsePageMeta, slugOf } from "@mark1russell7/site-pages/react";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { parsePageMeta } from "../src/content/frontmatter.ts";
-import { createContentRegistry, fallbackTitle, parseContentKey, slugOf } from "../src/content/registry.ts";
+import { fallbackTitle } from "../src/content/registry.ts";
 import type { ContentRegistry, PageMeta } from "../src/content/types.ts";
 import { extractFrontmatter } from "./frontmatter.ts";
 

@@ -1,5 +1,5 @@
+import { Callout } from "@mark1russell7/site-pages/react";
 import type { ReactNode } from "react";
-import { Callout } from "../components/Callout/Callout";
 import { useSiteData } from "../data/DataSourceContext";
 import type { SiteDataMap, SiteDataName } from "../data/types";
 import { formatDateTime } from "../lib/format";
