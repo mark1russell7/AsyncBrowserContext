@@ -1,22 +1,18 @@
-import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, sectionLabel, type SiteFacts } from "./head-tags.ts";
-import { escapeHtml, type StaticRoute } from "./static-routes.ts";
-
-/** The text of one Open Graph image. */
-export type OgCard = {
-    /** The line above the title, for example "Docs / Concepts". */
-    eyebrow : string;
-    title : string;
-    description : string;
-    siteName : string;
-    /** The site address without the protocol, for example "owner.github.io/repository". */
-    address : string;
-};
-
-/** The web fonts of the image, as `src` values of `@font-face`. */
-export type OgFonts = {
-    sans : readonly string[];
-    mono : readonly string[];
-};
+import {
+    defaultImageAlt,
+    fitTitleScript,
+    OG_IMAGE_HEIGHT,
+    OG_IMAGE_WIDTH,
+    ogFontFaces,
+    routeKind,
+    sectionLabel,
+    siteAddress,
+    type OgCard,
+    type OgFonts,
+    type SiteFacts,
+    type StaticRoute,
+} from "@mark1russell7/site-pages";
+import { escapeHtml } from "@mark1russell7/text";
 
 /** The light theme colors of `styles/tokens.css`. */
 const COLORS = {
@@ -33,12 +29,18 @@ const COLORS = {
     markWash : "#fbe9e6",
 };
 
-/** The text of the image of a route. The home page gets the name of the library and its license. */
+/** The text alternative of the Open Graph image of a route. It tells the picture of the image. */
+export function ogImageAlt(route : StaticRoute, site : SiteFacts) : string {
+    return `${defaultImageAlt(route, site)} A tree of context frames on graph paper.`;
+}
+
+/**
+ * The text of the image of a route. The home page gets the name of the library and its license. A content page gets
+ * the labels of its folders, for example "Docs / Concepts".
+ */
 export function ogCard(route : StaticRoute, site : SiteFacts, fallbackDescription : string) : OgCard {
-    const url = new URL(site.url);
-    const address = `${url.host}${url.pathname}`.replace(/\/$/, "");
     const segments = route.path.split("/").filter(segment => segment !== "");
-    const eyebrow = route.path === ""
+    const eyebrow = routeKind(route) === "home"
         ? `TypeScript library · ${site.license} license`
         : segments.slice(0, Math.max(1, segments.length - 1)).map(sectionLabel).join(" / ");
     return {
@@ -46,12 +48,8 @@ export function ogCard(route : StaticRoute, site : SiteFacts, fallbackDescriptio
         title : route.heading,
         description : route.description ?? fallbackDescription,
         siteName : site.name,
-        address,
+        address : siteAddress(site.url),
     };
-}
-
-function fontFaces(family : string, sources : readonly string[]) : string {
-    return sources.map(source => `@font-face{font-family:"${family}";src:${source};font-weight:200 800;font-style:normal;font-display:block}`).join("\n");
 }
 
 /** The site mark (refer to `src/app/BrandMark.tsx`), larger. */
@@ -124,8 +122,7 @@ export function ogImageHtml(card : OgCard, fonts : OgFonts) : string {
 <head>
 <meta charset="utf-8" />
 <style>
-${fontFaces("Atkinson Hyperlegible Next", fonts.sans)}
-${fontFaces("Atkinson Hyperlegible Mono", fonts.mono)}
+${ogFontFaces(fonts)}
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: ${OG_IMAGE_WIDTH}px; height: ${OG_IMAGE_HEIGHT}px; overflow: hidden; }
 body {
@@ -187,17 +184,7 @@ body {
         <div class="address">${escapeHtml(card.address)}</div>
     </div>
     <div class="panel">${frameTree()}</div>
-    <script>
-        document.fonts.ready.then(function () {
-            var title = document.querySelector(".title");
-            var size = 72;
-            while (size > 40 && (title.getBoundingClientRect().height > size * 1.05 * 3 + 2 || title.scrollWidth > title.clientWidth)) {
-                size -= 2;
-                title.style.fontSize = size + "px";
-            }
-            document.body.setAttribute("data-ready", "true");
-        });
-    </script>
+    ${fitTitleScript({ size : 72, minimum : 40, lines : 3, lineHeight : 1.05 })}
 </body>
 </html>
 `;

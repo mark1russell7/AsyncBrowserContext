@@ -93,8 +93,8 @@ importers:
         specifier: ^0.5.0
         version: 0.5.3(zod@4.6.7)
       '@mark1russell7/site-pages':
-        specifier: ^0.8.0
-        version: 0.8.14
+        specifier: ^0.8.19
+        version: 0.8.19(@types/react@19.3.0)(react@19.3.1)
       '@observablehq/plot':
         specifier: ^0.6.17
         version: 0.6.19
@@ -114,6 +114,9 @@ importers:
       '@babel/core':
         specifier: ^8.0.7
         version: 8.1.0
+      '@mark1russell7/text':
+        specifier: ^0.0.32
+        version: 0.0.32
       '@mdx-js/mdx':
         specifier: ^3.1.1
         version: 3.1.1
@@ -150,9 +153,6 @@ importers:
       '@vitest/browser-playwright':
         specifier: ^5.0.3
         version: 5.1.0(playwright@1.65.0)(vite@8.3.8(@types/node@25.9.9)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.1.0)
-      character-entities:
-        specifier: ^2.0.2
-        version: 2.0.2
       pathe:
         specifier: ^2.0.3
         version: 2.0.3
@@ -884,6 +884,10 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
+  '@mark1russell7/optional@1.6.0':
+    resolution: {integrity: sha512-IODICW4PK5rOYNA0WOOhHEWsjauGbEk95zBcq8jJdidoCmzQbORTvOXF2P8YiRW0gaQf2LndeBm5k2lrWc9zKg==}
+    engines: {node: '>=22.12'}
+
   '@mark1russell7/quantity@0.5.3':
     resolution: {integrity: sha512-7Ta0M9qnmKPqweZpSWIA6gkBPiiN9iPCqyNlvIr8RYN1I7+XuoVyaUBJp2SOCcnCfiNNnp6gumKQMUkaz0N7mw==}
     engines: {node: '>=22.19'}
@@ -909,13 +913,25 @@ packages:
     resolution: {integrity: sha512-0L075rT+toD6edxEwDdZHiFzHP4+dJrI64Pw5gh9V33VwCfNRUMQY90AooDpMgVcC9cuxHNXegDLSOYU9ZMIlA==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/site-pages@0.8.14':
-    resolution: {integrity: sha512-anPTKTWBR/jkgwkZnXGSEPkMyy+fEzKnridy4ztaRR4M2TOdFmpC35VZc4xQSVbVuFSjztDCkpt9HE7ltoevNw==}
+  '@mark1russell7/site-pages@0.8.19':
+    resolution: {integrity: sha512-/tr8+b577LBULSTzp5zsvENmhN/odBbyaUweOZbYROaUTjAupk9/QGUL0LaSl1lUPvefvayVNgH81zHkNbz/6Q==}
     engines: {node: '>=22'}
     hasBin: true
+    peerDependencies:
+      '@types/react': ^19.0.0
+      react: ^19.0.0
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      react:
+        optional: true
 
   '@mark1russell7/text@0.0.30':
     resolution: {integrity: sha512-QGryxFTutzBexpnOS/rZFs0fDpTH3XB+Vv+DbN6p87ftvnfNU4NZ/SPY0FXKUYRnoXtvq1mxgYiaCZ7faQaJgA==}
+    engines: {node: '>=22.12'}
+
+  '@mark1russell7/text@0.0.32':
+    resolution: {integrity: sha512-4y7tHHvGDLDIOlhBj+WY0c0PuIPemCiE0wC4bTdjMokrXLHAt69urBLzodHNPOrMUu++fH+0n1o4BITgs3GpNg==}
     engines: {node: '>=22.12'}
 
   '@mdx-js/mdx@3.1.1':
@@ -3798,6 +3814,8 @@ snapshots:
       '@mark1russell7/text': 0.0.30
       yaml: 2.9.1
 
+  '@mark1russell7/optional@1.6.0': {}
+
   '@mark1russell7/quantity@0.5.3(zod@4.6.7)':
     dependencies:
       '@mark1russell7/rational': 0.1.2
@@ -3814,11 +3832,18 @@ snapshots:
     dependencies:
       '@mark1russell7/rigor-generators': 0.1.18
 
-  '@mark1russell7/site-pages@0.8.14':
+  '@mark1russell7/site-pages@0.8.19(@types/react@19.3.0)(react@19.3.1)':
     dependencies:
+      '@mark1russell7/optional': 1.6.0
       '@mark1russell7/rigor-statistics': 0.2.4
+      '@mark1russell7/text': 0.0.32
+    optionalDependencies:
+      '@types/react': 19.3.0
+      react: 19.3.1
 
   '@mark1russell7/text@0.0.30': {}
+
+  '@mark1russell7/text@0.0.32': {}
 
   '@mdx-js/mdx@3.1.1':
     dependencies:

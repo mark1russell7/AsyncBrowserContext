@@ -1,6 +1,6 @@
+import { sectionLabel } from "@mark1russell7/site-pages";
 import type { Root } from "hast";
 import { readContentFiles } from "./content-files.ts";
-import { sectionLabel } from "./head-tags.ts";
 import { readPageTrees } from "./mdx-pipeline.ts";
 import { collectToc, expressionText, textOf } from "./rehype-export-toc.ts";
 
