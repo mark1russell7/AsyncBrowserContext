@@ -1,16 +1,15 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { fontPreloadPlugin, normalizeBase, staticSitePlugin } from "@mark1russell7/site-pages";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { asyncContext } from "../src/vite/plugin.ts";
 import { debuggerPlugin } from "./build/debugger-plugin.ts";
-import { fontPreloadPlugin } from "./build/font-preload-plugin.ts";
 import { searchPlugin } from "./build/search-plugin.ts";
-import { normalizeBase } from "./build/base.ts";
 import { mdxFrontmatterPlugin } from "./build/frontmatter-plugin.ts";
 import { mdxPlugin } from "./build/mdx-plugin.ts";
 import { siteModuleFilter } from "./build/site-modules.ts";
-import { spaFallbackPlugin } from "./build/spa-fallback-plugin.ts";
+import { STATIC_SITE } from "./build/static-routes.ts";
 import { transformExamplesPlugin } from "./build/transform-examples-plugin.ts";
 
 const siteDir = fileURLToPath(new URL(".", import.meta.url));
@@ -36,11 +35,11 @@ export default defineConfig({
         react({ include : /\.(mdx|js|jsx|ts|tsx)$/ }),
         transformExamplesPlugin(),
         debuggerPlugin(),
-        fontPreloadPlugin(),
+        fontPreloadPlugin({ name : "abc-site:font-preload", order : "bundle" }),
         searchPlugin(),
         // The site uses the library on itself: the demos run the real runtime in the page.
         asyncContext({ include : isSiteModule }),
-        spaFallbackPlugin(),
+        staticSitePlugin(STATIC_SITE),
     ],
     resolve : {
         alias : [
