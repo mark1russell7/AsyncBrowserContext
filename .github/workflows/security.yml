@@ -8,14 +8,16 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "23 5 * * 1"
+    - cron: "13 5 * * 1"
   workflow_dispatch:
 
 permissions: {}
 
+# A newer push cancels the run of a pull request. Each commit of main has its own group, so its run ends with a result
+# (the rule main-runs-finish).
 concurrency:
-  group: security-${{ github.ref }}
-  cancel-in-progress: true
+  group: security-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   security-ok:

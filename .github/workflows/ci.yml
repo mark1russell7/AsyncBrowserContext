@@ -2,51 +2,38 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
   # release.yml starts these gates before a release
   workflow_call:
+  # A person starts a run on a branch with no pull request: gh workflow run ci.yml --ref <branch>
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+# A newer push cancels the run of a pull request. Each commit of main has its own group, so its run ends with a result
+# (the rule main-runs-finish).
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  node:
-    name: Build, types, Node.js tests, STE lint (Node.js ${{ matrix.node }})
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        # The Babel 8 packages need Node.js 22.18 or later, or 24.11 or later.
-        # The matrix has these minimum versions and the newest version of each line.
-        node: [22.18.0, 22, 24.11.0, 24]
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: ${{ matrix.node }}
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-      - run: pnpm typecheck
-      - run: pnpm test:node
-      - name: Memory tests
-        run: pnpm exec vitest run --project memory
-      # The writing rules (ASD-STE100) of the README, the documents, the site and the TSDoc comments
-      - name: STE lint
-        run: pnpm lint:ste
-      - name: Tests of the STE linter
-        run: pnpm test:ste-lint
-      # Each rule of @mark1russell7/conventions, with the settings in package.json. It reads the files, so one
-      # version of Node.js is sufficient.
-      - name: Conventions check
-        if: matrix.node == 24
-        run: pnpm check:conventions
+  # The shared CI of the template (reusable-ci.yml, CI.md). Each Node.js version of the matrix runs the scripts of the
+  # input scripts, in sequence. lint:ste examines the writing rules (ASD-STE100) of the README, the documents, the site
+  # and the TSDoc comments. On a pull request, the shared CI also starts the release check, the changeset check and the
+  # release window.
+  ci:
+    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
+    with:
+      scripts: build typecheck test:node test:memory lint:ste test:ste-lint check:conventions
+      # The Babel 8 packages need Node.js 22.18 or later, or 24.11 or later.
+      # The matrix has these minimum versions and the newest version of each line.
+      node-versions: '["22.18.0", "22", "24.11.0", "24"]'
+      timeout-minutes: 20
+      # The job coverage below has the reports of the Node.js tests. The shared job coverage skips a root with Vitest
+      # projects, and its artifact has the same name.
+      coverage-on-main: false
 
   # The function report of the tests (coverage-final.json) for the coverage view of the code atlas: the
   # atlas reads the artifact "coverage" of the newest run on main. The browser tests are not in it.
@@ -56,12 +43,14 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - uses: mark1russell7/template/.github/actions/pnpm-install@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
       - run: pnpm build
       - name: Tests with coverage
         run: pnpm coverage --coverage.reporter=json --coverage.reporter=json-summary --coverage.reporter=text-summary
@@ -82,20 +71,28 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
+      # The runners are shared by all repositories of the account (the rule runner-budget)
+      max-parallel: 3
       matrix:
         browser: [chromium, firefox, webkit]
     env:
       BROWSERS: ${{ matrix.browser }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - uses: mark1russell7/template/.github/actions/pnpm-install@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
+      # The shared action installs the browser and its system packages from a cache, with a time limit and a second try
       - name: Install the browser and its system dependencies
-        run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
+        uses: mark1russell7/template/.github/actions/setup-playwright@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
+        with:
+          browsers: ${{ matrix.browser }}
+          command: pnpm exec playwright
       - name: Browser tests
         run: pnpm exec vitest run --project "browser (${{ matrix.browser }})"
 
@@ -105,14 +102,19 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - uses: mark1russell7/template/.github/actions/pnpm-install@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
       - name: Install Chromium and its system dependencies
-        run: pnpm exec playwright install --with-deps chromium
+        uses: mark1russell7/template/.github/actions/setup-playwright@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
+        with:
+          browsers: chromium
+          command: pnpm exec playwright
       - run: pnpm smoke
 
   bundlers:
@@ -121,14 +123,19 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - uses: mark1russell7/template/.github/actions/pnpm-install@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
       - name: Install Chromium and its system dependencies
-        run: pnpm exec playwright install --with-deps chromium
+        uses: mark1russell7/template/.github/actions/setup-playwright@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
+        with:
+          browsers: chromium
+          command: pnpm exec playwright
       - run: pnpm test:bundlers
 
   site:
@@ -137,15 +144,21 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - uses: mark1russell7/template/.github/actions/pnpm-install@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
       - run: pnpm build
       - name: Install Chromium and its system dependencies
-        run: pnpm --filter ./site exec playwright install --with-deps chromium
+        uses: mark1russell7/template/.github/actions/setup-playwright@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
+        with:
+          browsers: chromium
+          command: pnpm exec playwright
+          working-directory: site
       - run: pnpm --filter ./site typecheck
       # The browser tests start the scenarios of the context debugger with the real library
       - run: pnpm --filter ./site test
@@ -160,29 +173,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - uses: mark1russell7/template/.github/actions/pnpm-install@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
       - run: pnpm test:babel
-
-  # On a pull request, start the release build on the commit, as the job build of release.yml does: the install, the
-  # build, pack.ts and tags.ts of the template. It fails when the release build fails on the same commit, for example
-  # when a dependency update changes a shipped file and the version is already on npm. The release on main then stops,
-  # so this job finds the fault before the merge. The template keeps the code (actions/release-check), at the same
-  # template commit as the job build of release.yml. The Node.js version is the default of both: 26.
-  release-check:
-    name: release-check
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          persist-credentials: false
-      - uses: mark1russell7/template/.github/actions/release-check@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
 
   # The site of .github/site.json: the build, the site check and the probe, with no deploy (CI.md of the
   # template, "The site config"). The Pages workflow deploys the same site from main.
@@ -198,7 +197,7 @@ jobs:
   ci-ok:
     name: CI OK
     if: ${{ !cancelled() }}
-    needs: [node, coverage, browser, smoke, bundlers, site, babel, release-check, site-check]
+    needs: [ci, coverage, browser, smoke, bundlers, site, babel, site-check]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions: {}
@@ -206,5 +205,3 @@ jobs:
       - uses: mark1russell7/template/.github/actions/gate-summary@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main
         with:
           needs: ${{ toJSON(needs) }}
-          # The jobs that their own if can skip. Each other job must pass.
-          allow-skip: "release-check"

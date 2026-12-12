@@ -1,7 +1,9 @@
 {
   "$comment": "The site config of this repository (CI.md of the template, \"The site config\"). The Pages workflow deploys this site from main, and a job of ci.yml checks it on each pull request.",
   "node-version": "24",
-  "build": "pnpm --filter ./site exec playwright install --with-deps chromium firefox webkit\npnpm bench\npnpm bench:size\npnpm bench:browsers\npnpm mutation:run\npnpm site:data --browsers\npnpm --filter ./site build\npnpm site:stamps\n",
+  "build": "pnpm bench\npnpm bench:size\npnpm bench:browsers\npnpm mutation:run\npnpm site:data --browsers\npnpm --filter ./site build\npnpm site:stamps\n",
+  "playwright-browsers": "chromium firefox webkit",
+  "playwright-command": "pnpm --filter ./site exec playwright",
   "github-token": true,
   "out": "site/dist",
   "env": {

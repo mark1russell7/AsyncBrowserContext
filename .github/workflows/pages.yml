@@ -1,7 +1,7 @@
 # Builds the documentation website (site/) and publishes it to GitHub Pages, with the shared Pages workflow of
 # mark1russell7 (reusable-pages.yml of mark1russell7/template, its CI.md).
 # The Pages source of the repository is "GitHub Actions" (Settings > Pages).
-# A pull request builds and checks the site in a browser, with no deploy.
+# The job site-check of ci.yml builds and checks the site of each pull request in a browser, with no deploy.
 # Each build measures the numbers of the home page, the performance page and the results page again.
 # The freshness gate holds them (data-stamps).
 name: Pages
@@ -9,10 +9,17 @@ name: Pages
 on:
   push:
     branches: [main]
+  # A merge that changes a version starts the workflow Release. The tag comes at the end of that workflow, and a tag made
+  # with the Actions token starts no workflow. So a second build starts when Release ends, and the Releases page shows the
+  # new release.
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
   # Each day, so the measured numbers of the site are at most one day old
   schedule:
-    - cron: "17 6 * * *"
+    - cron: "46 6 * * *"
 
 permissions: {}
 
