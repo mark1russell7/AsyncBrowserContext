@@ -259,44 +259,6 @@
           ".github/site.json"
         ],
         "reason": ".github/site.json names no roadmap on 2026-11-25. The end: a pull request that fixes the repository rules of the conventions check."
-      },
-      "runner-budget": {
-        "ignore": [
-          ".github/workflows/ci.yml",
-          ".github/workflows/mutation.yml",
-          ".github/workflows/pages.yml",
-          ".github/workflows/security.yml"
-        ],
-        "reason": "On 2026-11-25 the matrices of ci.yml have no max-parallel, mutation.yml has no concurrency group, and three schedules start at another minute. The end: a pull request that moves ci.yml to reusable-ci.yml of the template, with the word of the owner for the change to the release path (release.yml calls ci.yml)."
-      },
-      "main-runs-finish": {
-        "ignore": [
-          ".github/workflows/ci.yml",
-          ".github/workflows/security.yml"
-        ],
-        "reason": "On 2026-11-25 the concurrency groups of ci.yml and security.yml end with the ref and cancel a run in progress. The end: a pull request that moves ci.yml to reusable-ci.yml of the template, with the word of the owner for the change to the release path (release.yml calls ci.yml)."
-      },
-      "push-main-only": {
-        "ignore": [
-          ".github/workflows/ci.yml"
-        ],
-        "reason": "On 2026-11-25 ci.yml starts on each push and has no workflow_dispatch. The end: a pull request that moves ci.yml to reusable-ci.yml of the template, with the word of the owner for the change to the release path (release.yml calls ci.yml)."
-      },
-      "playwright-install": {
-        "ignore": [
-          ".github/workflows/ci.yml",
-          ".github/site.json"
-        ],
-        "reason": "On 2026-11-25 ci.yml and the site build install the browsers with their own command. The end: a pull request that moves ci.yml to reusable-ci.yml of the template, with the word of the owner for the change to the release path (release.yml calls ci.yml)."
-      },
-      "pages-after-release": {
-        "ignore": [
-          ".github/workflows/pages.yml"
-        ],
-        "reason": "On 2026-11-25 pages.yml does not start after the workflow Release. The end: a pull request that moves ci.yml to reusable-ci.yml of the template, with the word of the owner for the change to the release path (release.yml calls ci.yml)."
-      },
-      "shared-ci": {
-        "off": "ci.yml runs its own jobs: the Node.js matrix, the browser tests, the smoke test, the bundlers, Babel, the site and the release check. release.yml calls ci.yml as its verify job. The end: a pull request that moves ci.yml to reusable-ci.yml of the template, with the word of the owner for the change to the release path (release.yml calls ci.yml)."
       }
     }
   }
