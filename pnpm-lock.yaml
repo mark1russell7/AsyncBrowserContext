@@ -34,7 +34,7 @@ importers:
         version: 3.1.0
       '@mark1russell7/conventions':
         specifier: ^0.67.0
-        version: 0.67.0
+        version: 0.67.2
       '@mark1russell7/rigor-generators':
         specifier: ^0.2.0
         version: 0.2.10
@@ -94,7 +94,7 @@ importers:
         version: 0.5.4(zod@4.6.7)
       '@mark1russell7/site-pages':
         specifier: ^0.9.0
-        version: 0.9.4(@types/react@19.3.0)(react@19.3.1)
+        version: 0.9.5(@types/react@19.3.0)(react@19.3.1)
       '@observablehq/plot':
         specifier: ^0.6.17
         version: 0.6.19
@@ -879,8 +879,8 @@ packages:
     resolution: {integrity: sha512-gUZF7TJ4cQRvh4V3jQNSIzRNzMpGcI8u9MdfGbrR7rE7pkiOB+xbM45b3EWwK0YXu2FQpDEHUx/JjIQIMDOIXg==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/conventions@0.67.0':
-    resolution: {integrity: sha512-v0NRA5OLMjCrjL3wEI+Zx7P4l88igBaZaLAU3mG/6/74y+5MQY/3Rw2N4YlA5WP+8P7WaV/JNwdZ/6fXr+7HLg==}
+  '@mark1russell7/conventions@0.67.2':
+    resolution: {integrity: sha512-GOUmzsJk50bwt7rUK6KRncd5xq9P19GE6tbC46RrAH4u1bO66+qcwLsjfmJRddl6ADU32pPI6XR72UYeatjA6g==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -917,8 +917,8 @@ packages:
     resolution: {integrity: sha512-0L075rT+toD6edxEwDdZHiFzHP4+dJrI64Pw5gh9V33VwCfNRUMQY90AooDpMgVcC9cuxHNXegDLSOYU9ZMIlA==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/site-pages@0.9.4':
-    resolution: {integrity: sha512-XqzxAAV5v6fwp60Sg8TZGd91UCiHTFr9GgRN68E/D0pzPFJGdTf3N9rtdRPCs06vhfjf9wKWt3fSL/BTkOy4uw==}
+  '@mark1russell7/site-pages@0.9.5':
+    resolution: {integrity: sha512-aVzKE7pC+n9Tj5/ebpzDuvzNtDQJNtKKrrDezSmWu29UYmcFmsrPBgtFoYUm1pvk/g1SkmL0o2B67MHrAiWVSw==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -3808,7 +3808,7 @@ snapshots:
 
   '@mark1russell7/code-shape@0.0.2': {}
 
-  '@mark1russell7/conventions@0.67.0':
+  '@mark1russell7/conventions@0.67.2':
     dependencies:
       '@mark1russell7/code-shape': 0.0.2
       '@mark1russell7/text': 0.0.37
@@ -3834,7 +3834,7 @@ snapshots:
     dependencies:
       '@mark1russell7/rigor-generators': 0.1.18
 
-  '@mark1russell7/site-pages@0.9.4(@types/react@19.3.0)(react@19.3.1)':
+  '@mark1russell7/site-pages@0.9.5(@types/react@19.3.0)(react@19.3.1)':
     dependencies:
       '@mark1russell7/files': 0.0.13
       '@mark1russell7/optional': 1.6.0
