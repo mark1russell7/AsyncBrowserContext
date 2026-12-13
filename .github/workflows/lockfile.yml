@@ -1,0 +1,27 @@
+# Makes pnpm-lock.yaml again on a runner, for the branch that the run starts on (reusable-lockfile.yml of the
+# template). Use it when a dependency changes, or when a merge of the default branch conflicts in pnpm-lock.yaml:
+#
+#   gh workflow run lockfile.yml -R <owner/repo> --ref <branch>
+#   gh run download <run id> -R <owner/repo> -n lockfile -D <folder>
+#
+# The branch must have this file too, so merge the default branch into it first. A dispatch on the default branch
+# fails. The artifact "lockfile" has pnpm-lock.yaml and merge.txt. Merge the commit in merge.txt into the branch.
+# Then copy the new pnpm-lock.yaml over the old file, and commit it. The template tests the shared workflow in the
+# job "lockfile" of its actions-test.yml. Its CI.md ("The lockfile of a branch") tells more.
+name: Lockfile
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+# One run for each branch: a new start cancels the older one
+concurrency:
+  group: lockfile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lockfile:
+    uses: mark1russell7/template/.github/workflows/reusable-lockfile.yml@dc2573e2bf29f0743c685b909e4350c06680cea2 # main
+    permissions:
+      contents: read
