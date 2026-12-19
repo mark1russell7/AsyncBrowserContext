@@ -24,12 +24,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - uses: mark1russell7/template/.github/actions/setup-pnpm@c07c57eedd5d2f2583819d19305771d0663e5b47 # main
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@3f74fbb093b1a8db111817c3a51d53e670a8a895 # main
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           cache: pnpm
-      - uses: mark1russell7/template/.github/actions/pnpm-install@c07c57eedd5d2f2583819d19305771d0663e5b47 # main
+      - uses: mark1russell7/template/.github/actions/pnpm-install@3f74fbb093b1a8db111817c3a51d53e670a8a895 # main
       - name: Stryker
         run: pnpm mutation
       - name: Upload the mutation report
