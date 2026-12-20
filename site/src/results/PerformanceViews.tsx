@@ -15,9 +15,9 @@ export function SizeTable() {
         <DataState name="size">
             {(file) => (
                 <>
-                    <p className={styles.environment}>Vite {file.vite}. The values come from <RunName source={file} />.</p>
+                    <p className={styles["environment"]}>Vite {file.vite}. The values come from <RunName source={file} />.</p>
                     <ScrollTable label="Size of the runtime">
-                        <table className={styles.table}>
+                        <table className={styles["table"]}>
                             <thead>
                                 <tr>
                                     <th scope="col">Code</th>
@@ -61,7 +61,7 @@ export function TransformSizeTable() {
                 return (
                     <>
                         <ScrollTable label="Size of npm packages with the transform">
-                            <table className={styles.table}>
+                            <table className={styles["table"]}>
                                 <thead>
                                     <tr>
                                         <th scope="col">Package</th>
@@ -86,7 +86,7 @@ export function TransformSizeTable() {
                                 </tbody>
                             </table>
                         </ScrollTable>
-                        <p className={styles.environment}>
+                        <p className={styles["environment"]}>
                             {clients === undefined ? null : <>With the Vite plugin, the API clients are {range(clients)} larger. </>}
                             {names === undefined ? null : <>The option <code>names: false</code> removes {range(names)} of each package with async functions. </>}
                             The values come from <RunName source={file} />.
@@ -114,12 +114,12 @@ export function BrowserBenchTable() {
         <DataState name="browser-bench">
             {(file) => (
                 <>
-                    <p className={styles.environment}>
+                    <p className={styles["environment"]}>
                         Each value is the time of {formatNumber(file.count, 0)} steps in ms, as the median of {file.runs} runs.
                         One run repeats the workload until at least {file.minRunMs} ms have passed. The values come from <RunName source={file} />.
                     </p>
                     <ScrollTable label="Browser benchmark">
-                        <table className={styles.table}>
+                        <table className={styles["table"]}>
                             <thead>
                                 <tr>
                                     <th scope="col">Browser</th>

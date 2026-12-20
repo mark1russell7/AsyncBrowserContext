@@ -114,6 +114,9 @@ importers:
       '@babel/core':
         specifier: ^8.0.7
         version: 8.1.0
+      '@mark1russell7/cue':
+        specifier: ^2.1.5
+        version: 2.1.5
       '@mark1russell7/text':
         specifier: ^0.0.38
         version: 0.0.38
@@ -881,6 +884,11 @@ packages:
 
   '@mark1russell7/conventions@0.68.7':
     resolution: {integrity: sha512-Trgjos6YVTnzj/G+T9NuT+wUI/NMr3+e/PXzLZrOL+DlB0JVZEyo8PVYQsfd4wEm8zzd3HEWwstHkPxjA7QSUw==}
+    engines: {node: '>=22'}
+    hasBin: true
+
+  '@mark1russell7/cue@2.1.5':
+    resolution: {integrity: sha512-mmlHp9mw0YL7NCwF0bZclVclRkycDL7+hPTPyOqvKDjLz5U1ebSKlxb5VMKm5RMZyjGxwzEQdyJ+I15XaP63kQ==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -3814,6 +3822,8 @@ snapshots:
       '@mark1russell7/text': 0.0.38
       acorn: 8.19.0
       yaml: 2.9.1
+
+  '@mark1russell7/cue@2.1.5': {}
 
   '@mark1russell7/files@0.0.13': {}
 

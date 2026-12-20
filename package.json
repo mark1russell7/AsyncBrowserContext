@@ -234,12 +234,6 @@
         ],
         "reason": "The 25 JavaScript files of 2026-11-25 stay JavaScript: fixtures of untransformed and compiled code, the apps of the bundler and smoke tests, the debugger scenarios that the site shows as JavaScript, and configs that a tool reads as JavaScript (stryker, next). The list only gets shorter, and a new JavaScript file fails."
       },
-      "cue-preset": {
-        "ignore": [
-          "site/tsconfig.json"
-        ],
-        "reason": "The site has its own tsconfig.json on 2026-11-25, not a preset of @mark1russell7/cue. The end: a pull request that fixes the repository rules of the conventions check."
-      },
       "api-report-script": {
         "off": "The repository has no API report on 2026-11-25. The end: a pull request that fixes the repository rules of the conventions check."
       },

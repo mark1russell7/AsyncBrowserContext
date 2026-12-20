@@ -68,20 +68,20 @@ function Icon({ name } : { name : "first" | "previous" | "play" | "pause" | "nex
 function Controls({ player, count, compact } : { player : StepPlayer; count : number; compact? : boolean }) {
     const speedId = useId();
     return (
-        <div className={styles.controls}>
-            <div className={styles.buttons}>
-                {compact ? null : <button type="button" className={styles.iconButton} aria-label="First step" disabled={player.index === 0} onClick={() => player.setIndex(0)}><Icon name="first" /></button>}
-                <button type="button" className={styles.iconButton} aria-label="Previous step" disabled={player.index === 0} onClick={player.previous}><Icon name="previous" /></button>
-                <button type="button" className={styles.playButton} aria-label={player.playing ? "Pause" : "Play the steps"} onClick={player.toggle}>
+        <div className={styles["controls"]}>
+            <div className={styles["buttons"]}>
+                {compact ? null : <button type="button" className={styles["iconButton"]} aria-label="First step" disabled={player.index === 0} onClick={() => player.setIndex(0)}><Icon name="first" /></button>}
+                <button type="button" className={styles["iconButton"]} aria-label="Previous step" disabled={player.index === 0} onClick={player.previous}><Icon name="previous" /></button>
+                <button type="button" className={styles["playButton"]} aria-label={player.playing ? "Pause" : "Play the steps"} onClick={player.toggle}>
                     <Icon name={player.playing ? "pause" : "play"} />
                     <span>{player.playing ? "Pause" : "Play"}</span>
                 </button>
-                <button type="button" className={styles.iconButton} aria-label="Next step" disabled={player.index >= count - 1} onClick={player.next}><Icon name="next" /></button>
-                {compact ? null : <button type="button" className={styles.iconButton} aria-label="Last step" disabled={player.index >= count - 1} onClick={() => player.setIndex(count - 1)}><Icon name="last" /></button>}
+                <button type="button" className={styles["iconButton"]} aria-label="Next step" disabled={player.index >= count - 1} onClick={player.next}><Icon name="next" /></button>
+                {compact ? null : <button type="button" className={styles["iconButton"]} aria-label="Last step" disabled={player.index >= count - 1} onClick={() => player.setIndex(count - 1)}><Icon name="last" /></button>}
             </div>
-            <span className={styles.counter} aria-live="off">Step <strong>{player.index + 1}</strong> of {count}</span>
+            <span className={styles["counter"]} aria-live="off">Step <strong>{player.index + 1}</strong> of {count}</span>
             {compact ? null : (
-                <label className={styles.speed} htmlFor={speedId}>
+                <label className={styles["speed"]} htmlFor={speedId}>
                     Speed
                     <select id={speedId} value={player.speed} onChange={(event) => player.setSpeed(Number(event.target.value))}>
                         {SPEEDS.map(speed => <option key={speed} value={speed}>{speed}×</option>)}
@@ -94,12 +94,12 @@ function Controls({ player, count, compact } : { player : StepPlayer; count : nu
 
 function Panel({ title, aside, className, children } : { title : ReactNode; aside? : ReactNode; className? : string | undefined; children : ReactNode }) {
     return (
-        <div className={`${styles.panel} ${className ?? ""}`}>
-            <div className={styles.panelHead}>
-                <span className={styles.panelTitle}>{title}</span>
-                {aside === undefined ? null : <span className={styles.panelAside}>{aside}</span>}
+        <div className={`${styles["panel"]} ${className ?? ""}`}>
+            <div className={styles["panelHead"]}>
+                <span className={styles["panelTitle"]}>{title}</span>
+                {aside === undefined ? null : <span className={styles["panelAside"]}>{aside}</span>}
             </div>
-            <div className={styles.panelBody}>{children}</div>
+            <div className={styles["panelBody"]}>{children}</div>
         </div>
     );
 }
@@ -225,7 +225,7 @@ export function ContextDebugger({ source, scenario : initial = "two-requests", s
     return (
         <section
             ref={root}
-            className={styles.debugger}
+            className={styles["debugger"]}
             data-variant={variant}
             aria-label={hero ? "A live example: two requests in the debugger" : "Context debugger"}
             onKeyDown={onKeyDown}
@@ -233,65 +233,65 @@ export function ContextDebugger({ source, scenario : initial = "two-requests", s
             onPointerLeave={hero ? () => setHovered(false) : undefined}
         >
             {hero ? (
-                <div className={styles.windowBar}>
-                    <span className={styles.windowDots} aria-hidden="true"><i /><i /><i /></span>
-                    <span className={styles.windowTitle}>{active.title}</span>
-                    <span className={styles.live}><i aria-hidden="true" />Live in this page</span>
+                <div className={styles["windowBar"]}>
+                    <span className={styles["windowDots"]} aria-hidden="true"><i /><i /><i /></span>
+                    <span className={styles["windowTitle"]}>{active.title}</span>
+                    <span className={styles["live"]}><i aria-hidden="true" />Live in this page</span>
                 </div>
             ) : source !== undefined ? (
-                source.summary === undefined ? null : <p className={styles.summary}>{source.summary}</p>
+                source.summary === undefined ? null : <p className={styles["summary"]}>{source.summary}</p>
             ) : (
                 <>
-                    <ul className={styles.tabs} aria-label="Scenario">
+                    <ul className={styles["tabs"]} aria-label="Scenario">
                         {list.map(candidate => (
                             <li key={candidate.id}>
                                 <button type="button" aria-pressed={candidate.id === scenario.id} onClick={() => setScenarioId(candidate.id)}>{candidate.title}</button>
                             </li>
                         ))}
                     </ul>
-                    <p className={styles.summary}>{scenario.summary}</p>
+                    <p className={styles["summary"]}>{scenario.summary}</p>
                 </>
             )}
             {trace && viewProps ? (
                 <>
                     <p className="visually-hidden" aria-live="polite" aria-atomic="true">{announcement}</p>
-                    <div className={styles.stage} role="group" tabIndex={0} aria-label="The steps. Use the left and right arrow keys to move through the steps, and the space key to play or pause.">
+                    <div className={styles["stage"]} role="group" tabIndex={0} aria-label="The steps. Use the left and right arrow keys to move through the steps, and the space key to play or pause.">
                         <Panel
-                            className={styles.codePanel}
+                            className={styles["codePanel"]}
                             title={hero ? "Code" : active.title}
-                            aside={step ? <span className={styles.where} style={{ "--lane" : laneColor(lanes.get(step.lane)) } as CSSProperties}><i aria-hidden="true" />{step.frameId === "root" ? "root frame" : step.frameId}</span> : undefined}
+                            aside={step ? <span className={styles["where"]} style={{ "--lane" : laneColor(lanes.get(step.lane)) } as CSSProperties}><i aria-hidden="true" />{step.frameId === "root" ? "root frame" : step.frameId}</span> : undefined}
                         >
                             <CodeView lines={active.lines} {...viewProps} />
                             <ReadsBar {...viewProps} />
                         </Panel>
-                        <Panel className={styles.framePanel} title="Frames" aside={hero ? undefined : "Arrows point to the parent"}>
+                        <Panel className={styles["framePanel"]} title="Frames" aside={hero ? undefined : "Arrows point to the parent"}>
                             <FrameGraph {...viewProps} />
                         </Panel>
                         {hero ? (
-                            <Panel className={styles.consolePanel} title="Console">
+                            <Panel className={styles["consolePanel"]} title="Console">
                                 <ConsoleView {...viewProps} />
                             </Panel>
                         ) : null}
                     </div>
-                    <div className={styles.timelinePanel}>
+                    <div className={styles["timelinePanel"]}>
                         <LaneTimeline {...viewProps} onSeek={(index) => { if (hero) setStopped(true); player.setIndex(index); }} />
                         <Controls player={hero ? heroPlayer : player} count={count} compact={hero} />
                     </div>
                     {hero ? (
-                        <p className={styles.heroFoot}>
+                        <p className={styles["heroFoot"]}>
                             The page starts this code with the real library. Each step is a statement or the end of an <code>await</code>.{" "}
                             <Link to="/explore/debugger">Open the debugger</Link>, or <Link to="/explore/playground">write your own code in the playground</Link>.
                         </p>
                     ) : (
-                        <div className={styles.lower}>
-                            <Panel className={styles.stepPanel} title="Step">
+                        <div className={styles["lower"]}>
+                            <Panel className={styles["stepPanel"]} title="Step">
                                 <StepView {...viewProps} compare={compareTrace} />
                             </Panel>
                             <Panel
-                                className={styles.consolePanel}
+                                className={styles["consolePanel"]}
                                 title="Console"
                                 aside={(
-                                    <label className={styles.compareSelect}>
+                                    <label className={styles["compareSelect"]}>
                                         Compare with
                                         <select value={compare} onChange={(event) => setCompare(event.target.value as CompareMode | "none")}>
                                             <option value="none">nothing</option>
@@ -302,7 +302,7 @@ export function ContextDebugger({ source, scenario : initial = "two-requests", s
                                 )}
                             >
                                 {compare !== "none" && compareError !== undefined ? (
-                                    <div className={styles.failed}>
+                                    <div className={styles["failed"]}>
                                         <p role="alert">The comparison did not start: {compareError}</p>
                                         <button type="button" className="button" onClick={() => setCompareAttempt(value => value + 1)}>Try again</button>
                                     </div>
@@ -312,15 +312,15 @@ export function ContextDebugger({ source, scenario : initial = "two-requests", s
                             </Panel>
                         </div>
                     )}
-                    {trace.error ? <p className={styles.error} role="alert">The scenario stopped with an error: {trace.error}</p> : null}
+                    {trace.error ? <p className={styles["error"]} role="alert">The scenario stopped with an error: {trace.error}</p> : null}
                 </>
             ) : traceError !== undefined ? (
-                <div className={`${styles.loading} ${styles.failed}`}>
+                <div className={`${styles["loading"]} ${styles["failed"]}`}>
                     <p role="alert">The scenario did not start: {traceError}</p>
                     <button type="button" className="button" onClick={() => setAttempt(value => value + 1)}>Try again</button>
                 </div>
             ) : (
-                <p className={styles.loading} data-loading="true" aria-busy="true">The scenario starts.</p>
+                <p className={styles["loading"]} data-loading="true" aria-busy="true">The scenario starts.</p>
             )}
         </section>
     );

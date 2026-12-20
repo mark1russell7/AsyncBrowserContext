@@ -64,27 +64,27 @@ export function HomePage() {
     const sections = useSections().filter(section => section.card);
     const transform = examples.find(example => example.id === "async-function") ?? examples[0];
     return (
-        <div className={styles.page}>
+        <div className={styles["page"]}>
             <title>{`${SITE_NAME}: AsyncLocalStorage for the browser`}</title>
-            <section className={styles.hero} aria-labelledby="home-title">
-                <div className={styles.heroText}>
-                    <p className={styles.eyebrow}>TC39 AsyncContext · Node.js AsyncLocalStorage</p>
-                    <h1 id="home-title" className={styles.title}>AsyncLocalStorage for the browser</h1>
-                    <p className={styles.lead}>
+            <section className={styles["hero"]} aria-labelledby="home-title">
+                <div className={styles["heroText"]}>
+                    <p className={styles["eyebrow"]}>TC39 AsyncContext · Node.js AsyncLocalStorage</p>
+                    <h1 id="home-title" className={styles["title"]}>AsyncLocalStorage for the browser</h1>
+                    <p className={styles["lead"]}>
                         Set a value one time, for example a request ID. All the code of that operation gets the value:
                         after <code>await</code>, in promise callbacks, timers, event listeners and generators.
                     </p>
-                    <p className={styles.subLead}>
+                    <p className={styles["subLead"]}>
                         A Vite plugin or a Babel preset changes your async functions. A small runtime keeps the context.
                         On Node.js, the package uses the native <code>AsyncLocalStorage</code>.
                     </p>
                     <InstallCommand />
-                    <p className={styles.actions}>
+                    <p className={styles["actions"]}>
                         <Link className="button" data-variant="primary" to="/docs/getting-started">Read the guide</Link>
                         <Link className="button" to="/explore/debugger">Open the debugger</Link>
-                        <a className={`button ${styles.githubButton}`} href={REPOSITORY_URL}><GitHubMark />GitHub</a>
+                        <a className={`button ${styles["githubButton"]}`} href={REPOSITORY_URL}><GitHubMark />GitHub</a>
                     </p>
-                    <p className={styles.worksWith}>
+                    <p className={styles["worksWith"]}>
                         <span>Works with</span>
                         {WORKS_WITH.map(item => <Link key={item.label} to={item.to}>{item.label}</Link>)}
                     </p>
@@ -92,15 +92,15 @@ export function HomePage() {
                 <HomeStats />
             </section>
 
-            <section className={styles.demo} aria-label="A live example">
-                <Suspense fallback={<Loading text="The live example loads." className={styles.heroLoading} />}>
+            <section className={styles["demo"]} aria-label="A live example">
+                <Suspense fallback={<Loading text="The live example loads." className={styles["heroLoading"]} />}>
                     <ContextDebugger variant="hero" scenario="two-requests" />
                 </Suspense>
             </section>
 
-            <section className={styles.band} aria-labelledby="problem-title">
-                <div className={styles.bandText}>
-                    <h2 id="problem-title" className={styles.bandTitle}>A global variable is not sufficient</h2>
+            <section className={styles["band"]} aria-labelledby="problem-title">
+                <div className={styles["bandText"]}>
+                    <h2 id="problem-title" className={styles["bandTitle"]}>A global variable is not sufficient</h2>
                     <p>
                         Two requests run at the same time. Each request keeps its ID in a variable, and writes the ID to the log after each <code>await</code>.
                     </p>
@@ -108,19 +108,19 @@ export function HomePage() {
                         With one global variable, the second request changes the value while the first request waits. After the <code>await</code>, the first
                         request writes the ID of the second request. The library keeps one value for each request.
                     </p>
-                    <p className={styles.bandNote}>The page starts the two runs when it loads, with the same code. The lines below are the real output.</p>
+                    <p className={styles["bandNote"]}>The page starts the two runs when it loads, with the same code. The lines below are the real output.</p>
                 </div>
-                <Suspense fallback={<Loading text="The two runs start." className={styles.compareLoading} />}>
+                <Suspense fallback={<Loading text="The two runs start." className={styles["compareLoading"]} />}>
                     <CompareConsoles />
                 </Suspense>
             </section>
 
-            <section className={styles.how} aria-labelledby="how-title">
-                <h2 id="how-title" className={styles.sectionTitle}>How the library operates</h2>
-                <ol className={styles.steps}>
-                    <li className={styles.step}>
-                        <div className={styles.stepText}>
-                            <span className={styles.stepNumber}>1</span>
+            <section className={styles["how"]} aria-labelledby="how-title">
+                <h2 id="how-title" className={styles["sectionTitle"]}>How the library operates</h2>
+                <ol className={styles["steps"]}>
+                    <li className={styles["step"]}>
+                        <div className={styles["stepText"]}>
+                            <span className={styles["stepNumber"]}>1</span>
                             <h3>The transform</h3>
                             <p>
                                 A native <code>await</code> does not tell JavaScript code when the function continues. Thus, the Vite plugin or the Babel preset
@@ -129,16 +129,16 @@ export function HomePage() {
                             <p><Link to="/explore/transform">Look at more examples of the transform</Link></p>
                         </div>
                         {transform ? (
-                            <div className={styles.transform}>
+                            <div className={styles["transform"]}>
                                 <HighlightedCode lines={transform.inputLines} label="Your code" />
-                                <span className={styles.arrow} aria-hidden="true">↓ the preset</span>
+                                <span className={styles["arrow"]} aria-hidden="true">↓ the preset</span>
                                 <HighlightedCode lines={transform.outputLines} label="The output of the preset" />
                             </div>
                         ) : null}
                     </li>
-                    <li className={styles.step}>
-                        <div className={styles.stepText}>
-                            <span className={styles.stepNumber}>2</span>
+                    <li className={styles["step"]}>
+                        <div className={styles["stepText"]}>
+                            <span className={styles["stepNumber"]}>2</span>
                             <h3>The frames</h3>
                             <p>
                                 Each <code>run()</code> makes a frame below the current frame. Before each step of a function, the runtime makes the frame of the
@@ -146,13 +146,13 @@ export function HomePage() {
                             </p>
                             <p><Link to="/docs/concepts/contexts-and-frames">Read about contexts and frames</Link></p>
                         </div>
-                        <Suspense fallback={<Loading text="The scenario starts." className={styles.snapshotLoading} />}>
+                        <Suspense fallback={<Loading text="The scenario starts." className={styles["snapshotLoading"]} />}>
                             <FrameSnapshot />
                         </Suspense>
                     </li>
-                    <li className={styles.step}>
-                        <div className={styles.stepText}>
-                            <span className={styles.stepNumber}>3</span>
+                    <li className={styles["step"]}>
+                        <div className={styles["stepText"]}>
+                            <span className={styles["stepNumber"]}>3</span>
                             <h3>The patches</h3>
                             <p>
                                 A callback gets the context of the code that registered it. The runtime patches the APIs that call callbacks later. The patches keep
@@ -160,18 +160,18 @@ export function HomePage() {
                             </p>
                             <p><Link to="/docs/concepts/patched-apis">Read the list of patched APIs</Link></p>
                         </div>
-                        <ul className={styles.patches}>
+                        <ul className={styles["patches"]}>
                             {PATCHES.map(group => (
                                 <li key={group.group}>
-                                    <span className={styles.patchGroup}>{group.group}</span>
-                                    <span className={styles.patchList}>{group.apis.map(api => <code key={api}>{api}</code>)}</span>
+                                    <span className={styles["patchGroup"]}>{group.group}</span>
+                                    <span className={styles["patchList"]}>{group.apis.map(api => <code key={api}>{api}</code>)}</span>
                                 </li>
                             ))}
                         </ul>
                     </li>
-                    <li className={styles.step}>
-                        <div className={styles.stepText}>
-                            <span className={styles.stepNumber}>4</span>
+                    <li className={styles["step"]}>
+                        <div className={styles["stepText"]}>
+                            <span className={styles["stepNumber"]}>4</span>
                             <h3>The boundaries</h3>
                             <p>
                                 Code without the transform cannot get the context of a different operation. At most, it gets no context after its own native{" "}
@@ -179,12 +179,12 @@ export function HomePage() {
                             </p>
                             <p><Link to="/docs/concepts/boundaries">Read about the boundaries</Link></p>
                         </div>
-                        <ul className={`${styles.patches} ${styles.boundaries}`} aria-label="What to do at each boundary">
+                        <ul className={`${styles["patches"]} ${styles["boundaries"]}`} aria-label="What to do at each boundary">
                             {BOUNDARIES.map(item => (
                                 <li key={item.other}>
-                                    <span className={styles.patchGroup}>{item.other}</span>
-                                    <span className={styles.patchList}>
-                                        <span className={styles.boundaryAction}>{item.action}</span>
+                                    <span className={styles["patchGroup"]}>{item.other}</span>
+                                    <span className={styles["patchList"]}>
+                                        <span className={styles["boundaryAction"]}>{item.action}</span>
                                         {item.tool === undefined ? null : <code>{item.tool}</code>}
                                     </span>
                                 </li>
@@ -194,15 +194,15 @@ export function HomePage() {
                 </ol>
             </section>
 
-            <section className={styles.sections} aria-labelledby="sections-title">
-                <h2 id="sections-title" className={styles.sectionTitle}>What this site holds</h2>
-                <ul className={styles.cards}>
+            <section className={styles["sections"]} aria-labelledby="sections-title">
+                <h2 id="sections-title" className={styles["sectionTitle"]}>What this site holds</h2>
+                <ul className={styles["cards"]}>
                     {sections.map(section => {
                         const Detail = section.card?.Detail;
                         return (
-                            <li key={section.id} className={styles.card}>
-                                <h3 className={styles.cardTitle}><Link to={section.path}>{section.label}</Link></h3>
-                                <p className={styles.cardText}>{section.card?.summary}</p>
+                            <li key={section.id} className={styles["card"]}>
+                                <h3 className={styles["cardTitle"]}><Link to={section.path}>{section.label}</Link></h3>
+                                <p className={styles["cardText"]}>{section.card?.summary}</p>
                                 {Detail ? <Detail /> : null}
                             </li>
                         );

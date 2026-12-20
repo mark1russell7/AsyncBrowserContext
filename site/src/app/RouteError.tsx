@@ -19,7 +19,7 @@ function describe(error : unknown) : { title : string; text : string } {
 export function RouteError() {
     const { title, text } = describe(useRouteError());
     return (
-        <div className={styles.page}>
+        <div className={styles["page"]}>
             <title>{`Error – ${SITE_NAME}`}</title>
             {/* Only the message is the alert. The buttons and the links are not part of it. */}
             <div role="alert">

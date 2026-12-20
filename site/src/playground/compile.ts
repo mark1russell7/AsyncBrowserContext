@@ -23,8 +23,12 @@ const BABEL_OPTIONS = { babelrc : false, configFile : false, envName : "producti
 /** A problem in the code of the playground, with the line of the problem if Babel gives it. */
 export class CompileError extends Error {
     override name = "CompileError";
-    constructor(message : string, readonly line? : number, readonly column? : number) {
+    readonly line : number | undefined;
+    readonly column : number | undefined;
+    constructor(message : string, line? : number, column? : number) {
         super(message);
+        this.line = line;
+        this.column = column;
     }
 }
 

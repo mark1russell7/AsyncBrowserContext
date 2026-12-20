@@ -28,7 +28,7 @@ export function ContentRoute({ section, label } : ContentRouteProps) {
         if (below) return <Navigate to={below.path} replace />;
         const first = registry.pages(section)[0];
         return (
-            <div className={styles.missing}>
+            <div className={styles["missing"]}>
                 <title>{`Page not found – ${label}`}</title>
                 <h1>There is no page at this path</h1>
                 <p>The {label} section has no page at <code>/{section}/{slug}</code>.</p>
