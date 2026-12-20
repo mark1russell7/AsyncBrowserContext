@@ -234,12 +234,6 @@
         ],
         "reason": "The 25 JavaScript files of 2026-11-25 stay JavaScript: fixtures of untransformed and compiled code, the apps of the bundler and smoke tests, the debugger scenarios that the site shows as JavaScript, and configs that a tool reads as JavaScript (stryker, next). The list only gets shorter, and a new JavaScript file fails."
       },
-      "trust-policy": {
-        "ignore": [
-          "pnpm-workspace.yaml"
-        ],
-        "reason": "pnpm-workspace.yaml has no trustPolicy on 2026-11-25. A trust policy changes which versions an install takes, so it gets its own pull request with a full CI run. The end: a pull request that fixes the repository rules of the conventions check."
-      },
       "cue-preset": {
         "ignore": [
           "site/tsconfig.json"
