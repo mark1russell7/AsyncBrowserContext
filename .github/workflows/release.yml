@@ -64,7 +64,7 @@ jobs:
   build:
     name: Build and pack
     needs: verify
-    uses: mark1russell7/template/.github/workflows/reusable-release-build.yml@3f74fbb093b1a8db111817c3a51d53e670a8a895 # main
+    uses: mark1russell7/template/.github/workflows/reusable-release-build.yml@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
     permissions:
       contents: read
 
@@ -74,7 +74,7 @@ jobs:
     name: Version pull request
     needs: build
     if: ${{ !cancelled() && needs.build.result == 'success' && (needs.build.outputs.mode == 'version' || needs.build.outputs.drift != '') }}
-    uses: mark1russell7/template/.github/workflows/reusable-release-version.yml@3f74fbb093b1a8db111817c3a51d53e670a8a895 # main
+    uses: mark1russell7/template/.github/workflows/reusable-release-version.yml@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
     permissions:
       # The branch changeset-release/main and the pull request
       contents: write
@@ -102,14 +102,14 @@ jobs:
       # this repository and release.yml. It downloads the artifact "release" and publishes each
       # version that npm does not have, with provenance (.github/actions/npm-publish of the template).
       - id: publish
-        uses: mark1russell7/template/.github/actions/npm-publish@3f74fbb093b1a8db111817c3a51d53e670a8a895 # main
+        uses: mark1russell7/template/.github/actions/npm-publish@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
 
   tag:
     name: Git tag and GitHub release
     needs: [build, publish]
     # Also after a failed publish: each version that it published before the failure gets its tag.
     if: ${{ !cancelled() && needs.build.result == 'success' && needs.build.outputs.mode != 'version' }}
-    uses: mark1russell7/template/.github/workflows/reusable-release-tag.yml@3f74fbb093b1a8db111817c3a51d53e670a8a895 # main
+    uses: mark1russell7/template/.github/workflows/reusable-release-tag.yml@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
     permissions:
       contents: write
     with:
