@@ -3,7 +3,7 @@ import type { ContentEntry, ContentModule } from "./types";
 /** The content folder, from the repository root. */
 export const CONTENT_SOURCE_ROOT = "site/content";
 
-// The frontmatter loads eagerly through `?frontmatter` (see build/frontmatter-plugin.ts).
+// The frontmatter loads eagerly through `?frontmatter` (see tooling/frontmatter-plugin.ts).
 // Each page component loads lazily, in its own chunk.
 const frontmatters = import.meta.glob<unknown>("../../content/**/*.mdx", {
     eager : true,

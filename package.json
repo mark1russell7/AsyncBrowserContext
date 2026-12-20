@@ -240,12 +240,6 @@
         ],
         "reason": "The site has its own tsconfig.json on 2026-11-25, not a preset of @mark1russell7/cue. The end: a pull request that fixes the repository rules of the conventions check."
       },
-      "no-build-output": {
-        "ignore": [
-          "site/build/"
-        ],
-        "reason": "Git keeps 44 files of site/build/ on 2026-11-25. The end: a pull request that fixes the repository rules of the conventions check."
-      },
       "api-report-script": {
         "off": "The repository has no API report on 2026-11-25. The end: a pull request that fixes the repository rules of the conventions check."
       },

@@ -1,4 +1,4 @@
-// The build also imports this module (refer to build/content-files.ts and build/static-routes.ts).
+// The build also imports this module (refer to tooling/content-files.ts and tooling/static-routes.ts).
 import { folderLabel, type ContentPage, type ContentRegistry } from "@mark1russell7/site-pages/react";
 
 /**

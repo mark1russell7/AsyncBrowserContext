@@ -15,7 +15,7 @@ export type ContentRouteProps = {
 /**
  * The route element of a content section. It finds the page for the path after the section.
  * A folder without a page of its own, for example "/docs/concepts", goes to the first page of the folder.
- * The build writes the same redirect for each such folder (refer to `build/static-routes.ts`).
+ * The build writes the same redirect for each such folder (refer to `tooling/static-routes.ts`).
  */
 export function ContentRoute({ section, label } : ContentRouteProps) {
     const registry = useContentRegistry<ContentModule>();

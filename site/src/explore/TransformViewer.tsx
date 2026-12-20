@@ -11,7 +11,7 @@ export type TransformViewerProps = {
 /**
  * The transform viewer. It shows the input and the output of the Babel preset
  * of the library for each example. The build of the site makes the output with
- * the real preset (refer to `build/transform-examples.ts`).
+ * the real preset (refer to `tooling/transform-examples.ts`).
  */
 export function TransformViewer({ example : initialExample } : TransformViewerProps) {
     const [selectedId, setSelectedId] = useState(initialExample ?? examples[0]?.id ?? "");

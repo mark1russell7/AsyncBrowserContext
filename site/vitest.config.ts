@@ -22,7 +22,7 @@ export default mergeConfig(viteConfig, defineConfig({
                 test : {
                     name : "site (node)",
                     environment : "node",
-                    include : ["build/**/*.test.ts", "src/**/*.test.{ts,tsx}"],
+                    include : ["tooling/**/*.test.ts", "src/**/*.test.{ts,tsx}"],
                     exclude : ["**/node_modules/**", "**/*.browser.test.{ts,tsx}"],
                 },
             },
