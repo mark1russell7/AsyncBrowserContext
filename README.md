@@ -320,6 +320,7 @@ Set `BROWSERS=chromium,firefox,webkit` to select the browsers. Playwright WebKit
 - [Testing](docs/testing.md)
 - [Performance](docs/performance.md)
 - [Change history](CHANGELOG.md)
+- [Roadmap](docs/ROADMAP.md)
 
 The documentation follows ASD-STE100 Simplified Technical English. `pnpm lint:ste` examines it.
 

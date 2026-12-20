@@ -21,8 +21,8 @@ concurrency:
 jobs:
   # The shared CI of the template (reusable-ci.yml, CI.md). Each Node.js version of the matrix runs the scripts of the
   # input scripts, in sequence. check:api compares the API report (test/api/public-api.txt) with the built types.
-  # lint:ste examines the writing rules (ASD-STE100) of the README, the documents, the site and the TSDoc comments. On a pull request, the shared CI also starts the release check, the changeset check and the
-  # release window.
+  # lint:ste examines the writing rules (ASD-STE100) of the README, the documents, the site and the TSDoc comments.
+  # On a pull request, the shared CI also starts the release check, the changeset check and the release window.
   ci:
     uses: mark1russell7/template/.github/workflows/reusable-ci.yml@3f74fbb093b1a8db111817c3a51d53e670a8a895 # main
     with:
