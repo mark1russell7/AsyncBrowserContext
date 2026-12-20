@@ -309,6 +309,7 @@ The runtime is 6.0 kB with gzip, and zone.js 0.16.3 is 11.8 kB. The transform ad
 | `pnpm bench:size` | The size of the runtime, and the size that the transform adds to a set of npm packages |
 | `pnpm lint:ste` | The STE linter of the documentation and the TSDoc comments |
 | `pnpm test:ste-lint` | The tests of the STE linter (`tools/ste-lint`) |
+| `pnpm check:api` | Compares the built types with the API report `test/api/public-api.txt`. After a change of the API, start `pnpm build` and `pnpm exec api-report update` |
 
 Set `BROWSERS=chromium,firefox,webkit` to select the browsers. Playwright WebKit does not start on all Windows computers, so the default on Windows is Chromium and Firefox. `docs/testing.md` tells more.
 

@@ -150,7 +150,8 @@
     "test:bundlers": "pnpm build && tsx test/bundlers/run.ts",
     "bench:size": "tsx bench/size.ts",
     "bench:browsers": "tsx bench/browsers.ts",
-    "check:conventions": "conventions check"
+    "check:conventions": "conventions check",
+    "check:api": "api-report check"
   },
   "dependencies": {
     "@babel/core": "^8.0.7",
@@ -173,6 +174,7 @@
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
+    "@mark1russell7/api-report": "^0.5.38",
     "@mark1russell7/conventions": "^0.68.0",
     "@mark1russell7/rigor-generators": "^0.2.0",
     "@opentelemetry/api": "^1.9.1",
@@ -233,9 +235,6 @@
           "test/smoke/fixture/vite.config.js"
         ],
         "reason": "The 25 JavaScript files of 2026-11-25 stay JavaScript: fixtures of untransformed and compiled code, the apps of the bundler and smoke tests, the debugger scenarios that the site shows as JavaScript, and configs that a tool reads as JavaScript (stryker, next). The list only gets shorter, and a new JavaScript file fails."
-      },
-      "api-report-script": {
-        "off": "The repository has no API report on 2026-11-25. The end: a pull request that fixes the repository rules of the conventions check."
       },
       "roadmap-parses": {
         "ignore": [
