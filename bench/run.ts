@@ -21,6 +21,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { transformAsync } from "@babel/core";
+import { median } from "@mark1russell7/rigor-statistics";
 import ts from "typescript";
 import preset from "../src/babel/preset.js";
 
@@ -123,12 +124,6 @@ async function prepare(benchCase : Case) : Promise<string> {
 function run(child : string) : TaskResult[] {
     const output = execFileSync(process.execPath, [child], { cwd : root, encoding : "utf8" });
     return JSON.parse(output) as TaskResult[];
-}
-
-function median(values : readonly number[]) : number {
-    const sorted = [...values].sort((a, b) => a - b);
-    const middle = Math.floor(sorted.length / 2);
-    return sorted.length % 2 === 1 ? sorted[middle] as number : ((sorted[middle - 1] as number) + (sorted[middle] as number)) / 2;
 }
 
 async function main() : Promise<void> {
