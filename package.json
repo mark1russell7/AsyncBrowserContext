@@ -192,6 +192,12 @@
   },
   "conventions": {
     "rules": {
+      "follow-hash": {
+        "ignore": [
+          "site/src/app/scroll.ts"
+        ],
+        "reason": "useScrollToHashTarget reads the hash from useLocation of React Router, which gives each change of the hash. The effect has location.hash in its dependencies."
+      },
       "no-console": {
         "baseline": 0,
         "failFrom": "2026-12-03",

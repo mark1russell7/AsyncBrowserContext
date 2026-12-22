@@ -64,6 +64,29 @@ describe("the playground", () => {
         expect(container.querySelector("[role='status']")).toBeNull();
     });
 
+    it("shows the code of a second link in the same tab, and does not start it", async () => {
+        history.replaceState(history.state, "", `#code=${encode("log(\"first\");\n")}`);
+        render();
+        const textarea = container.querySelector("textarea");
+        expect(textarea?.value).toBe("log(\"first\");\n");
+        location.hash = `code=${encode("log(\"second\");\n")}`;
+        await vi.waitFor(() => expect(textarea?.value).toBe("log(\"second\");\n"));
+        expect(container.querySelector("[role='status']")?.textContent).toContain("This code comes from a link");
+        await new Promise(resolve => setTimeout(resolve, 300));
+        expect(container.querySelector("section[aria-label='Context debugger']")).toBeNull();
+    });
+
+    it("keeps the code when the hash changes to a hash with no code", async () => {
+        render();
+        const textarea = container.querySelector("textarea");
+        const before = textarea?.value;
+        const changed = new Promise(resolve => window.addEventListener("hashchange", resolve, { once : true }));
+        location.hash = "another-part";
+        await changed;
+        expect(textarea?.value).toBe(before);
+        expect(container.querySelector("[role='status']")).toBeNull();
+    });
+
     it("loads a scenario again when the reader selects the same scenario a second time", () => {
         render();
         const select = container.querySelector("select");

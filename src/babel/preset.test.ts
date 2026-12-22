@@ -28,6 +28,23 @@ function countBindCalls(text : string) : number {
     return text.match(/(?:\b_bindGenerator\d*|\.bindGenerator\))\(/g)?.length ?? 0;
 }
 
+/** The helper functions that Babel adds to a file with `for await`. */
+const BABEL_HELPERS : ReadonlySet<string> = new Set(["_asyncIterator", "AsyncFromSyncIterator"]);
+
+/**
+ * Removes the body of each helper function of Babel. The text of a helper changes with the version of `@babel/helpers`,
+ * and it is not output of the preset. The name stays, so the snapshot shows that the file has the helper.
+ */
+function withoutHelperBodies(code : string) : string {
+    let text = code;
+    const body = parseSync(code, { babelrc : false, configFile : false, sourceType : "module" })?.program.body ?? [];
+    for (const node of body.toReversed()) {
+        if (!types.isFunctionDeclaration(node) || !BABEL_HELPERS.has(node.id?.name ?? "")) continue;
+        text = `${text.slice(0, node.start ?? 0)}function ${node.id?.name}() { /* a helper of Babel */ }${text.slice(node.end ?? 0)}`;
+    }
+    return text;
+}
+
 /** The inputs of the output snapshots. Each input shows one form of async function or generator. */
 const FIXTURES : Readonly<Record<string, string>> = {
     "async-function-declaration" : "async function load(id) { const data = await fetch(id); return { data, at: await now() }; }",
@@ -49,7 +66,7 @@ describe("the Babel preset", () => {
             const output = await transform(input);
             // Babel keeps a top-level for await, so that file does not change
             expect(output.changed).toBe(name !== "top-level-for-await");
-            await expect(`// Input:\n// ${input}\n\n${output.code}\n`).toMatchFileSnapshot(`./__snapshots__/${name}.js.txt`);
+            await expect(`// Input:\n// ${input}\n\n${withoutHelperBodies(output.code)}\n`).toMatchFileSnapshot(`./__snapshots__/${name}.js.txt`);
         });
     }
 
