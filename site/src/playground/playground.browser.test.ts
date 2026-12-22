@@ -28,6 +28,11 @@ describe("the playground", () => {
         expect(trace.logs.map(log => log.text)).toEqual(["r-2 Grace", "r-2 Ada"]);
     });
 
+    it("leaves no process object in the page after the compile", () => {
+        compilePlayground(TWO_REQUESTS);
+        expect("process" in globalThis).toBe(false);
+    });
+
     it("stops a loop without an end", async () => {
         const trace = await tracePlayground(compilePlayground("let turns = 0;\nwhile (true) {}\n"), "library");
         expect(trace.error).toMatch(/more than 4000 steps/);

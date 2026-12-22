@@ -2,6 +2,7 @@ import { parseSync, transformSync, types, type NodePath, type PluginObject, type
 import preset from "../../../src/babel/preset";
 import { instrumentScenario } from "../../tooling/instrument";
 import { HELPER_NAMES } from "../debugger/helper-names";
+import { withProcessEnv } from "./process-shim";
 
 /** The property of `globalThis` that gives the classes, the helpers and the runtime to the code of the playground. */
 export const PLAYGROUND_GLOBAL = "__abcPlayground";
@@ -17,7 +18,7 @@ const LIBRARY = "async-browser-context";
 const TRACED_LIBRARY = "abc:library";
 const RUNTIME = "abc:runtime";
 
-/** With these options, Babel does not read process.env and the file system, so it operates in the browser. */
+/** With these options, Babel does not read the file system, so it operates in the browser (refer also to `withProcessEnv`). */
 const BABEL_OPTIONS = { babelrc : false, configFile : false, envName : "production", cwd : "/", root : "/", sourceType : "module" } as const;
 
 /** A problem in the code of the playground, with the line of the problem if Babel gives it. */
@@ -87,10 +88,12 @@ function globalImportsPlugin() : PluginObject<PluginPass> {
  */
 export function compilePlayground(source : string) : string {
     try {
-        checkModuleSyntax(source);
-        const instrumented = instrumentScenario(source, { library : TRACED_LIBRARY, helpers : [...HELPER_NAMES, ...PLAYGROUND_TIMERS] });
-        const transformed = transformSync(instrumented, { ...BABEL_OPTIONS, presets : [[preset, { runtime : RUNTIME }]] })?.code ?? "";
-        return transformSync(transformed, { ...BABEL_OPTIONS, plugins : [() => globalImportsPlugin()] })?.code ?? "";
+        return withProcessEnv(() => {
+            checkModuleSyntax(source);
+            const instrumented = instrumentScenario(source, { library : TRACED_LIBRARY, helpers : [...HELPER_NAMES, ...PLAYGROUND_TIMERS] });
+            const transformed = transformSync(instrumented, { ...BABEL_OPTIONS, presets : [[preset, { runtime : RUNTIME }]] })?.code ?? "";
+            return transformSync(transformed, { ...BABEL_OPTIONS, plugins : [() => globalImportsPlugin()] })?.code ?? "";
+        });
     } catch (error) {
         throw fromBabelError(error);
     }
