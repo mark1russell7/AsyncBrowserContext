@@ -20,13 +20,13 @@ concurrency:
 
 jobs:
   # The shared CI of the template (reusable-ci.yml, CI.md). Each Node.js version of the matrix runs the scripts of the
-  # input scripts, in sequence. lint:ste examines the writing rules (ASD-STE100) of the README, the documents, the site
-  # and the TSDoc comments. On a pull request, the shared CI also starts the release check, the changeset check and the
-  # release window.
+  # input scripts, in sequence. check:api compares the API report (test/api/public-api.txt) with the built types.
+  # lint:ste examines the writing rules (ASD-STE100) of the README, the documents, the site and the TSDoc comments.
+  # On a pull request, the shared CI also starts the release check, the changeset check and the release window.
   ci:
     uses: mark1russell7/template/.github/workflows/reusable-ci.yml@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
     with:
-      scripts: build typecheck test:node test:memory lint:ste test:ste-lint check:conventions
+      scripts: build typecheck check:api test:node test:memory lint:ste test:ste-lint check:conventions
       # The Babel 8 packages need Node.js 22.18 or later, or 24.11 or later.
       # The matrix has these minimum versions and the newest version of each line.
       node-versions: '["22.18.0", "22", "24.11.0", "24"]'

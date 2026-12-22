@@ -115,19 +115,19 @@ export function Mermaid({ chart, title, caption } : MermaidProps) {
 
     const label = title ?? "Diagram";
     return (
-        <figure className={styles.figure} aria-busy={state.status === "loading" ? true : undefined} data-loading={state.status === "loading" ? "" : undefined}>
+        <figure className={styles["figure"]} aria-busy={state.status === "loading" ? true : undefined} data-loading={state.status === "loading" ? "" : undefined}>
             {state.status === "ready" ? (
-                <div className={styles.diagram} role="img" aria-label={label} dangerouslySetInnerHTML={{ __html : state.svg }} />
+                <div className={styles["diagram"]} role="img" aria-label={label} dangerouslySetInnerHTML={{ __html : state.svg }} />
             ) : null}
-            {state.status === "loading" ? <p className={styles.status}>The diagram loads.</p> : null}
+            {state.status === "loading" ? <p className={styles["status"]}>The diagram loads.</p> : null}
             {state.status === "error" ? (
-                <p className={styles.status}>The diagram did not render: {state.message}</p>
+                <p className={styles["status"]}>The diagram did not render: {state.message}</p>
             ) : null}
-            <details className={styles.source}>
+            <details className={styles["source"]}>
                 <summary>Show the diagram source</summary>
                 <pre><code>{chart.trim()}</code></pre>
             </details>
-            {caption ? <figcaption className={styles.caption}>{caption}</figcaption> : null}
+            {caption ? <figcaption className={styles["caption"]}>{caption}</figcaption> : null}
         </figure>
     );
 }

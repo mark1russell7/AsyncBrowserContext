@@ -10,7 +10,7 @@ describe("the site modules that the library transforms", () => {
         expect(isSiteModule("/other/site/src/a.ts")).toBe(false);
         expect(isSiteModule("/repo/site/node_modules/x/site/src/a.js")).toBe(false);
         expect(isSiteModule("/repo/site/srcx/a.ts")).toBe(false);
-        expect(isSiteModule("/repo/site/build/a.ts")).toBe(false);
+        expect(isSiteModule("/repo/site/tooling/a.ts")).toBe(false);
         expect(isSiteModule("\0virtual:search-index")).toBe(false);
     });
 

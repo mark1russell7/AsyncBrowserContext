@@ -32,6 +32,9 @@ importers:
       '@changesets/cli':
         specifier: ^3.1.0
         version: 3.2.0
+      '@mark1russell7/api-report':
+        specifier: ^0.5.38
+        version: 0.5.40
       '@mark1russell7/conventions':
         specifier: ^0.69.1
         version: 0.69.1
@@ -114,6 +117,9 @@ importers:
       '@babel/core':
         specifier: ^8.0.7
         version: 8.1.9
+      '@mark1russell7/cue':
+        specifier: ^2.1.5
+        version: 2.1.6
       '@mark1russell7/text':
         specifier: ^0.0.43
         version: 0.0.43
@@ -866,12 +872,27 @@ packages:
     resolution: {integrity: sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ==}
     engines: {node: '>=20.0.0'}
 
+  '@mark1russell7/api-report@0.5.40':
+    resolution: {integrity: sha512-ZQEdqdpR10+Y0foEaLdVoyrs0EWZRDFsaLIX+1tfpWwbzj7ULmsFVZXGEZ8WvLFtSbn4V9JyuiCj+6WvVePwrw==}
+    engines: {node: '>=22'}
+    hasBin: true
+
   '@mark1russell7/code-shape@0.0.2':
     resolution: {integrity: sha512-gUZF7TJ4cQRvh4V3jQNSIzRNzMpGcI8u9MdfGbrR7rE7pkiOB+xbM45b3EWwK0YXu2FQpDEHUx/JjIQIMDOIXg==}
     engines: {node: '>=22'}
 
   '@mark1russell7/conventions@0.69.1':
     resolution: {integrity: sha512-e7CcQDInmZ0z2ZddYjM/n/AxqZzjzVJB4htp6uZxQXOyFOvrSUzImM8g9RZtvL7pRkEjtF/U1EI06tY7Lpp4xw==}
+    engines: {node: '>=22'}
+    hasBin: true
+
+  '@mark1russell7/conventions@0.70.1':
+    resolution: {integrity: sha512-JCVESbn7PTBB8ZLl4Enn/Eyyynh+ojjkRMxb41T0c+6O2PNlRPSnQ2Aq5geW3mA5LkOD8Ti9wjZJ862wAWDThw==}
+    engines: {node: '>=22'}
+    hasBin: true
+
+  '@mark1russell7/cue@2.1.6':
+    resolution: {integrity: sha512-msYQ8yMDaI0Q0sRPPpy+uzvZvXNaBbddbvkKtfTCFcklVdfgDFzjuIynbI0OQpJwZrmrnNT/vm20mYnf0bOCPg==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -3786,6 +3807,10 @@ snapshots:
       tinyglobby: 0.2.17
       yaml: 2.9.1
 
+  '@mark1russell7/api-report@0.5.40':
+    dependencies:
+      '@mark1russell7/conventions': 0.70.1
+
   '@mark1russell7/code-shape@0.0.2': {}
 
   '@mark1russell7/conventions@0.69.1':
@@ -3794,6 +3819,15 @@ snapshots:
       '@mark1russell7/text': 0.0.39
       acorn: 8.19.2
       yaml: 2.9.1
+
+  '@mark1russell7/conventions@0.70.1':
+    dependencies:
+      '@mark1russell7/code-shape': 0.0.2
+      '@mark1russell7/text': 0.0.40
+      acorn: 8.19.2
+      yaml: 2.9.1
+
+  '@mark1russell7/cue@2.1.6': {}
 
   '@mark1russell7/files@0.0.13': {}
 

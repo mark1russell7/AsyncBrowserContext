@@ -49,14 +49,14 @@ function Swimlanes({ run, scenario } : { run : ScenarioRun; scenario : Scenario 
     const reads = run.reads;
     const counts = summarize(reads);
     return (
-        <section className={styles.panel} aria-label={run.implementation.label}>
-            <p className={styles.panelTitle}>{run.implementation.label}</p>
-            <p className={styles.meta}>{run.implementation.description}</p>
-            <ul className={styles.counts}>
+        <section className={styles["panel"]} aria-label={run.implementation.label}>
+            <p className={styles["panelTitle"]}>{run.implementation.label}</p>
+            <p className={styles["meta"]}>{run.implementation.description}</p>
+            <ul className={styles["counts"]}>
                 <li>{counts.total} reads</li>
-                <li className={styles.count} data-status="correct">{counts.correct} correct</li>
-                <li className={styles.count} data-status="lost">{counts.lost} lost</li>
-                <li className={styles.count} data-status="wrong">{counts.wrong} wrong</li>
+                <li className={styles["count"]} data-status="correct">{counts.correct} correct</li>
+                <li className={styles["count"]} data-status="lost">{counts.lost} lost</li>
+                <li className={styles["count"]} data-status="wrong">{counts.wrong} wrong</li>
             </ul>
             <PlotFigure
                 title={`${scenario.title}: the reads with ${run.implementation.label}`}
@@ -113,15 +113,15 @@ function Swimlanes({ run, scenario } : { run : ScenarioRun; scenario : Scenario 
 function Legend() {
     const theme = useThemeColors();
     return (
-        <ul className={styles.legend} aria-label="Legend">
+        <ul className={styles["legend"]} aria-label="Legend">
             {["A", "B", "C", ROOT].map(value => (
                 <li key={value}>
-                    <span className={styles.swatch} style={{ background : contextColor(theme, value) }} aria-hidden="true" />
+                    <span className={styles["swatch"]} style={{ background : contextColor(theme, value) }} aria-hidden="true" />
                     {value === ROOT ? "Root context (no value)" : `Context ${value}`}
                 </li>
             ))}
-            <li style={{ color : theme.status.warningInk }}><span className={styles.ring} style={{ color : theme.status.warning }} aria-hidden="true" />Lost</li>
-            <li style={{ color : theme.status.criticalInk }}><span className={styles.ring} style={{ color : theme.status.critical }} aria-hidden="true" />Wrong context</li>
+            <li style={{ color : theme.status.warningInk }}><span className={styles["ring"]} style={{ color : theme.status.warning }} aria-hidden="true" />Lost</li>
+            <li style={{ color : theme.status.criticalInk }}><span className={styles["ring"]} style={{ color : theme.status.critical }} aria-hidden="true" />Wrong context</li>
         </ul>
     );
 }
@@ -178,13 +178,13 @@ export function ContextTimeline({ scenario : initialScenario = SCENARIOS[0]!.id,
     const shown = runs.filter(run => run.scenario.id === scenarioId);
 
     return (
-        <div className={styles.widget}>
-            <ul className={styles.choices} aria-label="Scenario">
+        <div className={styles["widget"]}>
+            <ul className={styles["choices"]} aria-label="Scenario">
                 {SCENARIOS.map(candidate => (
                     <li key={candidate.id}>
                         <button
                             type="button"
-                            className={styles.choice}
+                            className={styles["choice"]}
                             aria-pressed={candidate.id === scenarioId}
                             onClick={() => {
                                 setAnnounce(true);
@@ -196,11 +196,11 @@ export function ContextTimeline({ scenario : initialScenario = SCENARIOS[0]!.id,
                     </li>
                 ))}
             </ul>
-            <p className={styles.meta}>Rule {scenario.rule}</p>
-            <p className={styles.summary}>{scenario.summary}</p>
-            <pre ref={codeBox} className={`${styles.code} scroll-cue`} tabIndex={codeScrolls ? 0 : undefined}><code>{scenario.code}</code></pre>
-            <div className={styles.toolbar}>
-                <label className={styles.field} htmlFor={compareId}>
+            <p className={styles["meta"]}>Rule {scenario.rule}</p>
+            <p className={styles["summary"]}>{scenario.summary}</p>
+            <pre ref={codeBox} className={`${styles["code"]} scroll-cue`} tabIndex={codeScrolls ? 0 : undefined}><code>{scenario.code}</code></pre>
+            <div className={styles["toolbar"]}>
+                <label className={styles["field"]} htmlFor={compareId}>
                     Compare the library with
                     <select
                         id={compareId}
@@ -230,12 +230,12 @@ export function ContextTimeline({ scenario : initialScenario = SCENARIOS[0]!.id,
                     Start the scenario again
                 </button>
             </div>
-            {error ? <p className={styles.error} role="alert">The scenario stopped with an error: {error}</p> : null}
+            {error ? <p className={styles["error"]} role="alert">The scenario stopped with an error: {error}</p> : null}
             {/* One live region for the widget. It tells only the counts of each run. */}
             <p className="visually-hidden" aria-live="polite" aria-atomic="true">
                 {announce && !busy ? shown.map(run => countsText(run)).join(" ") : ""}
             </p>
-            <div className={styles.panels} aria-busy={busy && runs.length === 0 ? true : undefined} data-loading={busy && runs.length === 0 ? "" : undefined}>
+            <div className={styles["panels"]} aria-busy={busy && runs.length === 0 ? true : undefined} data-loading={busy && runs.length === 0 ? "" : undefined}>
                 {shown.map(run => (
                     <Swimlanes key={run.implementation.id} run={run} scenario={scenario} />
                 ))}

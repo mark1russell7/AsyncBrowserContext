@@ -9,9 +9,9 @@ export type FigureProps = {
 
 export function Figure({ caption, children } : FigureProps) {
     return (
-        <figure className={styles.figure}>
-            <div className={styles.content}>{children}</div>
-            <figcaption className={styles.caption}>{caption}</figcaption>
+        <figure className={styles["figure"]}>
+            <div className={styles["content"]}>{children}</div>
+            <figcaption className={styles["caption"]}>{caption}</figcaption>
         </figure>
     );
 }

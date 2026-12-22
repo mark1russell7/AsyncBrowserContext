@@ -4,13 +4,13 @@ import { fontPreloadPlugin, normalizeBase, staticSitePlugin } from "@mark1russel
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { asyncContext } from "../src/vite/plugin.ts";
-import { debuggerPlugin } from "./build/debugger-plugin.ts";
-import { searchPlugin } from "./build/search-plugin.ts";
-import { mdxFrontmatterPlugin } from "./build/frontmatter-plugin.ts";
-import { mdxPlugin } from "./build/mdx-plugin.ts";
-import { siteModuleFilter } from "./build/site-modules.ts";
-import { STATIC_SITE } from "./build/static-routes.ts";
-import { transformExamplesPlugin } from "./build/transform-examples-plugin.ts";
+import { debuggerPlugin } from "./tooling/debugger-plugin.ts";
+import { searchPlugin } from "./tooling/search-plugin.ts";
+import { mdxFrontmatterPlugin } from "./tooling/frontmatter-plugin.ts";
+import { mdxPlugin } from "./tooling/mdx-plugin.ts";
+import { siteModuleFilter } from "./tooling/site-modules.ts";
+import { STATIC_SITE } from "./tooling/static-routes.ts";
+import { transformExamplesPlugin } from "./tooling/transform-examples-plugin.ts";
 
 const siteDir = fileURLToPath(new URL(".", import.meta.url));
 
@@ -21,7 +21,7 @@ export const BABEL_BROWSER_ALIASES = [
 ];
 const librarySource = (file : string) : string => path.resolve(siteDir, "..", "src", file);
 
-/** The site files that the library transforms (refer to `build/site-modules.ts`). */
+/** The site files that the library transforms (refer to `tooling/site-modules.ts`). */
 const isSiteModule = siteModuleFilter(siteDir);
 
 export default defineConfig({

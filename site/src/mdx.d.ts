@@ -1,5 +1,5 @@
 /**
- * Types of the `.mdx` page modules (see build/mdx-plugin.ts). The content
+ * Types of the `.mdx` page modules (see tooling/mdx-plugin.ts). The content
  * registry loads pages with `import.meta.glob`, so it does not need this
  * declaration; a direct `import Page from "./page.mdx"` does.
  */

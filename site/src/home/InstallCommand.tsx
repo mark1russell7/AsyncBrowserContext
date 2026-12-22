@@ -12,12 +12,12 @@ export function InstallCommand() {
         return () => window.clearTimeout(timer);
     }, [copied]);
     return (
-        <div className={styles.install}>
-            <span className={styles.prompt} aria-hidden="true">$</span>
+        <div className={styles["install"]}>
+            <span className={styles["prompt"]} aria-hidden="true">$</span>
             <code>{COMMAND}</code>
             <button
                 type="button"
-                className={styles.copy}
+                className={styles["copy"]}
                 onClick={() => {
                     navigator.clipboard?.writeText(COMMAND).then(() => setCopied(true), () => undefined);
                 }}

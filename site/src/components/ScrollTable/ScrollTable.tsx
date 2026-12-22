@@ -39,7 +39,7 @@ export function ScrollTable({ label, children } : ScrollTableProps) {
     return (
         <div
             ref={wrapper}
-            className={styles.scroll}
+            className={styles["scroll"]}
             role={scrolls ? "region" : undefined}
             aria-label={scrolls ? name : undefined}
             tabIndex={scrolls ? 0 : undefined}

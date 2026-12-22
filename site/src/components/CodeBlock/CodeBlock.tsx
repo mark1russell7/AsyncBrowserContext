@@ -11,11 +11,11 @@ export function CodeBlock(props : ComponentProps<"pre">) {
         return () => window.clearTimeout(timer);
     }, [copied]);
     return (
-        <div className={styles.block}>
+        <div className={styles["block"]}>
             <pre ref={code} {...props} />
             <button
                 type="button"
-                className={styles.copy}
+                className={styles["copy"]}
                 aria-label="Copy the code"
                 onClick={() => {
                     navigator.clipboard?.writeText(code.current?.innerText ?? "").then(() => setCopied(true), () => undefined);

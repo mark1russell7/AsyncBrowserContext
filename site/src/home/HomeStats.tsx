@@ -7,7 +7,7 @@ import styles from "./Home.module.css";
 function StatSources({ size, mutation, bench } : { size : Source; mutation : Source; bench : Source }) {
     const sameRun = size.run !== undefined && size.run.id === bench.run?.id;
     return (
-        <p className={styles.statSources}>
+        <p className={styles["statSources"]}>
             {sameRun
                 ? <>The size and the time come from <RunName source={bench} />.</>
                 : <>The size comes from <RunName source={size} />. The time comes from <RunName source={bench} />.</>}
@@ -18,10 +18,10 @@ function StatSources({ size, mutation, bench } : { size : Source; mutation : Sou
 
 function Stat({ value, label, to, loading = false } : { value : string | undefined; label : string; to : string; loading? : boolean }) {
     return (
-        <li className={styles.stat}>
+        <li className={styles["stat"]}>
             <Link to={to}>
-                <span className={styles.statValue} data-loading={loading ? "true" : undefined}>{value ?? (loading ? "…" : "–")}</span>
-                <span className={styles.statLabel}>{label}</span>
+                <span className={styles["statValue"]} data-loading={loading ? "true" : undefined}>{value ?? (loading ? "…" : "–")}</span>
+                <span className={styles["statLabel"]}>{label}</span>
             </Link>
         </li>
     );
@@ -38,8 +38,8 @@ export function HomeStats() {
     // The scenario does 100,000 reads.
     const getValue = get ? `${Math.round((get.libraryMs * 1e6) / 100_000)} ns` : undefined;
     return (
-        <div className={styles.statBlock}>
-            <ul className={styles.stats} aria-label="Measurements">
+        <div className={styles["statBlock"]}>
+            <ul className={styles["stats"]} aria-label="Measurements">
                 <Stat value={sizeValue} loading={size.status === "loading"} label="The full browser runtime, minified and compressed with gzip" to="/docs/concepts/patched-apis" />
                 <Stat value={score} loading={mutation.status === "loading"} label="Mutation score of the runtime and the transform" to="/testing/results" />
                 <Stat value={getValue} loading={bench.status === "loading"} label="The time of one get(), five contexts deep" to="/testing/performance" />

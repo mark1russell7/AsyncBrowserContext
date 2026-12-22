@@ -29,23 +29,23 @@ export function CodeView({ lines : code, trace, index, lanes } : ViewProps & { l
         return map;
     }, [trace, index]);
     return (
-        <pre className={`${styles.code} scroll-cue`} role="group" aria-label={`The code of the scenario. ${step ? `Line ${step.line} is active.` : ""}`}>
+        <pre className={`${styles["code"]} scroll-cue`} role="group" aria-label={`The code of the scenario. ${step ? `Line ${step.line} is active.` : ""}`}>
             <code>
                 {code.map((tokens, position) => {
                     const line = position + 1;
                     const active = step?.line === line;
                     return (
-                        <span key={line} className={styles.line} data-active={active ? "true" : undefined} style={active ? laneStyle(lanes.get(step.lane)) : undefined}>
-                            <span className={styles.gutter} aria-hidden="true">{line}</span>
-                            <span className={styles.marks} aria-hidden="true">
+                        <span key={line} className={styles["line"]} data-active={active ? "true" : undefined} style={active ? laneStyle(lanes.get(step.lane)) : undefined}>
+                            <span className={styles["gutter"]} aria-hidden="true">{line}</span>
+                            <span className={styles["marks"]} aria-hidden="true">
                                 {(visited.get(line) ?? []).map(lane => <i key={lane} style={laneStyle(lanes.get(lane))} />)}
                             </span>
-                            <span className={styles.text}>
+                            <span className={styles["text"]}>
                                 {tokens.length === 0 ? " " : tokens.map(([text, light, dark, italic], key) => (
-                                    <span key={key} className={styles.token} data-italic={italic === 1 ? "true" : undefined} style={{ "--l" : light, "--d" : dark } as Vars}>{text}</span>
+                                    <span key={key} className={styles["token"]} data-italic={italic === 1 ? "true" : undefined} style={{ "--l" : light, "--d" : dark } as Vars}>{text}</span>
                                 ))}
                             </span>
-                            {active && step.kind === "resume" ? <span className={styles.resumed}>after await</span> : null}
+                            {active && step.kind === "resume" ? <span className={styles["resumed"]}>after await</span> : null}
                         </span>
                     );
                 })}
@@ -59,14 +59,14 @@ export function ReadsBar({ trace, index, lanes } : ViewProps) {
     const step = trace.steps[index];
     const lookups = step?.lookups ?? [];
     return (
-        <div className={styles.reads} style={laneStyle(lanes.get(step?.lane ?? "root"))}>
-            <span className={styles.readsLabel}>Reads</span>
-            {lookups.length === 0 ? <span className={styles.readsNone}>No read at this step</span> : lookups.map((lookup, key) => (
-                <span key={key} className={styles.read}>
+        <div className={styles["reads"]} style={laneStyle(lanes.get(step?.lane ?? "root"))}>
+            <span className={styles["readsLabel"]}>Reads</span>
+            {lookups.length === 0 ? <span className={styles["readsNone"]}>No read at this step</span> : lookups.map((lookup, key) => (
+                <span key={key} className={styles["read"]}>
                     <code>{lookup.variable}</code>
                     <span aria-hidden="true">→</span>
                     <strong>{lookup.value}</strong>
-                    <span className={styles.readFrom}>{lookup.path.length === 0 ? "global" : lookup.holderId === undefined ? "no frame" : `from ${lookup.holderId}`}</span>
+                    <span className={styles["readFrom"]}>{lookup.path.length === 0 ? "global" : lookup.holderId === undefined ? "no frame" : `from ${lookup.holderId}`}</span>
                 </span>
             ))}
         </div>
@@ -113,7 +113,7 @@ export function FrameGraph({ trace, index, lanes, frames } : ViewProps) {
     const current = step ? frames.get(step.frameId) : undefined;
     return (
         <svg
-            className={styles.graph}
+            className={styles["graph"]}
             viewBox={viewBox}
             // The graph is never larger than its size in the view box, so a small tree keeps small text.
             style={{ maxWidth : `${Math.round((layout.width + pad * 2) * 1.1)}px` }}
@@ -122,7 +122,7 @@ export function FrameGraph({ trace, index, lanes, frames } : ViewProps) {
         >
             <defs>
                 <marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                    <path d="M 0 0 L 10 5 L 0 10 z" className={styles.arrowHead} />
+                    <path d="M 0 0 L 10 5 L 0 10 z" className={styles["arrowHead"]} />
                 </marker>
             </defs>
             {trace.frames.map((frame) => {
@@ -132,7 +132,7 @@ export function FrameGraph({ trace, index, lanes, frames } : ViewProps) {
                 return (
                     <path
                         key={`edge-${frame.id}`}
-                        className={styles.edge}
+                        className={styles["edge"]}
                         data-state={frameState(frame, index)}
                         d={edgePath(child, parent)}
                         markerEnd={`url(#${id}-arrow)`}
@@ -142,7 +142,7 @@ export function FrameGraph({ trace, index, lanes, frames } : ViewProps) {
             {lookups.segments.map(segment => (
                 <path
                     key={segment.key}
-                    className={styles.trail}
+                    className={styles["trail"]}
                     d={segment.d}
                     pathLength={1}
                     style={{ ...laneStyle(lanes.get(segment.lane)), animationDelay : `${segment.delay}ms` }}
@@ -158,23 +158,23 @@ export function FrameGraph({ trace, index, lanes, frames } : ViewProps) {
                 const lane = lanes.get(frame.lane);
                 return (
                     <g key={frame.id} transform={`translate(${box.x} ${box.y})`}>
-                        <g className={styles.node} data-state={state} data-current={isCurrent ? "true" : undefined} data-root={root ? "true" : undefined} style={laneStyle(root ? undefined : lane)}>
-                            {isCurrent ? <rect className={styles.halo} x={-5} y={-5} width={NODE_WIDTH + 10} height={NODE_HEIGHT + 10} rx={11} /> : null}
-                            <rect className={styles.box} width={NODE_WIDTH} height={NODE_HEIGHT} rx={7} />
-                            {root ? null : <rect className={styles.stripe} x={9} y={11} width={3} height={NODE_HEIGHT - 22} rx={1.5} />}
-                            <text className={styles.nodeId} x={20} y={22}>{root ? "root frame" : frame.id}</text>
-                            {state === "ended" ? <text className={styles.nodeNote} x={NODE_WIDTH - 10} y={22} textAnchor="end">ended</text> : null}
-                            <text className={styles.nodeValue} x={20} y={43}>
-                                {root ? <tspan className={styles.nodeEmpty}>no values</tspan> : (
+                        <g className={styles["node"]} data-state={state} data-current={isCurrent ? "true" : undefined} data-root={root ? "true" : undefined} style={laneStyle(root ? undefined : lane)}>
+                            {isCurrent ? <rect className={styles["halo"]} x={-5} y={-5} width={NODE_WIDTH + 10} height={NODE_HEIGHT + 10} rx={11} /> : null}
+                            <rect className={styles["box"]} width={NODE_WIDTH} height={NODE_HEIGHT} rx={7} />
+                            {root ? null : <rect className={styles["stripe"]} x={9} y={11} width={3} height={NODE_HEIGHT - 22} rx={1.5} />}
+                            <text className={styles["nodeId"]} x={20} y={22}>{root ? "root frame" : frame.id}</text>
+                            {state === "ended" ? <text className={styles["nodeNote"]} x={NODE_WIDTH - 10} y={22} textAnchor="end">ended</text> : null}
+                            <text className={styles["nodeValue"]} x={20} y={43}>
+                                {root ? <tspan className={styles["nodeEmpty"]}>no values</tspan> : (
                                     <>
-                                        <tspan className={styles.nodeVar}>{frame.variable ?? "frame"}</tspan>
+                                        <tspan className={styles["nodeVar"]}>{frame.variable ?? "frame"}</tspan>
                                         {frame.value === undefined ? null : <tspan> = </tspan>}
-                                        {frame.value === undefined ? null : <tspan className={styles.nodeVal}>{frame.value}</tspan>}
+                                        {frame.value === undefined ? null : <tspan className={styles["nodeVal"]}>{frame.value}</tspan>}
                                     </>
                                 )}
                             </text>
                             {isCurrent ? (
-                                <g className={styles.chip} transform={`translate(${NODE_WIDTH - 64} -22)`}>
+                                <g className={styles["chip"]} transform={`translate(${NODE_WIDTH - 64} -22)`}>
                                     <rect width={64} height={17} rx={8.5} />
                                     <text x={32} y={12.5} textAnchor="middle">current</text>
                                 </g>
@@ -187,8 +187,8 @@ export function FrameGraph({ trace, index, lanes, frames } : ViewProps) {
                 const box = layout.boxes.get(holder.frameId);
                 if (!box) return null;
                 return (
-                    <g key={holder.key} transform={`translate(${box.x} ${box.y})`} className={styles.found} data-found={holder.found ? "true" : "false"} style={{ ...laneStyle(lanes.get(step?.lane ?? "root")), animationDelay : `${holder.delay}ms` }}>
-                        <rect className={styles.foundRing} x={-3} y={-3} width={NODE_WIDTH + 6} height={NODE_HEIGHT + 6} rx={9} />
+                    <g key={holder.key} transform={`translate(${box.x} ${box.y})`} className={styles["found"]} data-found={holder.found ? "true" : "false"} style={{ ...laneStyle(lanes.get(step?.lane ?? "root")), animationDelay : `${holder.delay}ms` }}>
+                        <rect className={styles["foundRing"]} x={-3} y={-3} width={NODE_WIDTH + 6} height={NODE_HEIGHT + 6} rx={9} />
                         <g transform={`translate(${NODE_WIDTH - (holder.found ? 52 : 64) - 7} 8)`}>
                             <rect width={holder.found ? 52 : 64} height={17} rx={8.5} />
                             <text x={holder.found ? 26 : 32} y={12.5} textAnchor="middle">{holder.found ? "found" : "no value"}</text>
@@ -213,22 +213,22 @@ export function LaneTimeline({ trace, index, lanes, onSeek } : ViewProps & { onS
         onSeek(Math.round(ratio * (count - 1)));
     };
     return (
-        <div className={styles.timeline} style={{ "--rows" : String(rows.length) } as Vars}>
+        <div className={styles["timeline"]} style={{ "--rows" : String(rows.length) } as Vars}>
             {rows.map((lane, row) => {
                 const steps = trace.steps.filter(step => step.lane === lane.id);
                 const first = steps[0]?.index ?? 0;
                 const last = steps.at(-1)?.index ?? 0;
                 return (
                     <Fragment key={lane.id}>
-                        <span className={styles.laneLabel} style={{ ...laneStyle(lanes.get(lane.id)), gridRow : row + 1 }} title={lane.label}>
+                        <span className={styles["laneLabel"]} style={{ ...laneStyle(lanes.get(lane.id)), gridRow : row + 1 }} title={lane.label}>
                             <i aria-hidden="true" />{lane.id === "root" ? "root frame" : lane.label}
                         </span>
-                        <div className={styles.laneTrack} style={{ ...laneStyle(lanes.get(lane.id)), gridRow : row + 1 }}>
-                            {lane.id === "root" ? null : <span className={styles.laneLife} style={{ left : position(first), right : `calc(100% - ${position(last)})` }} />}
+                        <div className={styles["laneTrack"]} style={{ ...laneStyle(lanes.get(lane.id)), gridRow : row + 1 }}>
+                            {lane.id === "root" ? null : <span className={styles["laneLife"]} style={{ left : position(first), right : `calc(100% - ${position(last)})` }} />}
                             {steps.map(step => (
                                 <span
                                     key={step.index}
-                                    className={styles.dot}
+                                    className={styles["dot"]}
                                     data-kind={step.kind}
                                     data-past={step.index <= index ? "true" : undefined}
                                     data-current={step.index === index ? "true" : undefined}
@@ -241,7 +241,7 @@ export function LaneTimeline({ trace, index, lanes, onSeek } : ViewProps & { onS
             })}
             <div
                 ref={track}
-                className={styles.scrub}
+                className={styles["scrub"]}
                 style={{ gridRow : `1 / ${rows.length + 1}` }}
                 aria-hidden="true"
                 onPointerDown={(event) => {
@@ -252,7 +252,7 @@ export function LaneTimeline({ trace, index, lanes, onSeek } : ViewProps & { onS
                     if (event.currentTarget.hasPointerCapture(event.pointerId)) seek(event);
                 }}
             >
-                <span className={styles.playhead} style={{ left : position(index) }} />
+                <span className={styles["playhead"]} style={{ left : position(index) }} />
             </div>
         </div>
     );
@@ -263,8 +263,8 @@ export function ConsoleView({ trace, index, lanes, compare, compareLabel } : Vie
     const shown = trace.logs.filter(log => log.step <= index);
     if (compare === undefined) {
         return (
-            <ol className={styles.console}>
-                {shown.length === 0 ? <li className={styles.consoleEmpty}>No output yet.</li> : null}
+            <ol className={styles["console"]}>
+                {shown.length === 0 ? <li className={styles["consoleEmpty"]}>No output yet.</li> : null}
                 {shown.map((log, position) => (
                     <li key={position} style={laneStyle(lanes.get(log.lane))} data-new={log.step === index ? "true" : undefined}>
                         <i aria-hidden="true" />
@@ -275,20 +275,20 @@ export function ConsoleView({ trace, index, lanes, compare, compareLabel } : Vie
         );
     }
     return (
-        <div className={styles.compare}>
-            <span className={styles.compareHead}>async-browser-context</span>
-            <span className={styles.compareHead}>{compareLabel}</span>
-            {shown.length === 0 ? <span className={styles.consoleEmpty}>No output yet.</span> : null}
+        <div className={styles["compare"]}>
+            <span className={styles["compareHead"]}>async-browser-context</span>
+            <span className={styles["compareHead"]}>{compareLabel}</span>
+            {shown.length === 0 ? <span className={styles["consoleEmpty"]}>No output yet.</span> : null}
             {shown.map((log, position) => {
                 const other = compare.logs[position];
                 const same = other?.text === log.text;
                 return (
                     <Fragment key={position}>
-                        <span className={styles.compareCell} style={laneStyle(lanes.get(log.lane))} data-new={log.step === index ? "true" : undefined}>
+                        <span className={styles["compareCell"]} style={laneStyle(lanes.get(log.lane))} data-new={log.step === index ? "true" : undefined}>
                             <i aria-hidden="true" /><code>{log.text}</code>
                         </span>
-                        <span className={styles.compareCell} data-status={same ? "same" : "different"} data-new={log.step === index ? "true" : undefined}>
-                            <span className={styles.compareIcon} role="img" aria-label={same ? "Same" : "Different"}>{same ? "✓" : "✗"}</span>
+                        <span className={styles["compareCell"]} data-status={same ? "same" : "different"} data-new={log.step === index ? "true" : undefined}>
+                            <span className={styles["compareIcon"]} role="img" aria-label={same ? "Same" : "Different"}>{same ? "✓" : "✗"}</span>
                             <code>{other?.text ?? "(no line)"}</code>
                         </span>
                     </Fragment>
@@ -307,14 +307,14 @@ export function StepView({ trace, index, frames, lanes, compare } : ViewProps & 
     const before = trace.steps.slice(0, index).reduce((sum, item) => sum + item.lookups.length, 0);
     const compareLookups = compare?.steps.flatMap(item => item.lookups) ?? [];
     return (
-        <div className={styles.stepText} style={laneStyle(lanes.get(step.lane))}>
-            <p className={styles.stepTitle}><i aria-hidden="true" />{text.title}</p>
+        <div className={styles["stepText"]} style={laneStyle(lanes.get(step.lane))}>
+            <p className={styles["stepTitle"]}><i aria-hidden="true" />{text.title}</p>
             <ul>
                 {text.sentences.map((sentence, key) => <li key={key}>{sentence}</li>)}
                 {compare === undefined ? null : step.lookups.map((lookup, key) => {
                     const other = compareLookups[before + key];
                     if (other === undefined || other.value === lookup.value) return null;
-                    return <li key={`compare-${key}`} className={styles.stepWarning}>A global variable gives {other.value} here, not {lookup.value}.</li>;
+                    return <li key={`compare-${key}`} className={styles["stepWarning"]}>A global variable gives {other.value} here, not {lookup.value}.</li>;
                 })}
             </ul>
         </div>

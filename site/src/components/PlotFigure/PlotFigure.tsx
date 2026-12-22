@@ -160,14 +160,14 @@ export function PlotFigure(props : PlotFigureProps) {
 
     const loading = !module && !loadError;
     return (
-        <figure className={styles.figure} aria-labelledby={titleId} aria-busy={loading ? true : undefined} data-loading={loading ? "" : undefined}>
-            <p id={titleId} className={hideTitle ? "visually-hidden" : styles.title}>{title}</p>
-            {loading ? <p className={styles.status}>The chart loads.</p> : null}
-            {loadError ? <p className={styles.status}>The chart did not load: {loadError}</p> : null}
-            {renderError ? <p className={styles.status}>The chart did not render: {renderError}</p> : null}
-            <div ref={hostRef} className={styles.plot} />
+        <figure className={styles["figure"]} aria-labelledby={titleId} aria-busy={loading ? true : undefined} data-loading={loading ? "" : undefined}>
+            <p id={titleId} className={hideTitle ? "visually-hidden" : styles["title"]}>{title}</p>
+            {loading ? <p className={styles["status"]}>The chart loads.</p> : null}
+            {loadError ? <p className={styles["status"]}>The chart did not load: {loadError}</p> : null}
+            {renderError ? <p className={styles["status"]}>The chart did not render: {renderError}</p> : null}
+            <div ref={hostRef} className={styles["plot"]} />
             {table ? <DataTableDisclosure spec={table} title={title} /> : null}
-            {caption ? <figcaption className={styles.caption}>{caption}</figcaption> : null}
+            {caption ? <figcaption className={styles["caption"]}>{caption}</figcaption> : null}
         </figure>
     );
 }
