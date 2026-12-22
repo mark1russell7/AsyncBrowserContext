@@ -40,7 +40,10 @@ export function mdxPlugin() : Plugin {
             if (isFrontmatterRequest(id)) return undefined;
             const result = await inner.transform(code, id);
             if (result === undefined) return undefined;
-            return { code : result.code, ...(result.map === undefined ? {} : { map : result.map }) };
+            const { map } = result;
+            // The types of Rollup 5 also have an index map (with `sections`), which Rolldown does not accept. MDX makes no index map.
+            if (map === undefined || (typeof map === "object" && map !== null && "sections" in map)) return { code : result.code };
+            return { code : result.code, map };
         },
     };
 }

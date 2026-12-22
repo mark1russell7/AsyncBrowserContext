@@ -1,3 +1,4 @@
+import { followHash, hashText } from "@mark1russell7/site-pages/chrome";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { CodeToken } from "../components/Code/HighlightedCode";
 import { ContextDebugger, type DebuggerSource } from "../debugger/ContextDebugger";
@@ -32,11 +33,14 @@ function decode(text : string) : string | undefined {
     }
 }
 
-/** The code in the address of the page, from a link that the "Copy a link" button made. */
+/** The code in the text of a hash, from a link that the "Copy a link" button made. */
+function codeFromHash(text : string) : string | undefined {
+    return text.startsWith(HASH_KEY) ? decode(text.slice(HASH_KEY.length)) : undefined;
+}
+
+/** The code in the address of the page. */
 function codeFromAddress() : string | undefined {
-    if (typeof location === "undefined") return undefined;
-    const hash = location.hash.slice(1);
-    return hash.startsWith(HASH_KEY) ? decode(hash.slice(HASH_KEY.length)) : undefined;
+    return typeof location === "undefined" ? undefined : codeFromHash(hashText(location.hash));
 }
 
 /** The lines without colors, until Shiki is ready. */
@@ -77,6 +81,8 @@ export function Playground() {
     const helpId = useId();
     const exampleId = useId();
     const loading = useRef(false);
+    /** The count of the starts and of the links. A start that a later start or link replaced does not change the page. */
+    const turn = useRef(0);
 
     useEffect(() => () => window.clearTimeout(copiedTimer.current), []);
 
@@ -101,6 +107,7 @@ export function Playground() {
     const lines = useMemo(() => linesOf(code), [linesOf, code]);
 
     const start = useCallback(async (source : string) => {
+        const own = ++turn.current;
         const scenario = scenarios.find(candidate => candidate.source === source);
         if (scenario) {
             setRun({ kind : "ready", source : scenarioSource(scenario) });
@@ -112,11 +119,13 @@ export function Playground() {
         try {
             compiler = await loadCompiler();
         } catch (error) {
+            if (own !== turn.current) return;
             // A network error or a new deploy can stop the load of the chunk. The reader sees the error and can try again.
             const problem = error as { message? : string };
             setRun({ kind : "error", problem : { message : `The page did not load the compiler (${String(problem.message ?? error)}). Load the page again.` } });
             return;
         }
+        if (own !== turn.current) return;
         let compiled : string;
         try {
             compiled = compiler.compilePlayground(source);
@@ -154,6 +163,22 @@ export function Playground() {
     useEffect(() => {
         if (linked !== undefined) prepare();
     }, [linked, prepare]);
+
+    // A second link in the same tab changes only the hash, and the browser does not load the page again.
+    useEffect(() => {
+        // The first call comes at once, with the code that the page has already.
+        let atStart = true;
+        const stop = followHash((text) => {
+            const next = atStart ? undefined : codeFromHash(text);
+            if (next === undefined) return;
+            turn.current++;
+            setCode(next);
+            setRun({ kind : "linked" });
+            prepare();
+        });
+        atStart = false;
+        return stop;
+    }, [prepare]);
 
     const loadScenario = (scenario : DebuggerScenario) => {
         setCode(scenario.source);
