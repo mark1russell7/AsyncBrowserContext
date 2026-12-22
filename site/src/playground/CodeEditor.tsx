@@ -81,19 +81,19 @@ export function CodeEditor({ value, onChange, onRun, lines, errorLine, label, de
 
     const count = Math.max(lines.length, value.split("\n").length);
     return (
-        <div className={styles.editor}>
-            <div ref={gutter} className={styles.editorGutter} aria-hidden="true">
+        <div className={styles["editor"]}>
+            <div ref={gutter} className={styles["editorGutter"]} aria-hidden="true">
                 {Array.from({ length : count }, (_, index) => (
                     <span key={index} data-error={errorLine === index + 1 ? "true" : undefined}>{index + 1}</span>
                 ))}
             </div>
-            <div className={styles.editorStack}>
-                <pre ref={layer} className={styles.editorLayer} aria-hidden="true">
+            <div className={styles["editorStack"]}>
+                <pre ref={layer} className={styles["editorLayer"]} aria-hidden="true">
                     <code>
                         {lines.map((tokens, index) => (
-                            <span key={index} className={styles.editorLine} data-error={errorLine === index + 1 ? "true" : undefined}>
+                            <span key={index} className={styles["editorLine"]} data-error={errorLine === index + 1 ? "true" : undefined}>
                                 {tokens.map(([text, light, dark, italic], key) => (
-                                    <span key={key} className={styles.token} data-italic={italic === 1 ? "true" : undefined} style={{ "--l" : light, "--d" : dark } as CSSProperties}>{text}</span>
+                                    <span key={key} className={styles["token"]} data-italic={italic === 1 ? "true" : undefined} style={{ "--l" : light, "--d" : dark } as CSSProperties}>{text}</span>
                                 ))}
                                 {"\n"}
                             </span>
@@ -102,7 +102,7 @@ export function CodeEditor({ value, onChange, onRun, lines, errorLine, label, de
                 </pre>
                 <textarea
                     ref={area}
-                    className={styles.editorInput}
+                    className={styles["editorInput"]}
                     value={value}
                     rows={Math.max(12, count + 1)}
                     wrap="off"

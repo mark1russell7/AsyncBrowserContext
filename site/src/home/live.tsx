@@ -52,39 +52,39 @@ const laneStyle = (lanes : ReadonlyMap<string, Lane>, id : string) => ({ "--lane
  */
 export function CompareConsoles() {
     const { traces, error, retry } = useTraces("two-requests", ["global-kept", "library"]);
-    if (traces === undefined && error !== undefined) return <RunFailed error={error} retry={retry} className={styles.compareLoading} />;
-    if (traces === undefined) return <div className={styles.compareLoading} data-loading="true">The two runs start.</div>;
+    if (traces === undefined && error !== undefined) return <RunFailed error={error} retry={retry} className={styles["compareLoading"]} />;
+    if (traces === undefined) return <div className={styles["compareLoading"]} data-loading="true">The two runs start.</div>;
     const [global, library] = traces as [Trace, Trace];
     const lanes = new Map(library.lanes.map(lane => [lane.id, lane]));
     const wrong = global.logs.filter((log, index) => log.text !== library.logs[index]?.text).length;
     return (
-        <div className={styles.compareGrid}>
-            <figure className={styles.consoleCard} data-kind="global">
+        <div className={styles["compareGrid"]}>
+            <figure className={styles["consoleCard"]} data-kind="global">
                 <figcaption>
-                    <span className={styles.consoleTitle}>A global variable</span>
-                    <span className={styles.consoleNote} data-status="wrong">{wrong} of {global.logs.length} lines have the ID of the other request</span>
+                    <span className={styles["consoleTitle"]}>A global variable</span>
+                    <span className={styles["consoleNote"]} data-status="wrong">{wrong} of {global.logs.length} lines have the ID of the other request</span>
                 </figcaption>
                 <ol>
                     {global.logs.map((log, index) => {
                         const correct = log.text === library.logs[index]?.text;
                         return (
                             <li key={index} data-status={correct ? "correct" : "wrong"}>
-                                <span className={styles.consoleIcon} role="img" aria-label={correct ? "Correct" : "Wrong"}>{correct ? "✓" : "✗"}</span>
+                                <span className={styles["consoleIcon"]} role="img" aria-label={correct ? "Correct" : "Wrong"}>{correct ? "✓" : "✗"}</span>
                                 <code>{log.text}</code>
                             </li>
                         );
                     })}
                 </ol>
             </figure>
-            <figure className={styles.consoleCard} data-kind="library">
+            <figure className={styles["consoleCard"]} data-kind="library">
                 <figcaption>
-                    <span className={styles.consoleTitle}>async-browser-context</span>
-                    <span className={styles.consoleNote} data-status="correct">Each line has the ID of its request</span>
+                    <span className={styles["consoleTitle"]}>async-browser-context</span>
+                    <span className={styles["consoleNote"]} data-status="correct">Each line has the ID of its request</span>
                 </figcaption>
                 <ol>
                     {library.logs.map((log, index) => (
                         <li key={index} data-status="correct" style={laneStyle(lanes, log.lane)}>
-                            <span className={styles.consoleIcon} role="img" aria-label="Correct">✓</span>
+                            <span className={styles["consoleIcon"]} role="img" aria-label="Correct">✓</span>
                             <code><i aria-hidden="true" />{log.text}</code>
                         </li>
                     ))}
@@ -110,11 +110,11 @@ export function FrameSnapshot() {
         }
         return { lanes, frames, index : best?.index ?? 0, lookup : best?.lookups.find(lookup => lookup.path.length > 1) };
     }, [trace]);
-    if (trace === undefined && error !== undefined) return <RunFailed error={error} retry={retry} className={styles.snapshotLoading} />;
-    if (trace === undefined || view === undefined) return <div className={styles.snapshotLoading} data-loading="true">The scenario starts.</div>;
+    if (trace === undefined && error !== undefined) return <RunFailed error={error} retry={retry} className={styles["snapshotLoading"]} />;
+    if (trace === undefined || view === undefined) return <div className={styles["snapshotLoading"]} data-loading="true">The scenario starts.</div>;
     return (
-        <figure className={styles.snapshot}>
-            <div className={styles.snapshotGraph}>
+        <figure className={styles["snapshot"]}>
+            <div className={styles["snapshotGraph"]}>
                 <FrameGraph trace={trace} index={view.index} lanes={view.lanes} frames={view.frames} />
             </div>
             {view.lookup ? <figcaption>{describeLookup(view.lookup, view.frames)}</figcaption> : null}

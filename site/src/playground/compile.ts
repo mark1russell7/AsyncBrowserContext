@@ -1,6 +1,6 @@
 import { parseSync, transformSync, types, type NodePath, type PluginObject, type PluginPass } from "@babel/core";
 import preset from "../../../src/babel/preset";
-import { instrumentScenario } from "../../build/instrument";
+import { instrumentScenario } from "../../tooling/instrument";
 import { HELPER_NAMES } from "../debugger/helper-names";
 
 /** The property of `globalThis` that gives the classes, the helpers and the runtime to the code of the playground. */
@@ -23,8 +23,12 @@ const BABEL_OPTIONS = { babelrc : false, configFile : false, envName : "producti
 /** A problem in the code of the playground, with the line of the problem if Babel gives it. */
 export class CompileError extends Error {
     override name = "CompileError";
-    constructor(message : string, readonly line? : number, readonly column? : number) {
+    readonly line : number | undefined;
+    readonly column : number | undefined;
+    constructor(message : string, line? : number, column? : number) {
         super(message);
+        this.line = line;
+        this.column = column;
     }
 }
 
@@ -74,7 +78,7 @@ function globalImportsPlugin() : PluginObject<PluginPass> {
 /**
  * This function compiles the code of the playground in three steps:
  *
- * 1. The instrumentation of the debugger (refer to `site/build/instrument.ts`).
+ * 1. The instrumentation of the debugger (refer to `site/tooling/instrument.ts`).
  * 2. The Babel preset of the library, the same preset as in a real application.
  * 3. A change of the imports into reads of a global object. The page loads
  *    the result as a module from a blob URL, so the module cannot import.

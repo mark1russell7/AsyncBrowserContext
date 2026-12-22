@@ -79,15 +79,15 @@ function SearchDialog({ onClose } : { onClose() : void }) {
     return (
         <dialog
             ref={dialog}
-            className={styles.dialog}
+            className={styles["dialog"]}
             aria-label="Search the documentation"
             onClose={onClose}
             onClick={(event) => {
                 if (event.target === dialog.current) dialog.current?.close();
             }}
         >
-            <div className={styles.panel}>
-                <div className={styles.field}>
+            <div className={styles["panel"]}>
+                <div className={styles["field"]}>
                     <SearchIcon />
                     <input
                         autoFocus
@@ -104,8 +104,8 @@ function SearchDialog({ onClose } : { onClose() : void }) {
                     />
                     <kbd>Esc</kbd>
                 </div>
-                {status === undefined ? null : <p className={styles.status} role="status">{status}</p>}
-                <ul id={listId} role="listbox" aria-label="Results" className={styles.results}>
+                {status === undefined ? null : <p className={styles["status"]} role="status">{status}</p>}
+                <ul id={listId} role="listbox" aria-label="Results" className={styles["results"]}>
                     {results.map((result, position) => (
                         <li
                             key={`${result.entry.path}-${result.heading?.id ?? ""}`}
@@ -115,20 +115,20 @@ function SearchDialog({ onClose } : { onClose() : void }) {
                             onPointerMove={() => setActive(position)}
                             onClick={() => open(result)}
                         >
-                            <span className={styles.resultPath}>
+                            <span className={styles["resultPath"]}>
                                 {result.entry.section}
                                 {result.heading ? ` › ${result.entry.title}` : ""}
                             </span>
-                            <span className={styles.resultTitle}>{result.heading ? result.heading.text : result.entry.title}</span>
+                            <span className={styles["resultTitle"]}>{result.heading ? result.heading.text : result.entry.title}</span>
                             {result.snippet ? (
-                                <span className={styles.snippet}>
+                                <span className={styles["snippet"]}>
                                     {result.snippet.before}<mark>{result.snippet.match}</mark>{result.snippet.after}
                                 </span>
                             ) : null}
                         </li>
                     ))}
                 </ul>
-                <p className={styles.footer} aria-hidden="true">
+                <p className={styles["footer"]} aria-hidden="true">
                     <kbd>↑</kbd> <kbd>↓</kbd> select · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close
                 </p>
             </div>
@@ -158,14 +158,14 @@ export function SearchButton() {
         <>
             <button
                 type="button"
-                className={styles.button}
+                className={styles["button"]}
                 aria-keyshortcuts="Control+K Meta+K /"
                 onClick={() => setOpen(true)}
                 onPointerEnter={() => void loadIndex().catch(() => undefined)}
             >
                 <SearchIcon />
-                <span className={styles.label}>Search</span>
-                <kbd className={styles.shortcut}>Ctrl K</kbd>
+                <span className={styles["label"]}>Search</span>
+                <kbd className={styles["shortcut"]}>Ctrl K</kbd>
             </button>
             {open ? <SearchDialog onClose={() => setOpen(false)} /> : null}
         </>

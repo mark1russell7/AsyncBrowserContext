@@ -48,8 +48,8 @@ export type StatusIconProps = {
 export function StatusIcon({ kind, showLabel = true, detail } : StatusIconProps) {
     const label = statusLabel(kind);
     return (
-        <span className={styles.status} data-kind={kind}>
-            <svg className={styles.icon} viewBox="0 0 20 20" role={showLabel ? undefined : "img"}
+        <span className={styles["status"]} data-kind={kind}>
+            <svg className={styles["icon"]} viewBox="0 0 20 20" role={showLabel ? undefined : "img"}
                 aria-hidden={showLabel ? true : undefined} aria-label={showLabel ? undefined : label} focusable="false">
                 <Shape kind={kind} />
             </svg>

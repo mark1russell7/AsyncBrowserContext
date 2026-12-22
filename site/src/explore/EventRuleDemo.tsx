@@ -76,8 +76,8 @@ export function EventRuleDemo() {
     };
 
     return (
-        <div className={styles.widget}>
-            <div className={styles.toolbar}>
+        <div className={styles["widget"]}>
+            <div className={styles["toolbar"]}>
                 <button type="button" className="button" disabled={registered.has("listener")} onClick={() => register("listener")}>
                     1. Add a listener in context A
                 </button>
@@ -85,8 +85,8 @@ export function EventRuleDemo() {
                     2. Set onclick in context B
                 </button>
             </div>
-            <div className={styles.toolbar}>
-                <button ref={targetRef} type="button" className={`button ${styles.target}`} data-variant="primary">
+            <div className={styles["toolbar"]}>
+                <button ref={targetRef} type="button" className={`button ${styles["target"]}`} data-variant="primary">
                     3. Click this button
                 </button>
                 <button type="button" className="button" onClick={() => dispatchFromCode("C")}>
@@ -97,12 +97,12 @@ export function EventRuleDemo() {
                 </button>
             </div>
             {log.length === 0 ? (
-                <p className={styles.meta}>Add the handlers, then click the button. Each click adds a line here.</p>
+                <p className={styles["meta"]}>Add the handlers, then click the button. Each click adds a line here.</p>
             ) : null}
             {/* The live region is always in the page, so a screen reader tells the first line too. */}
-            <ol className={styles.log} aria-live="polite" aria-label="Clicks">
+            <ol className={styles["log"]} aria-live="polite" aria-label="Clicks">
                 {log.map(entry => (
-                    <li key={entry.id} className={styles.logEntry} data-status={entry.seen === entry.expected ? "correct" : "wrong"}>
+                    <li key={entry.id} className={styles["logEntry"]} data-status={entry.seen === entry.expected ? "correct" : "wrong"}>
                         <strong>{entry.handler}</strong>: dispatched by {entry.dispatcher}. The handler got{" "}
                         <code>{entry.seen}</code>. The rule gives <code>{entry.expected}</code>.
                     </li>

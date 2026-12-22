@@ -32,6 +32,9 @@ importers:
       '@changesets/cli':
         specifier: ^3.1.0
         version: 3.1.0
+      '@mark1russell7/api-report':
+        specifier: ^0.5.38
+        version: 0.5.38
       '@mark1russell7/conventions':
         specifier: ^0.69.1
         version: 0.69.1
@@ -114,6 +117,9 @@ importers:
       '@babel/core':
         specifier: ^8.0.7
         version: 8.1.0
+      '@mark1russell7/cue':
+        specifier: ^2.1.5
+        version: 2.1.5
       '@mark1russell7/text':
         specifier: ^0.0.39
         version: 0.0.39
@@ -875,12 +881,27 @@ packages:
     resolution: {integrity: sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ==}
     engines: {node: '>=20.0.0'}
 
+  '@mark1russell7/api-report@0.5.38':
+    resolution: {integrity: sha512-P0jI1C/BgBMWl56fVLRKUuhW8J0/zbC31puYfys8wzd+LuxAxylJWFGORxmTpUFm32qYqQrjUmB50ICX2jMcSw==}
+    engines: {node: '>=22'}
+    hasBin: true
+
   '@mark1russell7/code-shape@0.0.2':
     resolution: {integrity: sha512-gUZF7TJ4cQRvh4V3jQNSIzRNzMpGcI8u9MdfGbrR7rE7pkiOB+xbM45b3EWwK0YXu2FQpDEHUx/JjIQIMDOIXg==}
     engines: {node: '>=22'}
 
+  '@mark1russell7/conventions@0.68.10':
+    resolution: {integrity: sha512-9PoMT8r37tTFYw0V+Pq3299lmEgHeonw0daNqeyLl+mdBAQPallIHj9O6T3HUl+lGpAIRNiIEUeoan5akWvz/A==}
+    engines: {node: '>=22'}
+    hasBin: true
+
   '@mark1russell7/conventions@0.69.1':
     resolution: {integrity: sha512-e7CcQDInmZ0z2ZddYjM/n/AxqZzjzVJB4htp6uZxQXOyFOvrSUzImM8g9RZtvL7pRkEjtF/U1EI06tY7Lpp4xw==}
+    engines: {node: '>=22'}
+    hasBin: true
+
+  '@mark1russell7/cue@2.1.5':
+    resolution: {integrity: sha512-mmlHp9mw0YL7NCwF0bZclVclRkycDL7+hPTPyOqvKDjLz5U1ebSKlxb5VMKm5RMZyjGxwzEQdyJ+I15XaP63kQ==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -929,6 +950,10 @@ packages:
         optional: true
       react:
         optional: true
+
+  '@mark1russell7/text@0.0.38':
+    resolution: {integrity: sha512-1iXFIYdYebBE5x9YcmEIbCLzX39hfA8awqiR9LaMFYJEN2qWd4Nyy0+x+Q7KYAvKHR15wqCgpWHl54kjMymKAg==}
+    engines: {node: '>=22.12'}
 
   '@mark1russell7/text@0.0.39':
     resolution: {integrity: sha512-M/z7uBlAtOVNuBym/FLT6CUfun+09qH/c1pOBV/PZIBEYPvhhqG/ivCGzYK2qKDXdWILp6zsslJPVmsCCZ6mXg==}
@@ -3806,7 +3831,18 @@ snapshots:
       tinyglobby: 0.2.17
       yaml: 2.9.1
 
+  '@mark1russell7/api-report@0.5.38':
+    dependencies:
+      '@mark1russell7/conventions': 0.68.10
+
   '@mark1russell7/code-shape@0.0.2': {}
+
+  '@mark1russell7/conventions@0.68.10':
+    dependencies:
+      '@mark1russell7/code-shape': 0.0.2
+      '@mark1russell7/text': 0.0.38
+      acorn: 8.19.0
+      yaml: 2.9.1
 
   '@mark1russell7/conventions@0.69.1':
     dependencies:
@@ -3814,6 +3850,8 @@ snapshots:
       '@mark1russell7/text': 0.0.39
       acorn: 8.19.0
       yaml: 2.9.1
+
+  '@mark1russell7/cue@2.1.5': {}
 
   '@mark1russell7/files@0.0.13': {}
 
@@ -3844,6 +3882,8 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.0
       react: 19.3.1
+
+  '@mark1russell7/text@0.0.38': {}
 
   '@mark1russell7/text@0.0.39': {}
 

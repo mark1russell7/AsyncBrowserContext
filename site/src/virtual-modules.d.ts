@@ -1,6 +1,6 @@
 /**
  * The type of `virtual:transform-examples` (refer to
- * `build/transform-examples-plugin.ts`).
+ * `tooling/transform-examples-plugin.ts`).
  */
 /** One example of `virtual:transform-examples`, for the home page. */
 declare module "virtual:transform-examples?only=async-function" {
@@ -26,7 +26,7 @@ declare module "virtual:transform-examples" {
 
 /**
  * The type of `virtual:debugger-scenarios` (refer to
- * `build/debugger-plugin.ts`).
+ * `tooling/debugger-plugin.ts`).
  */
 declare module "virtual:debugger-scenarios" {
     /** One token of highlighted code: the text, the light color, the dark color, and `1` for italic text. */
@@ -47,7 +47,7 @@ declare module "virtual:debugger-scenarios" {
 }
 
 /**
- * The type of `virtual:search-index` (refer to `build/search-plugin.ts`).
+ * The type of `virtual:search-index` (refer to `tooling/search-plugin.ts`).
  */
 declare module "virtual:search-index" {
     export type SearchHeading = { text : string; id : string };
