@@ -2,9 +2,10 @@ import { afterEach, describe, expect, it } from "vitest";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { colorTokens, headTags, PRERENDERED_ATTRIBUTE } from "@mark1russell7/site-pages";
+import { fileURLToPath } from "node:url";
+import { colorTokens, folderRedirects, headTags, PRERENDERED_ATTRIBUTE, redirectHtml, staticSitePlugin } from "@mark1russell7/site-pages";
 import { PRERENDERED_ATTRIBUTE as APP_PRERENDERED_ATTRIBUTE } from "../src/lib/readiness";
-import { contentRoutes, folderRedirects, homeRoute, redirectHtml, siteFacts, siteHeadOptions, siteRoutes, STATIC_SITE, type SiteRoute } from "./static-routes";
+import { contentRoutes, homeRoute, readingRoutes, siteFacts, siteHeadOptions, siteRoutes, STATIC_SITE, type SiteRoute } from "./static-routes";
 
 const TEMPLATE = `<!doctype html><html><head><meta name="description" content="The site &amp; more." /><title>async-browser-context: AsyncLocalStorage for browsers</title></head><body><div id="root"></div></body></html>`;
 
@@ -74,7 +75,7 @@ describe("static routes", () => {
         await writeFile(path.join(dir, "docs", "guides", "b.mdx"), "---\ntitle: B guide\ndescription: D.\norder: 30\n---\nText");
         await writeFile(path.join(dir, "docs", "guides", "a.mdx"), "---\ntitle: A guide\ndescription: D.\norder: 31\n---\nText");
         await writeFile(path.join(dir, "explore", "deep", "er", "page.mdx"), "---\ntitle: Deep page\ndescription: D.\norder: 1\n---\nText");
-        const redirects = await folderRedirects(dir);
+        const redirects = folderRedirects(await readingRoutes(dir));
         expect(redirects.map(redirect => [redirect.path, redirect.target.path])).toEqual([
             ["docs/guides", "docs/guides/b"],
             ["explore", "explore/deep/er/page"],
@@ -83,12 +84,35 @@ describe("static routes", () => {
         ]);
         const [guides] = redirects;
         if (guides === undefined) throw new Error("No redirect");
-        const html = redirectHtml(guides, "/Repo/docs/guides/b", "https://owner.github.io/Repo/docs/guides/b");
+        const html = redirectHtml(guides.target, { href : "/Repo/docs/guides/b", canonical : "https://owner.github.io/Repo/docs/guides/b" });
         expect(html).toContain(`<meta http-equiv="refresh" content="0; url=/Repo/docs/guides/b" />`);
         expect(html).toContain(`<link rel="canonical" href="https://owner.github.io/Repo/docs/guides/b" />`);
         expect(html).toContain(`<meta name="robots" content="noindex" />`);
         expect(html).toContain(`<a href="/Repo/docs/guides/b">B guide</a>`);
     });
+
+    // The build writes the pages into a temporary folder, thus the test reads the files that GitHub Pages serves.
+    it("writes the redirect of each folder without a page, and the 404 page, with no code of this site", async () => {
+        const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+        const outDir = await mkdtemp(path.join(tmpdir(), "abc-build-"));
+        folders.push(outDir);
+        await writeFile(path.join(outDir, "index.html"), TEMPLATE);
+        const plugin = staticSitePlugin({ ...STATIC_SITE, env : { SITE_PRERENDER : "0" } });
+        plugin.configResolved({ root, base : "/Repo/", build : { outDir }, logger : { info : () => {}, warn : () => {} } });
+        await plugin.writeBundle();
+        const redirects = folderRedirects(await readingRoutes(path.join(root, "content")));
+        expect(redirects.map(redirect => redirect.path)).toContain("docs/concepts");
+        for (const { path : folder, target } of redirects) {
+            for (const file of [`${folder}.html`, `${folder}/index.html`]) {
+                expect(await readFile(path.join(outDir, file), "utf8"), file).toContain(`<meta http-equiv="refresh" content="0; url=/Repo/${target.path}" />`);
+            }
+        }
+        const missing = await readFile(path.join(outDir, "404.html"), "utf8");
+        expect(missing).toContain("<title>Page not found – async-browser-context</title>");
+        expect(missing).toContain("<meta name=\"robots\" content=\"noindex\" />");
+        expect(missing).not.toContain("name=\"description\"");
+        expect(STATIC_SITE.done).toBeUndefined();
+    }, 20_000);
 });
 
 describe("static site", () => {

@@ -1,5 +1,8 @@
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { extractFrontmatter, isFrontmatterRequest, mdxFrontmatterPlugin } from "@mark1russell7/site-pages/mdx";
 import { describe, expect, it } from "vitest";
-import { extractFrontmatter, isFrontmatterRequest, stripQuery } from "./frontmatter";
 
 describe("isFrontmatterRequest", () => {
     it("accepts an .mdx ID with the frontmatter query", () => {
@@ -14,10 +17,18 @@ describe("isFrontmatterRequest", () => {
     });
 });
 
-describe("stripQuery", () => {
-    it("removes the query", () => {
-        expect(stripQuery("/a/b.mdx?frontmatter")).toBe("/a/b.mdx");
-        expect(stripQuery("/a/b.mdx")).toBe("/a/b.mdx");
+describe("mdxFrontmatterPlugin", () => {
+    it("removes the query, reads and watches the file, and leaves the page itself to the compiler", async () => {
+        const dir = await mkdtemp(path.join(tmpdir(), "abc-frontmatter-"));
+        const file = path.join(dir, "b.mdx");
+        await writeFile(file, "---\ntitle: B\n---\nText");
+        const watched : string[] = [];
+        const context = { addWatchFile : (watchedFile : string) : void => void watched.push(watchedFile) };
+        const { load } = mdxFrontmatterPlugin();
+        expect((await load.call(context, `${file}?frontmatter`))?.code).toBe("export default {\"title\":\"B\"};\n");
+        expect(watched).toEqual([file]);
+        expect(await load.call(context, file)).toBeNull();
+        await rm(dir, { recursive : true, force : true });
     });
 });
 

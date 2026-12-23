@@ -1,18 +1,17 @@
 /**
  * The pages of the site and the options of the static site plugin of `@mark1russell7/site-pages`. After the build, the
- * plugin writes an HTML file for each route, `404.html`, the Open Graph images in `og/` and `sitemap.xml`.
+ * plugin writes an HTML file for each route, `404.html`, the Open Graph images in `og/`, the redirect of each folder without a page and `sitemap.xml`.
  */
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import {
     colorTokens,
+    folderRedirects,
     headTags,
     homeRoute as templateHomeRoute,
     ogImageFile,
     resolveSiteUrl,
-    routeFiles,
-    routeHref,
     routeUrl,
     sectionLabel,
     siteFonts,
@@ -26,9 +25,7 @@ import {
     type StaticSitePages,
     type StaticSiteResult,
 } from "@mark1russell7/site-pages";
-import { escapeAttribute, escapeHtml } from "@mark1russell7/text";
 import { REPOSITORY_URL, SITE_NAME, SITE_TAGLINE } from "../src/app/site.ts";
-import { firstPageBelow } from "../src/content/registry.ts";
 import { LOADING_SELECTOR } from "../src/lib/readiness.ts";
 import { contentRegistryOf, readContentFiles, type ContentFile } from "./content-files.ts";
 import { gitLastModified, newestDate } from "./lastmod.ts";
@@ -82,65 +79,17 @@ export async function siteRoutes(template : string, contentDir : string) : Promi
     return [homeRoute(template), ...await contentRoutes(contentDir)];
 }
 
-// Site-pages 0.8.19 has no redirect page for a folder with no page of its own.
-// Thus this file keeps `folderRedirects` and `redirectHtml`.
-
-/** A folder of the content without a page of its own, and the page that the reader goes to. */
-export type FolderRedirect = {
-    /** The path of the folder, for example "docs/concepts". */
-    path : string;
-    /** The route of the first page below the folder, in reading order. */
-    target : SiteRoute;
-};
-
 /**
- * This function gives a redirect for each folder of the content routes that
- * has no page of its own. Without it, GitHub Pages answers "docs/concepts"
- * with a redirect to "docs/concepts/", and that path has no file. The target
- * is the page that the app shows for the folder (refer to `firstPageBelow`).
+ * This function gives the routes of the content pages in the reading order of the content registry. The plugin sends a
+ * folder without a page of its own, for example "docs/concepts", to the first route below it. The app shows the same
+ * page for the folder (refer to `firstPageBelow`).
  */
-export async function folderRedirects(contentDir : string) : Promise<FolderRedirect[]> {
+export async function readingRoutes(contentDir : string) : Promise<SiteRoute[]> {
     const pages = await readContentFiles(contentDir);
     const registry = contentRegistryOf(pages);
     const routes = new Map(pages.map(page => [page.route, contentRoute(page)]));
-    const folders = new Set<string>();
-    for (const route of routes.keys()) {
-        const segments = route.split("/");
-        for (let count = 1; count < segments.length; count += 1) folders.add(segments.slice(0, count).join("/"));
-    }
-    const redirects : FolderRedirect[] = [];
-    for (const folder of [...folders].sort()) {
-        if (routes.has(folder)) continue;
-        const [section = "", ...rest] = folder.split("/");
-        const first = firstPageBelow(registry, section, rest.join("/"));
-        const target = first === undefined ? undefined : routes.get(first.path.slice(1));
-        if (target !== undefined) redirects.push({ path : folder, target });
-    }
-    return redirects;
-}
-
-/**
- * The HTML file of a folder redirect. The browser goes to the target at once.
- * Search engines get the target as the canonical URL, and do not index the folder.
- */
-export function redirectHtml(redirect : FolderRedirect, targetHref : string, canonicalUrl : string) : string {
-    const href = escapeAttribute(targetHref);
-    return [
-        `<!doctype html>`,
-        `<html lang="en">`,
-        `    <head>`,
-        `        <meta charset="UTF-8" />`,
-        `        <title>${escapeHtml(redirect.target.title)}</title>`,
-        `        <meta name="robots" content="noindex" />`,
-        `        <link rel="canonical" href="${escapeAttribute(canonicalUrl)}" />`,
-        `        <meta http-equiv="refresh" content="0; url=${href}" />`,
-        `    </head>`,
-        `    <body>`,
-        `        <p>Go to <a href="${href}">${escapeHtml(redirect.target.heading)}</a>.</p>`,
-        `    </body>`,
-        `</html>`,
-        ``,
-    ].join("\n");
+    const sections = [...new Set(pages.map(page => page.section))];
+    return sections.flatMap(section => registry.pages(section)).flatMap(page => routes.get(page.path.slice(1)) ?? []);
 }
 
 /** The files of the home page, relative to the site folder. The newest commit of these files gives the date of the home page in the sitemap. */
@@ -210,14 +159,6 @@ function sitemapEntries(result : StaticSiteResult) : SitemapEntry[] {
     }));
 }
 
-/** A folder without a page, for example "docs/concepts", sends the reader to its first page. */
-async function writeFolderRedirects(result : StaticSiteResult) : Promise<void> {
-    for (const redirect of await folderRedirects(path.join(result.root, "content"))) {
-        const html = redirectHtml(redirect, routeHref(result.base, redirect.target.path), routeUrl(result.site.url, redirect.target.path));
-        for (const file of routeFiles(redirect)) await result.write(file, html);
-    }
-}
-
 /**
  * The options of the static site plugin. `404.html` is the app with an empty root element. For an unknown path,
  * GitHub Pages serves this file, and the router shows the page. The app replaces the prerendered HTML with no flash
@@ -235,5 +176,5 @@ export const STATIC_SITE : StaticSiteOptions = {
         keepCustomProperties : true,
     },
     sitemap : { indent : "    ", entries : sitemapEntries },
-    done : writeFolderRedirects,
+    redirects : async result => folderRedirects(await readingRoutes(path.join(result.root, "content"))),
 };

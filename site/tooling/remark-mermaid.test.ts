@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { parseFenceMeta, remarkMermaid, replaceMermaidFences } from "@mark1russell7/site-pages/mdx";
 import { compile } from "@mdx-js/mdx";
-import { parseFenceMeta, remarkMermaid, replaceMermaidFences } from "./remark-mermaid";
+import { describe, expect, it } from "vitest";
 
 describe("remarkMermaid", () => {
     it("changes a mermaid fence into the Mermaid component, with its title and caption", () => {

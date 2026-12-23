@@ -1,0 +1,34 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+
+const SITE = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+function sourceFiles(folder : string) : string[] {
+    return readdirSync(folder, { withFileTypes : true }).flatMap(entry => {
+        const path = join(folder, entry.name);
+        if (entry.isDirectory()) return sourceFiles(path);
+        return /\.tsx?$/.test(entry.name) && !/\.test\.tsx?$/.test(entry.name) ? [path] : [];
+    });
+}
+
+/** The functions of `@mark1russell7/site-pages` and its entry `/mdx`. A copy in this package is a defect: the fix is a change of the home. */
+const HOME_FUNCTIONS = [
+    "extractFrontmatter", "isFrontmatterRequest", "mdxFrontmatterPlugin", "collectToc", "expressionText", "rehypeExportToc",
+    "parseFenceMeta", "remarkMermaid", "replaceMermaidFences", "readPageTrees", "pageText", "searchText", "CODE_THEMES", "SEARCH_INDEX_ID",
+    "folderRedirects", "redirectHtml",
+];
+
+describe("the build tools of the pages", () => {
+    const files = [...sourceFiles(join(SITE, "tooling")), ...sourceFiles(join(SITE, "src"))];
+
+    it("finds the source files", () => {
+        expect(files.length).toBeGreaterThan(20);
+    });
+
+    it.each(HOME_FUNCTIONS)("%s is not defined in this package: it comes from the home", name => {
+        const definition = new RegExp(`\\b(?:function|const|let)\\s+${name}\\b`);
+        expect(files.filter(file => definition.test(readFileSync(file, "utf8"))).map(file => relative(SITE, file))).toEqual([]);
+    });
+});
