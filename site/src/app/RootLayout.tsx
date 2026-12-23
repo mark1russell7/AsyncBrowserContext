@@ -66,11 +66,11 @@ export function RootLayout() {
     useScrollToHashTarget();
     return (
         <RouterSiteLinks>
-            <div className={styles.shell}>
-                <a className={styles.skip} href="#main">Skip to the content</a>
+            <div className={styles["shell"]}>
+                <a className={styles["skip"]} href="#main">Skip to the content</a>
                 <SiteHeader />
-                <main id="main" className={styles.main} tabIndex={-1}>
-                    <Suspense fallback={<p className={styles.loading} aria-busy="true" data-loading="">Loading the page.</p>}>
+                <main id="main" className={styles["main"]} tabIndex={-1}>
+                    <Suspense fallback={<p className={styles["loading"]} aria-busy="true" data-loading="">Loading the page.</p>}>
                         <Outlet />
                     </Suspense>
                 </main>

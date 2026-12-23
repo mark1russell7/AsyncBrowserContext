@@ -12,9 +12,9 @@ export function ContentCardDetail({ section, limit = 3 } : { section : string; l
     const links = pages.filter(page => page.slug !== "").slice(0, limit);
     if (links.length === 0) return null;
     return (
-        <div className={styles.cardDetail}>
-            <p className={styles.cardMeta}>{formatCount(pages.length, "page")}. Start with:</p>
-            <ul className={styles.cardLinks}>
+        <div className={styles["cardDetail"]}>
+            <p className={styles["cardMeta"]}>{formatCount(pages.length, "page")}. Start with:</p>
+            <ul className={styles["cardLinks"]}>
                 {links.map(page => (
                     <li key={page.path}><Link to={page.path}>{page.meta.title}</Link></li>
                 ))}

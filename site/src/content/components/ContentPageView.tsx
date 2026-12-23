@@ -8,9 +8,9 @@ import styles from "./ContentPageView.module.css";
 
 function PageHeader({ meta } : { meta : PageMeta }) {
     return (
-        <header className={styles.header}>
-            <h1 className={styles.title}>{meta.title}</h1>
-            {meta.description ? <p className={styles.description}>{meta.description}</p> : null}
+        <header className={styles["header"]}>
+            <h1 className={styles["title"]}>{meta.title}</h1>
+            {meta.description ? <p className={styles["description"]}>{meta.description}</p> : null}
             {meta.status === "draft" ? (
                 <Callout type="note">This page is a draft. The content is not complete and can change.</Callout>
             ) : null}
@@ -26,8 +26,8 @@ function LoadedPage({ page } : { page : ContentPage }) {
     const toc = module.toc ?? [];
     return (
         <>
-            {toc.length > 1 ? <TableOfContents entries={toc} className={styles.toc} /> : null}
-            <article className={styles.article}>
+            {toc.length > 1 ? <TableOfContents entries={toc} className={styles["toc"]} /> : null}
+            <article className={styles["article"]}>
                 <PageHeader meta={page.meta} />
                 <div className="prose">
                     <Content components={components} />
@@ -40,16 +40,16 @@ function LoadedPage({ page } : { page : ContentPage }) {
 
 function LoadingPage({ page } : { page : ContentPage }) {
     return (
-        <article className={styles.article} aria-busy="true" data-loading="">
+        <article className={styles["article"]} aria-busy="true" data-loading="">
             <PageHeader meta={page.meta} />
-            <p className={styles.loading}>The page loads.</p>
+            <p className={styles["loading"]}>The page loads.</p>
         </article>
     );
 }
 
 function FailedPage({ page, error, retry } : { page : ContentPage; error : Error; retry : () => void }) {
     return (
-        <article className={styles.article}>
+        <article className={styles["article"]}>
             <PageHeader meta={page.meta} />
             <Callout type="warning" title="The page did not load">
                 <p>{error.message}</p>
@@ -70,13 +70,13 @@ export type ContentPageViewProps = {
 export function ContentPageView({ page, sectionLabel } : ContentPageViewProps) {
     const registry = useContentRegistry<ContentModule>();
     return (
-        <div className={styles.layout} data-layout={page.meta.layout}>
+        <div className={styles["layout"]} data-layout={page.meta.layout}>
             <title>{`${page.meta.title} – ${SITE_NAME}`}</title>
             {page.meta.description ? <meta name="description" content={page.meta.description} /> : null}
             <SectionSidebar
                 label={sectionLabel}
                 items={registry.sidebar(page.section)}
-                className={styles.sidebar}
+                className={styles["sidebar"]}
             />
             <ErrorBoundary
                 resetKey={page.path}

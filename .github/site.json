@@ -11,6 +11,7 @@
     "SITE_URL": "https://{owner}.github.io/{repo}/"
   },
   "site-pages": true,
+  "roadmap": "docs/ROADMAP.md",
   "packages": "async-browser-context",
   "site-name": "async-browser-context",
   "site-check": true,

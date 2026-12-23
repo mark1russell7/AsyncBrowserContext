@@ -2,7 +2,7 @@ import { createHighlighterCore, type HighlighterCore } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import type { CodeToken } from "../components/Code/HighlightedCode";
 
-/** The same themes as the build (refer to `site/build/highlight.ts`). */
+/** The same themes as the build (refer to `site/tooling/highlight.ts`). */
 const THEMES = { light : "github-light-default", dark : "github-dark-default" } as const;
 
 let highlighter : Promise<HighlighterCore> | undefined;

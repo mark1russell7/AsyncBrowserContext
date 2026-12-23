@@ -35,7 +35,7 @@ export function ProbeTable() {
         <DataState name="probes">
             {(file) => (
                 <ScrollTable label="Probe results">
-                    <table className={styles.table}>
+                    <table className={styles["table"]}>
                         <thead>
                             <tr>
                                 <th scope="col">Probe</th>
@@ -51,7 +51,7 @@ export function ProbeTable() {
                                 <tr key={probe.id}>
                                     <th scope="row"><code>{probe.id}</code></th>
                                     <td>{probe.rule ?? "–"}</td>
-                                    <td className={styles.scenario}>{probe.scenario}</td>
+                                    <td className={styles["scenario"]}>{probe.scenario}</td>
                                     <td><code>{probe.before}</code></td>
                                     <td><code>{probe.after}</code></td>
                                     <td><StatusIcon kind={PROBE_STATUS[probe.status].kind} showLabel={false} /> {PROBE_STATUS[probe.status].text}</td>
@@ -134,7 +134,7 @@ export function MutationChart() {
 function StrykerTable({ summary } : { summary : StrykerSummary }) {
     return (
         <ScrollTable label="Mutation testing of the current tests">
-            <table className={styles.table}>
+            <table className={styles["table"]}>
                 <caption>Stryker on the current tests: {summary.scope.join(", ")}</caption>
                 <thead>
                     <tr>
@@ -167,9 +167,9 @@ export function BrowserMatrix() {
         <DataState name="browsers">
             {(file) => (
                 <>
-                    <p className={styles.environment}>The results come from <RunName source={file} />.</p>
+                    <p className={styles["environment"]}>The results come from <RunName source={file} />.</p>
                     <ScrollTable label="Browser results">
-                        <table className={styles.table}>
+                        <table className={styles["table"]}>
                             <thead>
                                 <tr>
                                     <th scope="col">Browser</th>
@@ -221,7 +221,7 @@ export function BenchChart() {
                 })));
                 return (
                     <>
-                        <p className={styles.environment}>
+                        <p className={styles["environment"]}>
                             Node.js {file.environment.node}, {file.environment.os}, {file.environment.cpu}. The values come from <RunName source={file} />.
                         </p>
                         <PlotFigure

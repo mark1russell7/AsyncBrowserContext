@@ -27,7 +27,7 @@ function cellText(value : unknown, column : DataTableColumn) : string {
 export function DataTable({ spec, label } : { spec : DataTableSpec; label : string }) {
     return (
         <ScrollTable label={label}>
-            <table className={styles.table}>
+            <table className={styles["table"]}>
                 {spec.caption ? <caption>{spec.caption}</caption> : null}
                 <thead>
                     <tr>
@@ -53,7 +53,7 @@ export function DataTable({ spec, label } : { spec : DataTableSpec; label : stri
 /** A data table behind a disclosure, under a chart. */
 export function DataTableDisclosure({ spec, title } : { spec : DataTableSpec; title : string }) {
     return (
-        <details className={styles.disclosure}>
+        <details className={styles["disclosure"]}>
             <summary>Show the data as a table</summary>
             <DataTable spec={spec} label={`Data: ${title}`} />
         </details>

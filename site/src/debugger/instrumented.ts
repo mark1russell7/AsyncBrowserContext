@@ -54,7 +54,7 @@ export type TraceApi = {
     after<T>(value : T, line : number) : T;
 };
 
-/** The trace object of the instrumented code. The build adds the calls (refer to `site/build/instrument.ts`). */
+/** The trace object of the instrumented code. The build adds the calls (refer to `site/tooling/instrument.ts`). */
 export const __trace : TraceApi = {
     at(line : number) : void {
         session?.tracer.at(line);

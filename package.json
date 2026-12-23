@@ -150,7 +150,8 @@
     "test:bundlers": "pnpm build && tsx test/bundlers/run.ts",
     "bench:size": "tsx bench/size.ts",
     "bench:browsers": "tsx bench/browsers.ts",
-    "check:conventions": "conventions check"
+    "check:conventions": "conventions check",
+    "check:api": "api-report check"
   },
   "dependencies": {
     "@babel/core": "^8.0.7",
@@ -173,6 +174,7 @@
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
+    "@mark1russell7/api-report": "^0.5.38",
     "@mark1russell7/conventions": "^0.69.1",
     "@mark1russell7/rigor-generators": "^0.2.0",
     "@mark1russell7/rigor-statistics": "^0.2.45",
@@ -240,33 +242,6 @@
           "test/smoke/fixture/vite.config.js"
         ],
         "reason": "The 25 JavaScript files of 2026-11-25 stay JavaScript: fixtures of untransformed and compiled code, the apps of the bundler and smoke tests, the debugger scenarios that the site shows as JavaScript, and configs that a tool reads as JavaScript (stryker, next). The list only gets shorter, and a new JavaScript file fails."
-      },
-      "trust-policy": {
-        "ignore": [
-          "pnpm-workspace.yaml"
-        ],
-        "reason": "pnpm-workspace.yaml has no trustPolicy on 2026-11-25. A trust policy changes which versions an install takes, so it gets its own pull request with a full CI run. The end: a pull request that fixes the repository rules of the conventions check."
-      },
-      "cue-preset": {
-        "ignore": [
-          "site/tsconfig.json"
-        ],
-        "reason": "The site has its own tsconfig.json on 2026-11-25, not a preset of @mark1russell7/cue. The end: a pull request that fixes the repository rules of the conventions check."
-      },
-      "no-build-output": {
-        "ignore": [
-          "site/build/"
-        ],
-        "reason": "Git keeps 44 files of site/build/ on 2026-11-25. The end: a pull request that fixes the repository rules of the conventions check."
-      },
-      "api-report-script": {
-        "off": "The repository has no API report on 2026-11-25. The end: a pull request that fixes the repository rules of the conventions check."
-      },
-      "roadmap-parses": {
-        "ignore": [
-          ".github/site.json"
-        ],
-        "reason": ".github/site.json names no roadmap on 2026-11-25. The end: a pull request that fixes the repository rules of the conventions check."
       }
     }
   }
