@@ -2,16 +2,16 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { collectToc, pageText, readPageTrees, searchText } from "@mark1russell7/site-pages/mdx";
 import { afterEach, describe, expect, it } from "vitest";
-import { readPageTrees } from "./mdx-pipeline";
-import { collectToc } from "./rehype-export-toc";
-import { buildSearchIndex, pageText, searchText } from "./search-index";
+import { pageProcessor } from "./mdx-pipeline";
+import { buildSearchIndex, siteSearchIndex } from "./search-index";
 
 const contentDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "content");
 
 /** The headings and the text of one MDX source, as the search index gives them. */
 async function indexOf(source : string) : Promise<{ headings : Array<{ text : string; id : string }>; prose : string; code : string }> {
-    const [result] = await readPageTrees([{ source, path : "test.mdx" }], tree => ({
+    const [result] = await readPageTrees(pageProcessor, [{ source, path : "test.mdx" }], tree => ({
         headings : collectToc(tree).map(({ text, id }) => ({ text, id })),
         ...pageText(tree),
     }));
@@ -97,5 +97,12 @@ describe("the search index", () => {
         await writeFile(path.join(dir, "docs", "no-order.mdx"), "---\ntitle: No order\ndescription: D.\n---\nText");
         await writeFile(path.join(dir, "not-in-a-section.mdx"), "---\ntitle: Root\ndescription: D.\norder: 1\n---\nText");
         expect((await buildSearchIndex(dir)).map(entry => entry.path)).toEqual(["docs/final"]);
+    });
+
+    it("gives the plugin the entries of the site and each page file, so the dev server makes the index again after a change", async () => {
+        const { entries, files } = await siteSearchIndex(path.join(contentDir, ".."));
+        expect(entries).toEqual(await buildSearchIndex(contentDir));
+        expect(files).toContain(path.join(contentDir, "docs", "index.mdx"));
+        expect(files.length).toBeGreaterThanOrEqual(entries.length);
     });
 });

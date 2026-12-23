@@ -1,10 +1,5 @@
+import { CODE_LANGUAGES, CODE_THEMES } from "@mark1russell7/site-pages/mdx";
 import { createHighlighter, type BundledLanguage, type Highlighter } from "shiki";
-
-/** The themes of the code on the site: one for the light theme and one for the dark theme. */
-export const CODE_THEMES = { light : "github-light-default", dark : "github-dark-default" } as const;
-
-/** The languages that the code blocks of the site use. */
-export const CODE_LANGUAGES : BundledLanguage[] = ["javascript", "typescript", "jsx", "tsx", "json", "bash", "shellscript", "html", "css", "yaml", "diff"];
 
 /** One token of highlighted code: the text, the light color, the dark color, and `1` for italic text. */
 export type CodeToken = readonly [text : string, light : string, dark : string, italic? : 1];
@@ -13,7 +8,7 @@ let highlighter : Promise<Highlighter> | undefined;
 
 /** This function gives the one highlighter of the build. Shiki loads the grammars and the themes one time. */
 export function getHighlighter() : Promise<Highlighter> {
-    highlighter ??= createHighlighter({ themes : Object.values(CODE_THEMES), langs : CODE_LANGUAGES });
+    highlighter ??= createHighlighter({ themes : Object.values(CODE_THEMES), langs : [...CODE_LANGUAGES] });
     return highlighter;
 }
 

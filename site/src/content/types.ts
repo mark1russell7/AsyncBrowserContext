@@ -13,7 +13,7 @@ export type MdxPageProps = {
     components? : MDXComponents;
 };
 
-/** The exports of a compiled MDX page. `tooling/rehype-export-toc.ts` exports the table of contents as `toc`. */
+/** The exports of a compiled MDX page. `rehypeExportToc` of `@mark1russell7/site-pages/mdx` exports the table of contents as `toc`. */
 export type ContentModule = {
     default : ComponentType<MdxPageProps>;
     toc? : readonly TocEntry[];

@@ -99,8 +99,8 @@ importers:
         specifier: ^0.5.0
         version: 0.5.4(zod@4.6.7)
       '@mark1russell7/site-pages':
-        specifier: ^0.9.0
-        version: 0.9.9(@types/react@19.3.4)(react@19.3.1)
+        specifier: ^0.10.0
+        version: 0.10.0(@types/react@19.3.4)(react@19.3.1)
       '@observablehq/plot':
         specifier: ^0.6.17
         version: 0.6.19
@@ -195,9 +195,6 @@ importers:
       vitest:
         specifier: ^5.0.3
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
-      yaml:
-        specifier: ^2.9.1
-        version: 2.9.1
 
   tools/ste-lint:
     dependencies:
@@ -932,8 +929,8 @@ packages:
     resolution: {integrity: sha512-/+NTgOj4YyNsiQwozFfzG+Hv7mzqUW/iiVZu1OmeggK4VzzOwvYzMrHgZGBBLvcyBqLIsOzufaaBoqd4/4fSOw==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/site-pages@0.9.9':
-    resolution: {integrity: sha512-eg8XaBdlVTlYPEWW0p4podKt9HCR3qIPL3hedkAS6pzBbPiVGP3gYBp0SD0DHUF3XJFVioqv7i6ivUdtOoZ5Hg==}
+  '@mark1russell7/site-pages@0.10.0':
+    resolution: {integrity: sha512-mkN7H8bzvNX+hwr24aV2OYforjoNs+/G3oJPQSQhGs2tC2DLZloG/KvRHuGLTjDFWuqWBc8h3F9Sj4Tg6qwlgA==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -3854,12 +3851,13 @@ snapshots:
     dependencies:
       '@mark1russell7/rigor-generators': 0.2.10
 
-  '@mark1russell7/site-pages@0.9.9(@types/react@19.3.4)(react@19.3.1)':
+  '@mark1russell7/site-pages@0.10.0(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
       '@mark1russell7/files': 0.0.13
       '@mark1russell7/optional': 1.9.0
       '@mark1russell7/rigor-statistics': 0.2.45
       '@mark1russell7/text': 0.0.40
+      yaml: 2.9.1
     optionalDependencies:
       '@types/react': 19.3.4
       react: 19.3.1

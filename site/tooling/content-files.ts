@@ -1,9 +1,9 @@
+import { extractFrontmatter } from "@mark1russell7/site-pages/mdx";
 import { createContentRegistry, parseContentKey, parsePageMeta, slugOf } from "@mark1russell7/site-pages/react";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fallbackTitle } from "../src/content/registry.ts";
 import type { ContentRegistry, PageMeta } from "../src/content/types.ts";
-import { extractFrontmatter } from "./frontmatter.ts";
 
 /** One MDX page of the content folder, as the build reads it. */
 export type ContentFile = {
@@ -28,7 +28,7 @@ export type ContentFile = {
 };
 
 /** This function gives the paths of the MDX files in `dir`, relative to `dir`, in path order. */
-export async function mdxFiles(dir : string, prefix = "") : Promise<string[]> {
+async function mdxFiles(dir : string, prefix = "") : Promise<string[]> {
     const files : string[] = [];
     for (const entry of await readdir(dir, { withFileTypes : true })) {
         const relative = prefix ? `${prefix}/${entry.name}` : entry.name;

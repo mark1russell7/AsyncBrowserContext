@@ -1,13 +1,13 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { fontPreloadPlugin, normalizeBase, staticSitePlugin } from "@mark1russell7/site-pages";
+import { mdxFrontmatterPlugin, searchIndexPlugin } from "@mark1russell7/site-pages/mdx";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { asyncContext } from "../src/vite/plugin.ts";
 import { debuggerPlugin } from "./tooling/debugger-plugin.ts";
-import { searchPlugin } from "./tooling/search-plugin.ts";
-import { mdxFrontmatterPlugin } from "./tooling/frontmatter-plugin.ts";
 import { mdxPlugin } from "./tooling/mdx-plugin.ts";
+import { siteSearchIndex } from "./tooling/search-index.ts";
 import { siteModuleFilter } from "./tooling/site-modules.ts";
 import { STATIC_SITE } from "./tooling/static-routes.ts";
 import { transformExamplesPlugin } from "./tooling/transform-examples-plugin.ts";
@@ -36,7 +36,7 @@ export default defineConfig({
         transformExamplesPlugin(),
         debuggerPlugin(),
         fontPreloadPlugin({ name : "abc-site:font-preload", order : "bundle" }),
-        searchPlugin(),
+        searchIndexPlugin(siteSearchIndex),
         // The site uses the library on itself: the demos run the real runtime in the page.
         asyncContext({ include : isSiteModule }),
         staticSitePlugin(STATIC_SITE),

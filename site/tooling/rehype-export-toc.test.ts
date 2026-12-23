@@ -1,6 +1,6 @@
 import type { Element, ElementContent, Root } from "hast";
+import { collectToc, expressionText, nodeText, rehypeExportToc, tocExportNode } from "@mark1russell7/site-pages/mdx";
 import { describe, expect, it } from "vitest";
-import { collectToc, createExportNode, expressionText, rehypeExportToc, textOf } from "./rehype-export-toc";
 
 function heading(tagName : string, id : string | undefined, children : ElementContent[]) : Element {
     return { type : "element", tagName, properties : id === undefined ? {} : { id }, children };
@@ -56,16 +56,16 @@ describe("the text of a heading", () => {
     });
 
     it("gives no text for an expression that only JavaScript can compute", () => {
-        expect(textOf(expression([statement({ type : "Identifier", name : "version" })]))).toBe("");
-        expect(textOf(expression([statement({ type : "TemplateLiteral", expressions : [{}], quasis : [] })]))).toBe("");
-        expect(textOf(expression([]))).toBe("");
+        expect(nodeText(expression([statement({ type : "Identifier", name : "version" })]))).toBe("");
+        expect(nodeText(expression([statement({ type : "TemplateLiteral", expressions : [{}], quasis : [] })]))).toBe("");
+        expect(nodeText(expression([]))).toBe("");
         expect(expressionText({ type : "text" })).toBe("");
     });
 });
 
-describe("createExportNode", () => {
+describe("tocExportNode", () => {
     it("makes an ESM export of the entries", () => {
-        const node = createExportNode("toc", [{ id : "a", depth : 2, text : "A" }]) as {
+        const node = tocExportNode("toc", [{ id : "a", depth : 2, text : "A" }]) as {
             type : string;
             data : { estree : { body : Array<{ type : string; declaration : { declarations : Array<{ id : { name : string }; init : { elements : unknown[] } }> } }> } };
         };
