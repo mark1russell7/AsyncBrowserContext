@@ -38,6 +38,9 @@ importers:
       '@mark1russell7/rigor-generators':
         specifier: ^0.2.0
         version: 0.2.10
+      '@mark1russell7/rigor-statistics':
+        specifier: ^0.2.45
+        version: 0.2.45
       '@opentelemetry/api':
         specifier: ^1.9.1
         version: 1.10.0
