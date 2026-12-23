@@ -6,7 +6,7 @@ import { transform as esbuildTransform } from "esbuild";
 import { configDefaults, defineConfig, type TestProjectInlineConfiguration, type ViteUserConfig } from "vitest/config";
 import type { Plugin } from "vite";
 import { asyncContext } from "./src/vite/plugin.js";
-import { BROWSER_HOST, freePort } from "./test/vitest/free-port.js";
+import { BROWSER_API } from "./test/vitest/free-port.js";
 import { lostFilesCheck } from "./test/vitest/lost-files.js";
 import { isTestFile, isUntransformedFixture } from "./test/vitest/test-files.js";
 
@@ -136,12 +136,7 @@ function nodeProject(name : string, runtime : Runtime, compiler : Compiler, incl
     };
 }
 
-/**
- * The configuration is a function, because the port of the browser API server
- * comes from the operating system. The import of the exports above (for
- * example by `vitest.stryker.config.ts`) does not open ports.
- */
-export default defineConfig(async () : Promise<ViteUserConfig> => ({
+const config : ViteUserConfig = {
     // A run fails when a planned test file has no finished result (test/vitest/lost-files.ts)
     plugins : [lostFilesCheck()],
     test : {
@@ -184,9 +179,9 @@ export default defineConfig(async () : Promise<ViteUserConfig> => ({
                     name : "browser",
                     include : [...SHARED, "test/browser/**/*.test.ts"],
                     setupFiles : [path.resolve(here, "test/setup/leak-check.ts")],
-                    // The browser API server listens on 127.0.0.1, on a port that no other
-                    // program uses on a loopback or wildcard address. See test/vitest/free-port.ts.
-                    api : { host : BROWSER_HOST, port : await freePort(), strictPort : true },
+                    // The browser API server listens on 127.0.0.1, on the first port that
+                    // no other program uses. See test/vitest/free-port.ts.
+                    api : BROWSER_API,
                     browser : {
                         enabled : true,
                         headless : true,
@@ -198,4 +193,6 @@ export default defineConfig(async () : Promise<ViteUserConfig> => ({
             },
         ],
     },
-}));
+};
+
+export default defineConfig(config);

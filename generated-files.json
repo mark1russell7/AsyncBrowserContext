@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "kind": "record",
+      "path": "bench/results/latest.json",
+      "writer": "bench/run.ts",
+      "scope": "repository",
+      "reason": "The site shows the times of one measured run. A check in CI cannot make the same times again.",
+      "end": "The site reads the results from an artifact of a CI run."
+    },
+    {
+      "kind": "record",
+      "path": "bench/results/size.json",
+      "writer": "bench/size.ts",
+      "scope": "repository",
+      "reason": "The site shows the sizes of one measured set of npm packages. A person reviews each new run in the diff.",
+      "end": "The site reads the results from an artifact of a CI run."
+    },
+    {
+      "kind": "record",
+      "path": "bench/results/browsers.json",
+      "writer": "bench/browsers.ts",
+      "scope": "repository",
+      "reason": "The site shows the times of one measured run in three browsers. A check in CI cannot make the same times again.",
+      "end": "The site reads the results from an artifact of a CI run."
+    },
+    {
+      "kind": "record",
+      "path": "docs/images/debugger.png",
+      "writer": "scripts/readme-media.ts",
+      "scope": "repository",
+      "reason": "The README shows the image on GitHub and on npm. A person reviews each new image.",
+      "end": "The README shows an image that the Pages site serves."
+    }
+  ]
+}

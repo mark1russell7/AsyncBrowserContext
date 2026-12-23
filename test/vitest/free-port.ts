@@ -9,6 +9,20 @@ import net from "node:net";
  */
 export const BROWSER_HOST = "127.0.0.1";
 
+/**
+ * The address where the browser API server starts its search for a port. Vite
+ * listens on `port`. When a program holds the port on `host` or on a wildcard
+ * address, Vite tries the next port, until one is free. Thus no program can
+ * take the port between a search and a listen. The browsers open the address
+ * that the server got.
+ *
+ * Do not add `strictPort`: with it, Vite does not try the next port. Port 0 is
+ * not possible: Vite reads 0 as "no port", and takes its default port. The port
+ * is not in `VITEST_PORTS`, and it is below the ports that an operating system
+ * gives for `listen(0)`.
+ */
+export const BROWSER_API = { host : BROWSER_HOST, port : 28_400 } as const;
+
 /** The addresses that can hold a port of this computer: the two loopback addresses and the two wildcard addresses. */
 export const ADDRESSES : readonly string[] = ["127.0.0.1", "::1", "0.0.0.0", "::"];
 
@@ -41,6 +55,7 @@ export function listenOnce(port : number, host : string) : Promise<number | unde
         server.once("error", reject);
         server.listen(port, host, () => {
             const address = server.address();
+            // test-ports: the tests need a port where no server answers
             server.close(() => resolve(typeof address === "object" && address !== null ? address.port : undefined));
         });
     });
@@ -101,10 +116,12 @@ async function isFree(listen : Listen, port : number) : Promise<boolean> {
 
 /**
  * This function gives a port that no program uses on a loopback address or a
- * wildcard address. The operating system selects the port, thus two test
- * processes that start at the same time get different ports. Vitest binds the
- * port with `strictPort`. If a different program takes the port first, the
- * process stops with an error. It does not continue on a shared port.
+ * wildcard address. The tests of test/scripts/process.ts use it as the port of
+ * a server that does not answer.
+ *
+ * Do not give the port to a server: a different program can take it first. A
+ * server listens on port 0 and tells its address (`addressOf` of
+ * test/scripts/process.ts), or it uses `BROWSER_API`.
  *
  * @param listen - The function that tries to listen. The tests replace it.
  */
@@ -118,5 +135,5 @@ export async function freePort(listen : Listen = listenOnce) : Promise<number> {
             return port;
         }
     }
-    throw new Error(`No free port for the browser API server after ${MAX_ATTEMPTS} attempts.`);
+    throw new Error(`No free port after ${MAX_ATTEMPTS} attempts.`);
 }

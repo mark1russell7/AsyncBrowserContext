@@ -27,6 +27,7 @@
 import { execFileSync, execSync } from "node:child_process";
 import fs from "node:fs";
 import http from "node:http";
+import type { AddressInfo } from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,7 +35,7 @@ import { chromium, type Browser } from "playwright";
 import { removeFolder } from "../scripts/folder.js";
 import { resultsOf, type Results } from "../scripts/page.js";
 import { startProcess, withServer } from "../scripts/process.js";
-import { BROWSER_HOST, freePort } from "../vitest/free-port.js";
+import { BROWSER_HOST } from "../vitest/free-port.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..", "..");
@@ -115,14 +116,14 @@ async function serve(directory : string) : Promise<{ url : string; close : () =>
         }
         response.writeHead(200, { "content-type" : TYPES[path.extname(file)] ?? "application/octet-stream" }).end(fs.readFileSync(file));
     });
-    const port = await freePort();
     await new Promise<void>((resolve, reject) => {
         server.once("error", reject);
-        server.listen(port, BROWSER_HOST, () => {
+        server.listen(0, BROWSER_HOST, () => {
             server.off("error", reject);
             resolve();
         });
     });
+    const { port } = server.address() as AddressInfo;
     const close = () : Promise<void> => new Promise((resolve) => {
         server.close(() => resolve());
         server.closeAllConnections();
@@ -131,15 +132,15 @@ async function serve(directory : string) : Promise<{ url : string; close : () =>
 }
 
 /**
- * Starts `next start` in `directory`, and stops it after `use`. If the server
+ * Starts `next start` in `directory` on a port of the operating system, and
+ * stops it after `use`. If the server
  * ends before it answers, the function rejects immediately with the output of
  * the server. After `use`, the function waits until the server ended
  * (test/scripts/process.ts).
  */
 async function withNextServer<T>(directory : string, next : string, env : NodeJS.ProcessEnv, use : (url : string) => Promise<T>) : Promise<T> {
-    const port = await freePort();
-    const server = startProcess(process.execPath, [next, "start", "--port", String(port), "--hostname", BROWSER_HOST], { cwd : directory, env, echo : true });
-    return await withServer(server, `http://${BROWSER_HOST}:${port}/`, use);
+    const server = startProcess(process.execPath, [next, "start", "--port", "0", "--hostname", BROWSER_HOST], { cwd : directory, env, echo : true });
+    return await withServer(server, use);
 }
 
 /** Makes the folder of one Next.js case from `fixture/next`. */

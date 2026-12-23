@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { BROWSER_HOST, freePort } from "../vitest/free-port.js";
-import { startProcess, stopProcess, waitForServer, withServer, within, type StartedProcess } from "./process.js";
+import { addressOf, startProcess, stopProcess, waitForServer, withServer, within, type StartedProcess } from "./process.js";
 
 /** The processes of a test. Each test stops its processes, also when it fails. */
 const started : StartedProcess[] = [];
@@ -11,6 +11,12 @@ function node(code : string) : StartedProcess {
     started.push(server);
     return server;
 }
+
+/** The code of an HTTP server that takes a port of the operating system and writes its address. */
+const SERVER = `
+    const server = require("node:http").createServer((request, response) => response.end("ok"));
+    server.listen(0, "${BROWSER_HOST}", () => console.log(\`listening on http://${BROWSER_HOST}:\${server.address().port}/\`));
+`;
 
 /** This function waits until the output of `server` has `text`. */
 async function outputHas(server : StartedProcess, text : string) : Promise<void> {
@@ -38,9 +44,8 @@ describe("the server process of a test script", () => {
     });
 
     it("waits until the server answers, then stops it", async () => {
-        const port = await freePort();
-        const server = node(`require("node:http").createServer((request, response) => response.end("ok")).listen(${port}, "${BROWSER_HOST}");`);
-        await waitForServer(server, `http://${BROWSER_HOST}:${port}/`);
+        const server = node(SERVER);
+        await waitForServer(server, await addressOf(server));
         expect(await stopProcess(server)).toBe(true);
         expect(server.child.exitCode !== null || server.child.signalCode !== null).toBe(true);
     });
@@ -50,6 +55,22 @@ describe("the server process of a test script", () => {
         const server = node("console.log('compiling'); setInterval(() => undefined, 1000);");
         await outputHas(server, "compiling");
         await expect(waitForServer(server, url, 300)).rejects.toThrow(/did not answer on .* in 300 ms\. The output of the server:\ncompiling/);
+    });
+
+    it("gives the address also when the server writes it in color and in two parts", async () => {
+        const server = node("process.stdout.write('Local: http://127.0.0.1:\\u001b[1m43'); setTimeout(() => process.stdout.write('21\\u001b[22m/'), 200); setInterval(() => undefined, 1000);");
+        expect(await addressOf(server)).toBe("http://127.0.0.1:4321/");
+    });
+
+    it("rejects with the output when the server ends before it gives its address", async () => {
+        const server = node("console.error('the build output is missing'); process.exit(3);");
+        await expect(addressOf(server)).rejects.toThrow(/ended before it gave its address \(exit code 3\)\. The output of the server:\nthe build output is missing/);
+    });
+
+    it("rejects with the output when the server gives no address in time", async () => {
+        const server = node("console.log('compiling'); setInterval(() => undefined, 1000);");
+        await outputHas(server, "compiling");
+        await expect(addressOf(server, 200)).rejects.toThrow(/gave no address in 200 ms\. The output of the server:\ncompiling/);
     });
 
     it.skipIf(process.platform === "win32")("stops a process that does not end at SIGTERM with SIGKILL (POSIX: Windows ends each process at kill)", async () => {
@@ -66,14 +87,11 @@ describe("the server process of a test script", () => {
     });
 
     it("withServer gives the result of use, and stops the server also when use throws", async () => {
-        const port = await freePort();
-        const url = `http://${BROWSER_HOST}:${port}/`;
-        const code = `require("node:http").createServer((request, response) => response.end("ok")).listen(${port}, "${BROWSER_HOST}");`;
-        const first = node(code);
-        expect(await withServer(first, url, async (address) => (await fetch(address)).text())).toBe("ok");
+        const first = node(SERVER);
+        expect(await withServer(first, async (address) => (await fetch(address)).text())).toBe("ok");
         expect(await within(first.ended, 0)).toBeDefined();
-        const second = node(code);
-        await expect(withServer(second, url, () => Promise.reject(new Error("the page failed")))).rejects.toThrow("the page failed");
+        const second = node(SERVER);
+        await expect(withServer(second, () => Promise.reject(new Error("the page failed")))).rejects.toThrow("the page failed");
         expect(await within(second.ended, 0)).toBeDefined();
     });
 
