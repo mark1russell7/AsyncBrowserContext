@@ -1,6 +1,6 @@
 import net from "node:net";
 import { describe, expect, it } from "vitest";
-import { ADDRESSES, BROWSER_HOST, freePort, MAX_ATTEMPTS, VITEST_PORTS, type Listen } from "./free-port.js";
+import { ADDRESSES, BROWSER_API, BROWSER_HOST, freePort, MAX_ATTEMPTS, VITEST_PORTS, type Listen } from "./free-port.js";
 
 /** A computer without sockets, for the `Listen` function of `freePort`. */
 interface Network {
@@ -42,7 +42,15 @@ function close(server : net.Server) : Promise<void> {
     return new Promise((resolve) => server.close(() => resolve()));
 }
 
-describe("the port of the browser API server", () => {
+describe("the start of the port search of the browser API server", () => {
+    it("is on 127.0.0.1, and not in the range that the other Vitest runs use", () => {
+        expect(BROWSER_API.host).toBe("127.0.0.1");
+        expect(BROWSER_API.port).toBeGreaterThan(1023);
+        expect(BROWSER_API.port).toBeLessThan(VITEST_PORTS.first);
+    });
+});
+
+describe("a port with no server", () => {
     it("gives the port of listen(0) when no program holds it on a loopback or wildcard address", async () => {
         const network = simulated({ systemPorts : [5000] });
         expect(await freePort(network.listen)).toBe(5000);
@@ -77,7 +85,7 @@ describe("the port of the browser API server", () => {
 
     it("throws after the maximum number of attempts when no port is free", async () => {
         const network = simulated({ systemPorts : [5000], errors : { ":: 5000" : "EADDRINUSE" } });
-        await expect(freePort(network.listen)).rejects.toThrow(`No free port for the browser API server after ${MAX_ATTEMPTS} attempts.`);
+        await expect(freePort(network.listen)).rejects.toThrow(`No free port after ${MAX_ATTEMPTS} attempts.`);
         expect(network.calls.filter((call) => call === `${BROWSER_HOST} 0`)).toHaveLength(MAX_ATTEMPTS);
     });
 

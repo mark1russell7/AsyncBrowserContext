@@ -1,4 +1,5 @@
 import { spawn, type ChildProcess } from "node:child_process";
+import { stripVTControlCharacters } from "node:util";
 
 /** A process that a test script started, for example `next start`. */
 export interface StartedProcess {
@@ -106,6 +107,39 @@ export async function waitForServer(server : StartedProcess, url : string, timeo
     }
 }
 
+/** The address of a server in its output. A character that is not a digit must follow the port, so a part of a port does not agree. */
+const ADDRESS = /http:\/\/127\.0\.0\.1:[1-9]\d*(?=\D)/;
+
+/**
+ * This function waits until the server process writes its address
+ * (`http://127.0.0.1:<port>`) in its output, and gives the address with a
+ * slash at its end. Thus the server itself selects its port, and no script
+ * searches for a free port before the server listens. If the process ends
+ * before, or gives no address in `timeout` milliseconds, the function rejects
+ * with the output of the process.
+ */
+export async function addressOf(server : StartedProcess, timeout : number = TIMEOUTS.ready) : Promise<string> {
+    const deadline = Date.now() + timeout;
+    let cause : string | undefined;
+    for (;;) {
+        // Vite and Next.js write the port in color when the variable CI is set
+        const address = ADDRESS.exec(stripVTControlCharacters(server.output()))?.[0];
+        if (address !== undefined) {
+            return `${address}/`;
+        }
+        if (cause !== undefined) {
+            throw new Error(`The server ended before it gave its address (${cause}). The output of the server:\n${server.output()}`);
+        }
+        if (Date.now() >= deadline) {
+            throw new Error(`The server gave no address in ${timeout} ms. The output of the server:\n${server.output()}`);
+        }
+        cause = await within(server.ended, 50);
+        if (cause !== undefined) {
+            await within(server.closed, 1_000);
+        }
+    }
+}
+
 /** This function gives true if the process ended. */
 function hasEnded(child : ChildProcess) : boolean {
     return child.exitCode !== null || child.signalCode !== null || child.pid === undefined;
@@ -135,13 +169,14 @@ export async function stopProcess(server : StartedProcess, timeout : number = TI
 }
 
 /**
- * This function waits until the server process answers on `url`, and gives
- * the result of `use(url)`. It stops the process in all cases and waits until
+ * This function waits until the server process gives its address and answers
+ * on it, and gives the result of `use(url)`. It stops the process in all cases and waits until
  * the process ended. A process that does not end sets the exit code of this
  * script to 1.
  */
-export async function withServer<T>(server : StartedProcess, url : string, use : (url : string) => Promise<T>) : Promise<T> {
+export async function withServer<T>(server : StartedProcess, use : (url : string) => Promise<T>) : Promise<T> {
     try {
+        const url = await addressOf(server);
         await waitForServer(server, url);
         return await use(url);
     } finally {

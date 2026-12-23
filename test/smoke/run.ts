@@ -28,7 +28,7 @@ import { chromium, type Browser } from "playwright";
 import { removeFolder } from "../scripts/folder.js";
 import { resultsOf, type Results } from "../scripts/page.js";
 import { startProcess, withServer } from "../scripts/process.js";
-import { BROWSER_HOST, freePort } from "../vitest/free-port.js";
+import { BROWSER_API } from "../vitest/free-port.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..", "..");
@@ -53,13 +53,12 @@ function viteCli(app : string) : string {
 
 /**
  * Starts a Vite server in the application (`vite preview` or the dev server),
- * and stops it after `use`. Free ports on 127.0.0.1: another program can use a
- * fixed port (test/vitest/free-port.ts).
+ * and stops it after `use`. Vite takes the first free port on 127.0.0.1
+ * (test/vitest/free-port.ts), and writes its address at the log level `info`.
  */
 async function withViteServer<T>(app : string, command : readonly string[], use : (url : string) => Promise<T>) : Promise<T> {
-    const port = await freePort();
-    const args = [viteCli(app), ...command, "--host", BROWSER_HOST, "--port", String(port), "--strictPort", "--logLevel", "warn"];
-    return await withServer(startProcess(process.execPath, args, { cwd : app, echo : true }), `http://${BROWSER_HOST}:${port}/`, use);
+    const args = [viteCli(app), ...command, "--host", BROWSER_API.host, "--port", String(BROWSER_API.port), "--logLevel", "info"];
+    return await withServer(startProcess(process.execPath, args, { cwd : app, echo : true }), use);
 }
 
 function check(label : string, results : Results) : boolean {
