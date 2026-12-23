@@ -14,4 +14,4 @@ The [change history](../CHANGELOG.md) gives the details of each version.
 | ABC-6 | Server code of Next.js | done | Version 0.3.2: the preset does not change React Server Components code, so Next.js builds it. |
 | ABC-7 | No console output | done | Version 0.4.0: an error of a hook goes to the host, not to the console. |
 | ABC-8 | Repository checks | done | A trust policy, a shared TypeScript preset for the site, an API report and this roadmap. |
-| ABC-9 | A code link in an open tab | open | The playground reads the code of a link only at the first load. A second link must also change the code. |
+| ABC-9 | A code link in an open tab | done | The playground follows each new link. A second link in the same tab also changes the code. |
