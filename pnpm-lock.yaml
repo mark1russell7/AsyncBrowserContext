@@ -121,8 +121,8 @@ importers:
         specifier: ^8.0.7
         version: 8.1.9
       '@mark1russell7/cue':
-        specifier: ^2.1.5
-        version: 2.1.6
+        specifier: ^6.0.0
+        version: 6.0.0
       '@mark1russell7/text':
         specifier: ^0.0.43
         version: 0.0.43
@@ -891,8 +891,8 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  '@mark1russell7/cue@2.1.6':
-    resolution: {integrity: sha512-msYQ8yMDaI0Q0sRPPpy+uzvZvXNaBbddbvkKtfTCFcklVdfgDFzjuIynbI0OQpJwZrmrnNT/vm20mYnf0bOCPg==}
+  '@mark1russell7/cue@6.0.0':
+    resolution: {integrity: sha512-9G9pzTlK+FQNNrMU+PTS3exkVLnd+VBPyXKgYzRYzmJrn1+RMlaqthfqgFF3TYcZJEs/ITXObP84QV+aEGMzLw==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -952,6 +952,10 @@ packages:
 
   '@mark1russell7/text@0.0.43':
     resolution: {integrity: sha512-S40DLoVykNVrHJKg+04EfYmDmQHGb+5C1k0Y0mF7uwuyf0M9q5jFEAsiWeU57DWJXm/mZvHM9nUMIP+372/qUw==}
+    engines: {node: '>=22.12'}
+
+  '@mark1russell7/text@0.0.49':
+    resolution: {integrity: sha512-bSJUWM2fm7aY2WY00yisaV1zHezZCTqlHJG6tNooBeQ4AEroqbcrj6nBckpNkTwjCvyKC82pE9iOzb+LBioQDg==}
     engines: {node: '>=22.12'}
 
   '@mdx-js/mdx@3.1.1':
@@ -3827,7 +3831,9 @@ snapshots:
       acorn: 8.19.2
       yaml: 2.9.1
 
-  '@mark1russell7/cue@2.1.6': {}
+  '@mark1russell7/cue@6.0.0':
+    dependencies:
+      '@mark1russell7/text': 0.0.49
 
   '@mark1russell7/files@0.0.13': {}
 
@@ -3868,6 +3874,8 @@ snapshots:
   '@mark1russell7/text@0.0.40': {}
 
   '@mark1russell7/text@0.0.43': {}
+
+  '@mark1russell7/text@0.0.49': {}
 
   '@mdx-js/mdx@3.1.1':
     dependencies:
