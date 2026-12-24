@@ -40,10 +40,10 @@ importers:
         version: 0.69.1
       '@mark1russell7/rigor-generators':
         specifier: ^0.2.0
-        version: 0.2.10
+        version: 0.2.12
       '@mark1russell7/rigor-statistics':
         specifier: ^0.2.45
-        version: 0.2.45
+        version: 0.2.48
       '@opentelemetry/api':
         specifier: ^1.9.1
         version: 1.10.0
@@ -96,8 +96,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.1
       '@mark1russell7/quantity':
-        specifier: ^0.5.0
-        version: 0.5.4(zod@4.6.7)
+        specifier: ^0.6.1
+        version: 0.6.1(zod@4.6.7)
       '@mark1russell7/site-pages':
         specifier: ^0.10.0
         version: 0.10.0(@types/react@19.3.4)(react@19.3.1)
@@ -908,8 +908,8 @@ packages:
     resolution: {integrity: sha512-TdL32y996/LVHhfW0tYeKSnxlIde/441yUrAZrILlhtcr3TkZLWbjaKjaQexgqbw2PRofz56lTcinG/SlWWKNg==}
     engines: {node: '>=22.12'}
 
-  '@mark1russell7/quantity@0.5.4':
-    resolution: {integrity: sha512-EPjGAKNre1SWiXnvK+V41FIK30r4wi9jogJUZVRLcwpG2chMHKmw3B2UvIYf8yjIqagr3xOHfcopdwsOZ06rKA==}
+  '@mark1russell7/quantity@0.6.1':
+    resolution: {integrity: sha512-PSLrZOqnYkO//xsvvFT4SgV+s9VQgM6I+UAqRF+Es/L0GDFC4kYnOEQjVgEtJmYt8/xygmizP9yHRAxPbEOMtA==}
     engines: {node: '>=22.19'}
     peerDependencies:
       zod: ^4.1.0
@@ -921,12 +921,12 @@ packages:
     resolution: {integrity: sha512-xdwXp7y5ZNnBVr2aIMWVgbFCoZo9NS+G3uOEAdZczyYmHk8dVVX8If9Jd1x5sfgr08tMqLWIWOyUUUN/26JiVg==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/rigor-generators@0.2.10':
-    resolution: {integrity: sha512-/exYn3Jxc2+8QyE9e6/ZC4NJt29gnFI/dgg8hrPQ32eleHoye4eDsWNIWEYXPCUisyZC08jhG8uT/s0QMbNrJQ==}
+  '@mark1russell7/rigor-generators@0.2.12':
+    resolution: {integrity: sha512-fxt7BQl4TgTwiG9rWSvJED9Iy5phGlx7EXZ6LSl8y4hAWeKDS7808l/s5smW4BHerFoGCdOxmYpSsiJnbkDeDg==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/rigor-statistics@0.2.45':
-    resolution: {integrity: sha512-/+NTgOj4YyNsiQwozFfzG+Hv7mzqUW/iiVZu1OmeggK4VzzOwvYzMrHgZGBBLvcyBqLIsOzufaaBoqd4/4fSOw==}
+  '@mark1russell7/rigor-statistics@0.2.48':
+    resolution: {integrity: sha512-liGprgeqbu6bOI5ufSBSwo9MjNc7nkOby4BK/uskE+yzlqBxacDr/wemt/qsT4hSAYfLPL7NEMUCTPMZV/i/Ng==}
     engines: {node: '>=22'}
 
   '@mark1russell7/site-pages@0.10.0':
@@ -3835,7 +3835,7 @@ snapshots:
 
   '@mark1russell7/optional@1.9.0': {}
 
-  '@mark1russell7/quantity@0.5.4(zod@4.6.7)':
+  '@mark1russell7/quantity@0.6.1(zod@4.6.7)':
     dependencies:
       '@mark1russell7/rational': 0.1.5
     optionalDependencies:
@@ -3845,17 +3845,18 @@ snapshots:
     dependencies:
       '@mark1russell7/integer': 0.1.2
 
-  '@mark1russell7/rigor-generators@0.2.10': {}
+  '@mark1russell7/rigor-generators@0.2.12': {}
 
-  '@mark1russell7/rigor-statistics@0.2.45':
+  '@mark1russell7/rigor-statistics@0.2.48':
     dependencies:
-      '@mark1russell7/rigor-generators': 0.2.10
+      '@mark1russell7/optional': 1.9.0
+      '@mark1russell7/rigor-generators': 0.2.12
 
   '@mark1russell7/site-pages@0.10.0(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
       '@mark1russell7/files': 0.0.13
       '@mark1russell7/optional': 1.9.0
-      '@mark1russell7/rigor-statistics': 0.2.45
+      '@mark1russell7/rigor-statistics': 0.2.48
       '@mark1russell7/text': 0.0.40
       yaml: 2.9.1
     optionalDependencies:
