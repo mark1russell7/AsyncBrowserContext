@@ -40,10 +40,10 @@ importers:
         version: 0.69.1
       '@mark1russell7/rigor-generators':
         specifier: ^0.2.0
-        version: 0.2.12
+        version: 0.2.13
       '@mark1russell7/rigor-statistics':
         specifier: ^0.2.45
-        version: 0.2.48
+        version: 0.2.50
       '@opentelemetry/api':
         specifier: ^1.9.1
         version: 1.10.0
@@ -121,11 +121,11 @@ importers:
         specifier: ^8.0.7
         version: 8.1.9
       '@mark1russell7/cue':
-        specifier: ^6.0.0
-        version: 6.0.0
+        specifier: ^7.0.0
+        version: 7.0.0
       '@mark1russell7/text':
-        specifier: ^0.0.49
-        version: 0.0.49
+        specifier: ^0.0.51
+        version: 0.0.51
       '@mdx-js/mdx':
         specifier: ^3.1.1
         version: 3.1.1
@@ -891,8 +891,8 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  '@mark1russell7/cue@6.0.0':
-    resolution: {integrity: sha512-9G9pzTlK+FQNNrMU+PTS3exkVLnd+VBPyXKgYzRYzmJrn1+RMlaqthfqgFF3TYcZJEs/ITXObP84QV+aEGMzLw==}
+  '@mark1russell7/cue@7.0.0':
+    resolution: {integrity: sha512-p2FkMMj4ca/SYSn3Hlu+o+G9U4JAbDdm2gxtktqXiqqky0xAzpvjw22Pqc3KGE/lNait5KkRBCmSbyf9kMUhxw==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -921,12 +921,12 @@ packages:
     resolution: {integrity: sha512-xdwXp7y5ZNnBVr2aIMWVgbFCoZo9NS+G3uOEAdZczyYmHk8dVVX8If9Jd1x5sfgr08tMqLWIWOyUUUN/26JiVg==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/rigor-generators@0.2.12':
-    resolution: {integrity: sha512-fxt7BQl4TgTwiG9rWSvJED9Iy5phGlx7EXZ6LSl8y4hAWeKDS7808l/s5smW4BHerFoGCdOxmYpSsiJnbkDeDg==}
+  '@mark1russell7/rigor-generators@0.2.13':
+    resolution: {integrity: sha512-X6C3JyB5rLbHlFy8rWfAHAqBny2xswvcNf2jtEEgQ5MBads1Wpf/GRxfTkwk+LsvsBaJn6kJD8tOWmNuFhQYYQ==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/rigor-statistics@0.2.48':
-    resolution: {integrity: sha512-liGprgeqbu6bOI5ufSBSwo9MjNc7nkOby4BK/uskE+yzlqBxacDr/wemt/qsT4hSAYfLPL7NEMUCTPMZV/i/Ng==}
+  '@mark1russell7/rigor-statistics@0.2.50':
+    resolution: {integrity: sha512-5dm3zhuUnByHfSzO5srb3Xf8OgvfSzYAaxZwQDp6hPOYezknqh6kH+WVcKii0gVuqASr/VAbuH6imHuoEviDxw==}
     engines: {node: '>=22'}
 
   '@mark1russell7/site-pages@0.10.0':
@@ -950,8 +950,8 @@ packages:
     resolution: {integrity: sha512-YwqEX0rKmUx0FZxwn3iXZ1N9VLdpnnix8VTYAaRowHGalpP39bYttUARkUDxWepuI3tN6kmUa2IUwLfz5lXO2g==}
     engines: {node: '>=22.12'}
 
-  '@mark1russell7/text@0.0.49':
-    resolution: {integrity: sha512-bSJUWM2fm7aY2WY00yisaV1zHezZCTqlHJG6tNooBeQ4AEroqbcrj6nBckpNkTwjCvyKC82pE9iOzb+LBioQDg==}
+  '@mark1russell7/text@0.0.51':
+    resolution: {integrity: sha512-++D+iVZhR4wkU7HT3na1UTWOXu67ClrngOQMOq1WIt914ZMqdYHb9JRye0W6bgKvM/qKCtT/fngf2+QdX8tq7A==}
     engines: {node: '>=22.12'}
 
   '@mdx-js/mdx@3.1.1':
@@ -3827,9 +3827,9 @@ snapshots:
       acorn: 8.19.2
       yaml: 2.9.1
 
-  '@mark1russell7/cue@6.0.0':
+  '@mark1russell7/cue@7.0.0':
     dependencies:
-      '@mark1russell7/text': 0.0.49
+      '@mark1russell7/text': 0.0.51
 
   '@mark1russell7/files@0.0.13': {}
 
@@ -3847,18 +3847,18 @@ snapshots:
     dependencies:
       '@mark1russell7/integer': 0.1.2
 
-  '@mark1russell7/rigor-generators@0.2.12': {}
+  '@mark1russell7/rigor-generators@0.2.13': {}
 
-  '@mark1russell7/rigor-statistics@0.2.48':
+  '@mark1russell7/rigor-statistics@0.2.50':
     dependencies:
       '@mark1russell7/optional': 1.9.0
-      '@mark1russell7/rigor-generators': 0.2.12
+      '@mark1russell7/rigor-generators': 0.2.13
 
   '@mark1russell7/site-pages@0.10.0(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
       '@mark1russell7/files': 0.0.13
       '@mark1russell7/optional': 1.9.0
-      '@mark1russell7/rigor-statistics': 0.2.48
+      '@mark1russell7/rigor-statistics': 0.2.50
       '@mark1russell7/text': 0.0.40
       yaml: 2.9.1
     optionalDependencies:
@@ -3869,7 +3869,7 @@ snapshots:
 
   '@mark1russell7/text@0.0.40': {}
 
-  '@mark1russell7/text@0.0.49': {}
+  '@mark1russell7/text@0.0.51': {}
 
   '@mdx-js/mdx@3.1.1':
     dependencies:
