@@ -174,7 +174,7 @@
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
-    "@mark1russell7/api-report": "^0.5.38",
+    "@mark1russell7/api-report": "^0.7.3",
     "@mark1russell7/conventions": "^0.69.1",
     "@mark1russell7/rigor-generators": "^0.2.0",
     "@mark1russell7/rigor-statistics": "^0.2.45",
