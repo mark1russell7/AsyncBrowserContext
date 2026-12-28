@@ -55,6 +55,27 @@ const lock = (core : string, typesOfImports : string) : string => [
     "",
 ].join("\n");
 
+/** The first document of the lockfile of pnpm 12, which holds pnpm itself. */
+const PNPM_DOCUMENT = [
+    "---",
+    "lockfileVersion: '9.0'",
+    "",
+    "importers:",
+    "",
+    "  .:",
+    "    packageManagerDependencies:",
+    "      pnpm:",
+    "        specifier: 12.30.1",
+    "        version: 12.30.1",
+    "",
+    "snapshots:",
+    "",
+    "  'pnpm@12.30.1': {}",
+    "",
+    "---",
+    "",
+].join("\n");
+
 describe("the reads of pnpm-lock.yaml", () => {
     it("gives the version of a direct dependency, with its peer suffix", () => {
         expect(importerVersion(lock("8.1.8", "8.1.8"), "@babel/core")).toBe("8.1.8");
@@ -73,6 +94,13 @@ describe("the reads of pnpm-lock.yaml", () => {
             ["@babel/types", "8.1.2"],
         ]);
         expect(snapshotDependencies(lock("8.1.8", "8.1.2"), "@babel/missing@1.0.0").size).toBe(0);
+    });
+
+    it("reads the last document of a lockfile of pnpm 12", () => {
+        const text = PNPM_DOCUMENT + lock("8.1.8", "8.1.2");
+        expect(importerVersion(text, "@babel/core")).toBe("8.1.8");
+        expect(snapshotDependencies(text, "@babel/helper-module-imports@8.0.0").get("@babel/types")).toBe("8.1.2");
+        expect(copyMismatches(text, BABEL).map((copy) => copy.name)).toEqual(["@babel/types", "@babel/traverse"]);
     });
 
     it("finds no mismatch when the two packages share one copy", () => {
