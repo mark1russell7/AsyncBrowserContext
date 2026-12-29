@@ -24,7 +24,7 @@ jobs:
   # lint:ste examines the writing rules (ASD-STE100) of the README, the documents, the site and the TSDoc comments.
   # On a pull request, the shared CI also starts the release check, the changeset check and the release window.
   ci:
-    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
     secrets:
       CONVENTIONS_PRIVATE_NAMES: ${{ secrets.CONVENTIONS_PRIVATE_NAMES }}
     with:
@@ -47,12 +47,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - uses: mark1russell7/template/.github/actions/setup-pnpm@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           cache: pnpm
-      - uses: mark1russell7/template/.github/actions/pnpm-install@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+      - uses: mark1russell7/template/.github/actions/pnpm-install@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
       - run: pnpm build
       - name: Tests with coverage
         run: pnpm coverage --coverage.reporter=json --coverage.reporter=json-summary --coverage.reporter=text-summary
@@ -83,15 +83,15 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - uses: mark1russell7/template/.github/actions/setup-pnpm@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           cache: pnpm
-      - uses: mark1russell7/template/.github/actions/pnpm-install@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+      - uses: mark1russell7/template/.github/actions/pnpm-install@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
       # The shared action installs the browser and its system packages from a cache, with a time limit and a second try
       - name: Install the browser and its system dependencies
-        uses: mark1russell7/template/.github/actions/setup-playwright@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+        uses: mark1russell7/template/.github/actions/setup-playwright@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
         with:
           browsers: ${{ matrix.browser }}
           command: pnpm exec playwright
@@ -106,14 +106,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - uses: mark1russell7/template/.github/actions/setup-pnpm@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           cache: pnpm
-      - uses: mark1russell7/template/.github/actions/pnpm-install@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+      - uses: mark1russell7/template/.github/actions/pnpm-install@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
       - name: Install Chromium and its system dependencies
-        uses: mark1russell7/template/.github/actions/setup-playwright@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+        uses: mark1russell7/template/.github/actions/setup-playwright@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
         with:
           browsers: chromium
           command: pnpm exec playwright
@@ -127,14 +127,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - uses: mark1russell7/template/.github/actions/setup-pnpm@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           cache: pnpm
-      - uses: mark1russell7/template/.github/actions/pnpm-install@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+      - uses: mark1russell7/template/.github/actions/pnpm-install@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
       - name: Install Chromium and its system dependencies
-        uses: mark1russell7/template/.github/actions/setup-playwright@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+        uses: mark1russell7/template/.github/actions/setup-playwright@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
         with:
           browsers: chromium
           command: pnpm exec playwright
@@ -148,15 +148,15 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - uses: mark1russell7/template/.github/actions/setup-pnpm@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           cache: pnpm
-      - uses: mark1russell7/template/.github/actions/pnpm-install@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+      - uses: mark1russell7/template/.github/actions/pnpm-install@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
       - run: pnpm build
       - name: Install Chromium and its system dependencies
-        uses: mark1russell7/template/.github/actions/setup-playwright@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+        uses: mark1russell7/template/.github/actions/setup-playwright@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
         with:
           browsers: chromium
           command: pnpm exec playwright
@@ -177,18 +177,18 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - uses: mark1russell7/template/.github/actions/setup-pnpm@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           cache: pnpm
-      - uses: mark1russell7/template/.github/actions/pnpm-install@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+      - uses: mark1russell7/template/.github/actions/pnpm-install@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
       - run: pnpm test:babel
 
   # The site of .github/site.json: the build, the site check and the probe, with no deploy (CI.md of the
   # template, "The site config"). The Pages workflow deploys the same site from main.
   site-check:
-    uses: mark1russell7/template/.github/workflows/reusable-pages-check.yml@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+    uses: mark1russell7/template/.github/workflows/reusable-pages-check.yml@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
     permissions:
       contents: read
     with:
@@ -204,6 +204,6 @@ jobs:
     timeout-minutes: 10
     permissions: {}
     steps:
-      - uses: mark1russell7/template/.github/actions/gate-summary@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+      - uses: mark1russell7/template/.github/actions/gate-summary@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
         with:
           needs: ${{ toJSON(needs) }}
