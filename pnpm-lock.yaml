@@ -124,8 +124,8 @@ importers:
         specifier: ^7.0.0
         version: 7.0.0
       '@mark1russell7/text':
-        specifier: ^0.0.51
-        version: 0.0.51
+        specifier: ^0.0.52
+        version: 0.0.52
       '@mdx-js/mdx':
         specifier: ^3.1.1
         version: 3.1.1
@@ -1056,6 +1056,10 @@ packages:
 
   '@mark1russell7/text@0.0.51':
     resolution: {integrity: sha512-++D+iVZhR4wkU7HT3na1UTWOXu67ClrngOQMOq1WIt914ZMqdYHb9JRye0W6bgKvM/qKCtT/fngf2+QdX8tq7A==}
+    engines: {node: '>=22.12'}
+
+  '@mark1russell7/text@0.0.52':
+    resolution: {integrity: sha512-TvXGFPn/uNdv7NF0IiXzcqfeQCLy53S/2cjgiswPxEeYduoxtuWpa2mhTYnoYeHrk7DLd05HJutKmBEGsKqOUA==}
     engines: {node: '>=22.12'}
 
   '@mdx-js/mdx@3.1.1':
@@ -4080,6 +4084,8 @@ snapshots:
   '@mark1russell7/text@0.0.40': {}
 
   '@mark1russell7/text@0.0.51': {}
+
+  '@mark1russell7/text@0.0.52': {}
 
   '@mdx-js/mdx@3.1.1':
     dependencies:
