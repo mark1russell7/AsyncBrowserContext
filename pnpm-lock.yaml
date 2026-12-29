@@ -121,8 +121,8 @@ importers:
         specifier: ^8.0.7
         version: 8.1.9
       '@mark1russell7/cue':
-        specifier: ^7.0.0
-        version: 7.0.0
+        specifier: ^8.0.0
+        version: 8.0.0
       '@mark1russell7/text':
         specifier: ^0.0.52
         version: 0.0.52
@@ -916,8 +916,8 @@ packages:
       zod:
         optional: true
 
-  '@mark1russell7/cue@7.0.0':
-    resolution: {integrity: sha512-p2FkMMj4ca/SYSn3Hlu+o+G9U4JAbDdm2gxtktqXiqqky0xAzpvjw22Pqc3KGE/lNait5KkRBCmSbyf9kMUhxw==}
+  '@mark1russell7/cue@8.0.0':
+    resolution: {integrity: sha512-v4bjYlm+zpIL2qCMlvGEwSfW0bMT4hq7xBTXZxeVLpBaXe7WIxb4jXtjMROZbhqyru1/UTu474uio6XzP99mhQ==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1052,10 +1052,6 @@ packages:
 
   '@mark1russell7/text@0.0.40':
     resolution: {integrity: sha512-YwqEX0rKmUx0FZxwn3iXZ1N9VLdpnnix8VTYAaRowHGalpP39bYttUARkUDxWepuI3tN6kmUa2IUwLfz5lXO2g==}
-    engines: {node: '>=22.12'}
-
-  '@mark1russell7/text@0.0.51':
-    resolution: {integrity: sha512-++D+iVZhR4wkU7HT3na1UTWOXu67ClrngOQMOq1WIt914ZMqdYHb9JRye0W6bgKvM/qKCtT/fngf2+QdX8tq7A==}
     engines: {node: '>=22.12'}
 
   '@mark1russell7/text@0.0.52':
@@ -4034,9 +4030,9 @@ snapshots:
       - async-browser-context
       - page-lifecycle-tracker
 
-  '@mark1russell7/cue@7.0.0':
+  '@mark1russell7/cue@8.0.0':
     dependencies:
-      '@mark1russell7/text': 0.0.51
+      '@mark1russell7/text': 0.0.52
 
   '@mark1russell7/files@0.0.13': {}
 
@@ -4082,8 +4078,6 @@ snapshots:
   '@mark1russell7/text@0.0.39': {}
 
   '@mark1russell7/text@0.0.40': {}
-
-  '@mark1russell7/text@0.0.51': {}
 
   '@mark1russell7/text@0.0.52': {}
 
