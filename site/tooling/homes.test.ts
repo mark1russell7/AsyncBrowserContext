@@ -19,7 +19,7 @@ function sourceFiles(folder : string) : string[] {
 const HOME_FUNCTIONS = [
     "extractFrontmatter", "isFrontmatterRequest", "mdxFrontmatterPlugin", "collectToc", "expressionText", "rehypeExportToc",
     "parseFenceMeta", "remarkMermaid", "replaceMermaidFences", "readPageTrees", "pageText", "searchText", "CODE_THEMES", "SEARCH_INDEX_ID",
-    "folderRedirects", "redirectHtml", "contentSearchIndex", "mdxPlugins", "codeTokenLines", "BROWSER_API",
+    "folderRedirects", "redirectHtml", "readContentFiles", "contentSearchIndex", "mdxPlugins", "codeTokenLines", "BROWSER_API",
 ];
 
 // The tests of the library have their own address of the browser API server, because the root package has no dependency on the home.
