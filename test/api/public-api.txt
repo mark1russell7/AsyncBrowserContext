@@ -6,100 +6,75 @@
 
 ## . (dist/index.d.ts): names
 
-AsyncContext: dist/index.d.ts#AsyncContext
-AsyncLocalStorage: dist/core/async-local-storage.d.ts#AsyncLocalStorage
-type AsyncLocalStorageOptions: dist/core/async-local-storage.d.ts#AsyncLocalStorageOptions
-AsyncSnapshot: dist/index.d.ts#AsyncSnapshot
-AsyncVariable: dist/index.d.ts#AsyncVariable
-type CallbackHook: dist/core/callback-hook.d.ts#CallbackHook
-Snapshot: dist/core/snapshot.d.ts#Snapshot
-Variable: dist/core/variable.d.ts#Variable
-type VariableOptions: dist/core/variable.d.ts#VariableOptions
-addCallbackHook: dist/core/hooks.d.ts#addCallbackHook
+AsyncContext: .#AsyncContext
+AsyncLocalStorage: .#AsyncLocalStorage
+type AsyncLocalStorageOptions: .#AsyncLocalStorageOptions
+AsyncSnapshot: .#AsyncSnapshot
+AsyncVariable: .#AsyncVariable
+type CallbackHook: .#CallbackHook
+Snapshot: .#Snapshot
+Variable: .#Variable
+type VariableOptions: .#VariableOptions
+addCallbackHook: .#addCallbackHook
 
 ## ./browser (dist/index.d.ts): names
 
-AsyncContext: dist/index.d.ts#AsyncContext
-AsyncLocalStorage: dist/core/async-local-storage.d.ts#AsyncLocalStorage
-type AsyncLocalStorageOptions: dist/core/async-local-storage.d.ts#AsyncLocalStorageOptions
-AsyncSnapshot: dist/index.d.ts#AsyncSnapshot
-AsyncVariable: dist/index.d.ts#AsyncVariable
-type CallbackHook: dist/core/callback-hook.d.ts#CallbackHook
-Snapshot: dist/core/snapshot.d.ts#Snapshot
-Variable: dist/core/variable.d.ts#Variable
-type VariableOptions: dist/core/variable.d.ts#VariableOptions
-addCallbackHook: dist/core/hooks.d.ts#addCallbackHook
+AsyncContext: .#AsyncContext
+AsyncLocalStorage: .#AsyncLocalStorage
+type AsyncLocalStorageOptions: .#AsyncLocalStorageOptions
+AsyncSnapshot: .#AsyncSnapshot
+AsyncVariable: .#AsyncVariable
+type CallbackHook: .#CallbackHook
+Snapshot: .#Snapshot
+Variable: .#Variable
+type VariableOptions: .#VariableOptions
+addCallbackHook: .#addCallbackHook
 
 ## ./browser/runtime (dist/runtime.d.ts): names
 
-OverloadYield: dist/core/async-generator.d.ts#OverloadYield
-asyncGenerator: dist/core/coroutine.d.ts#asyncGenerator
-asyncGeneratorDelegate: dist/core/async-generator.d.ts#asyncGeneratorDelegate
-awaitAsyncGenerator: dist/core/async-generator.d.ts#awaitAsyncGenerator
-bindGenerator: dist/core/coroutine.d.ts#bindGenerator
-coroutine: dist/core/coroutine.d.ts#coroutine
+OverloadYield: ./browser/runtime#OverloadYield
+asyncGenerator: ./browser/runtime#asyncGenerator
+asyncGeneratorDelegate: ./browser/runtime#asyncGeneratorDelegate
+awaitAsyncGenerator: ./browser/runtime#awaitAsyncGenerator
+bindGenerator: ./browser/runtime#bindGenerator
+coroutine: ./browser/runtime#coroutine
 
 ## ./runtime (dist/runtime.d.ts): names
 
-OverloadYield: dist/core/async-generator.d.ts#OverloadYield
-asyncGenerator: dist/core/coroutine.d.ts#asyncGenerator
-asyncGeneratorDelegate: dist/core/async-generator.d.ts#asyncGeneratorDelegate
-awaitAsyncGenerator: dist/core/async-generator.d.ts#awaitAsyncGenerator
-bindGenerator: dist/core/coroutine.d.ts#bindGenerator
-coroutine: dist/core/coroutine.d.ts#coroutine
+OverloadYield: ./browser/runtime#OverloadYield
+asyncGenerator: ./browser/runtime#asyncGenerator
+asyncGeneratorDelegate: ./browser/runtime#asyncGeneratorDelegate
+awaitAsyncGenerator: ./browser/runtime#awaitAsyncGenerator
+bindGenerator: ./browser/runtime#bindGenerator
+coroutine: ./browser/runtime#coroutine
 
 ## ./opentelemetry (dist/opentelemetry.d.ts): names
 
-AsyncContextManager: dist/opentelemetry.d.ts#AsyncContextManager
+AsyncContextManager: ./opentelemetry#AsyncContextManager
 
 ## ./babel-preset (dist/babel/preset.d.ts): names
 
-DEFAULT_RUNTIME: dist/babel/preset.d.ts#DEFAULT_RUNTIME
-METADATA_KEY: dist/babel/bind-generators.d.ts#METADATA_KEY
-PresetOptions: dist/babel/preset.d.ts#PresetOptions
-default: dist/babel/preset.d.ts#asyncBrowserContextPreset
-supportsResourceManagement: dist/babel/preset.d.ts#supportsResourceManagement
+DEFAULT_RUNTIME: ./babel-preset#DEFAULT_RUNTIME
+METADATA_KEY: ./babel-preset#METADATA_KEY
+PresetOptions: ./babel-preset#PresetOptions
+default: ./babel-preset:default#asyncBrowserContextPreset
+supportsResourceManagement: ./babel-preset#supportsResourceManagement
 
 ## ./vite (dist/vite/plugin.d.ts): names
 
-AsyncContextPluginOptions: dist/vite/plugin.d.ts#AsyncContextPluginOptions
-ModuleFilter: dist/vite/plugin.d.ts#ModuleFilter
-asyncContext: dist/vite/plugin.d.ts#asyncContext
+AsyncContextPluginOptions: ./vite#AsyncContextPluginOptions
+ModuleFilter: ./vite#ModuleFilter
+asyncContext: ./vite#asyncContext
 
 ## Declarations
 
-### dist/babel/bind-generators.d.ts#METADATA_KEY
-export declare const METADATA_KEY = "asyncBrowserContext";
+### .#AsyncContext
+export declare const AsyncContext: {
+    readonly Variable: typeof Variable;
+    readonly Snapshot: typeof Snapshot;
+};
 
-### dist/babel/preset.d.ts#DEFAULT_RUNTIME
-export declare const DEFAULT_RUNTIME = "async-browser-context/runtime";
-
-### dist/babel/preset.d.ts#PresetOptions
-export interface PresetOptions {
-    readonly runtime?: string | undefined;
-    readonly names?: boolean | undefined;
-}
-
-### dist/babel/preset.d.ts#asyncBrowserContextPreset
-export default function asyncBrowserContextPreset(api: PresetAPI, options?: PresetOptions): PresetObject;
-
-### dist/babel/preset.d.ts#supportsResourceManagement
-export declare function supportsResourceManagement(version: string | undefined): boolean;
-
-### dist/core/async-generator.d.ts#OverloadYield
-export declare class OverloadYield {
-    readonly v: unknown;
-    readonly k: 0 | 1 | 2;
-    constructor(value: unknown, kind: 0 | 1 | 2);
-}
-
-### dist/core/async-generator.d.ts#asyncGeneratorDelegate
-export declare function asyncGeneratorDelegate(inner: AsyncIterator<unknown, unknown, unknown>): Iterator<unknown, unknown, unknown>;
-
-### dist/core/async-generator.d.ts#awaitAsyncGenerator
-export declare function awaitAsyncGenerator(value: unknown): OverloadYield;
-
-### dist/core/async-local-storage.d.ts#AsyncLocalStorage
+### .#AsyncLocalStorage
 export declare class AsyncLocalStorage<T> {
     constructor(options?: AsyncLocalStorageOptions<T>);
     get name(): string;
@@ -112,37 +87,33 @@ export declare class AsyncLocalStorage<T> {
     static snapshot(): <R, A extends unknown[]>(fn: (...args: A) => R, ...args: A) => R;
 }
 
-### dist/core/async-local-storage.d.ts#AsyncLocalStorageOptions
+### .#AsyncLocalStorageOptions
 export interface AsyncLocalStorageOptions<T> {
     readonly defaultValue?: T | undefined;
     readonly name?: string | undefined;
 }
 
-### dist/core/callback-hook.d.ts#CallbackHook
+### .#AsyncSnapshot
+export declare const AsyncSnapshot: typeof Snapshot;
+export type AsyncSnapshot = Snapshot;
+
+### .#AsyncVariable
+export declare const AsyncVariable: typeof Variable;
+export type AsyncVariable<T> = Variable<T>;
+
+### .#CallbackHook
 export interface CallbackHook {
     before?(callback: Function, source: string): void;
     after?(callback: Function, source: string): void;
 }
 
-### dist/core/coroutine.d.ts#asyncGenerator
-export declare function asyncGenerator<T, A extends unknown[]>(generatorFunction: (this: T, ...args: A) => Generator<unknown, unknown, unknown>, name?: string): (this: T, ...args: A) => AsyncGenerator<unknown, unknown, unknown>;
-
-### dist/core/coroutine.d.ts#bindGenerator
-export declare function bindGenerator<I extends AnyIterator>(generator: I): I;
-
-### dist/core/coroutine.d.ts#coroutine
-export declare function coroutine<T, A extends unknown[], R>(generatorFunction: (this: T, ...args: A) => Generator<unknown, R, unknown>, name?: string): (this: T, ...args: A) => Promise<R>;
-
-### dist/core/hooks.d.ts#addCallbackHook
-export declare function addCallbackHook(hook: CallbackHook): () => void;
-
-### dist/core/snapshot.d.ts#Snapshot
+### .#Snapshot
 export declare class Snapshot {
     run<R, A extends unknown[]>(fn: (...args: A) => R, ...args: A): R;
     static wrap<T, A extends unknown[], R>(fn: (this: T, ...args: A) => R): (this: T, ...args: A) => R;
 }
 
-### dist/core/variable.d.ts#Variable
+### .#Variable
 export declare class Variable<T> {
     constructor(options?: VariableOptions<T>);
     get name(): string;
@@ -150,30 +121,59 @@ export declare class Variable<T> {
     run<R, A extends unknown[]>(value: T, fn: (...args: A) => R, ...args: A): R;
 }
 
-### dist/core/variable.d.ts#VariableOptions
+### .#VariableOptions
 export interface VariableOptions<T> {
     readonly name?: string | undefined;
     readonly defaultValue?: T | undefined;
 }
 
-### dist/index.d.ts#AsyncContext
-export declare const AsyncContext: {
-    readonly Variable: typeof Variable;
-    readonly Snapshot: typeof Snapshot;
-};
+### .#addCallbackHook
+export declare function addCallbackHook(hook: CallbackHook): () => void;
 
-### dist/index.d.ts#AsyncSnapshot
-export declare const AsyncSnapshot: typeof Snapshot;
-export type AsyncSnapshot = Snapshot;
+### ./babel-preset#DEFAULT_RUNTIME
+export declare const DEFAULT_RUNTIME = "async-browser-context/runtime";
 
-### dist/index.d.ts#AsyncVariable
-export declare const AsyncVariable: typeof Variable;
-export type AsyncVariable<T> = Variable<T>;
+### ./babel-preset#METADATA_KEY
+export declare const METADATA_KEY = "asyncBrowserContext";
 
-### dist/opentelemetry.d.ts#AsyncContextManager
+### ./babel-preset#PresetOptions
+export interface PresetOptions {
+    readonly runtime?: string | undefined;
+    readonly names?: boolean | undefined;
+}
+
+### ./babel-preset#supportsResourceManagement
+export declare function supportsResourceManagement(version: string | undefined): boolean;
+
+### ./babel-preset:default#asyncBrowserContextPreset
+export default function asyncBrowserContextPreset(api: PresetAPI, options?: PresetOptions): PresetObject;
+
+### ./browser/runtime#OverloadYield
+export declare class OverloadYield {
+    readonly v: unknown;
+    readonly k: 0 | 1 | 2;
+    constructor(value: unknown, kind: 0 | 1 | 2);
+}
+
+### ./browser/runtime#asyncGenerator
+export declare function asyncGenerator<T, A extends unknown[]>(generatorFunction: (this: T, ...args: A) => Generator<unknown, unknown, unknown>, name?: string): (this: T, ...args: A) => AsyncGenerator<unknown, unknown, unknown>;
+
+### ./browser/runtime#asyncGeneratorDelegate
+export declare function asyncGeneratorDelegate(inner: AsyncIterator<unknown, unknown, unknown>): Iterator<unknown, unknown, unknown>;
+
+### ./browser/runtime#awaitAsyncGenerator
+export declare function awaitAsyncGenerator(value: unknown): OverloadYield;
+
+### ./browser/runtime#bindGenerator
+export declare function bindGenerator<I extends AnyIterator>(generator: I): I;
+
+### ./browser/runtime#coroutine
+export declare function coroutine<T, A extends unknown[], R>(generatorFunction: (this: T, ...args: A) => Generator<unknown, R, unknown>, name?: string): (this: T, ...args: A) => Promise<R>;
+
+### ./opentelemetry#AsyncContextManager
 export declare const AsyncContextManager: AsyncContextManagerClass;
 
-### dist/vite/plugin.d.ts#AsyncContextPluginOptions
+### ./vite#AsyncContextPluginOptions
 export interface AsyncContextPluginOptions {
     readonly include?: ModuleFilter | undefined;
     readonly exclude?: ModuleFilter | undefined;
@@ -182,8 +182,8 @@ export interface AsyncContextPluginOptions {
     readonly ssr?: boolean | undefined;
 }
 
-### dist/vite/plugin.d.ts#ModuleFilter
+### ./vite#ModuleFilter
 export type ModuleFilter = RegExp | ((id: string) => boolean);
 
-### dist/vite/plugin.d.ts#asyncContext
+### ./vite#asyncContext
 export declare function asyncContext(options?: AsyncContextPluginOptions): Plugin;
