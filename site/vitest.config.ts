@@ -1,6 +1,6 @@
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig, mergeConfig } from "vitest/config";
-import { BROWSER_API } from "../test/vitest/free-port.ts";
+import { BROWSER_API } from "@mark1russell7/site-pages/vite";
 import { lostFilesCheck } from "../test/vitest/lost-files.ts";
 import viteConfig, { BABEL_BROWSER_ALIASES } from "./vite.config.ts";
 
@@ -27,7 +27,7 @@ export default mergeConfig(viteConfig, defineConfig({
                     alias : BABEL_BROWSER_ALIASES,
                     testTimeout : 60_000,
                     // The browser API server takes the first free port on 127.0.0.1, as in the tests of the library
-                    // (refer to ../test/vitest/free-port.ts). The default port of Vitest can be in a port range that
+                    // (refer to `BROWSER_API` of `@mark1russell7/site-pages/vite`). The default port of Vitest can be in a port range that
                     // Windows reserves, or another program can use it at the other address family.
                     api : BROWSER_API,
                     browser : {

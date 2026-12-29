@@ -1,9 +1,24 @@
-import { CODE_LANGUAGES, CODE_THEMES, mdxPagePlugin, rehypeExportToc } from "@mark1russell7/site-pages/mdx";
+import { mdxPagePlugin, mdxPlugins, type MdxProcessor, type TreeNode } from "@mark1russell7/site-pages/mdx";
+import { createProcessor } from "@mdx-js/mdx";
 import mdx from "@mdx-js/rollup";
 import rehypeShiki from "@shikijs/rehype";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeSlug from "rehype-slug";
-import { REMARK_PLUGINS } from "./mdx-pipeline.ts";
+import remarkFrontmatter from "remark-frontmatter";
+import remarkGfm from "remark-gfm";
+import remarkMdxFrontmatter from "remark-mdx-frontmatter";
+
+/** The plugins of the pages. `mdxPlugins` of `@mark1russell7/site-pages` gives their order and their options. This site gives only their versions. */
+const plugins = mdxPlugins({ remarkFrontmatter, remarkMdxFrontmatter, remarkGfm, rehypeSlug, rehypeAutolinkHeadings, rehypeShiki });
+
+/**
+ * This function makes the MDX compiler of the search index. `readPageTrees`
+ * gives the last plugin, which reads the HTML tree. The headings have the IDs
+ * and the text of the page.
+ */
+export function pageProcessor(lastRehypePlugin : () => (tree : TreeNode) => void) : MdxProcessor {
+    return createProcessor(plugins.treeOptions(lastRehypePlugin));
+}
 
 /**
  * This plugin compiles `.mdx` pages. Each page module exports:
@@ -11,20 +26,10 @@ import { REMARK_PLUGINS } from "./mdx-pipeline.ts";
  * - `frontmatter`: the YAML frontmatter
  * - `toc`: the `h2` and `h3` headings
  *
- * This file gives only the compiler of this site. The plugin around it is
- * `mdxPagePlugin` of `@mark1russell7/site-pages`. It skips
- * `page.mdx?frontmatter` requests, which `mdxFrontmatterPlugin` serves.
+ * The plugin around the compiler is `mdxPagePlugin` of
+ * `@mark1russell7/site-pages`. It skips `page.mdx?frontmatter` requests,
+ * which `mdxFrontmatterPlugin` serves.
  */
 export function mdxPlugin() : ReturnType<typeof mdxPagePlugin> {
-    return mdxPagePlugin(mdx({
-        remarkPlugins : REMARK_PLUGINS,
-        rehypePlugins : [
-            // Each code block gets the colors of the light and the dark theme as CSS variables.
-            [rehypeShiki, { themes : CODE_THEMES, defaultColor : false, langs : [...CODE_LANGUAGES], fallbackLanguage : "text" }],
-            // The search index also gives the headings the IDs of rehype-slug (refer to `mdx-pipeline.ts`).
-            rehypeSlug,
-            rehypeExportToc,
-            [rehypeAutolinkHeadings, { behavior : "wrap", properties : { className : ["heading-anchor"] } }],
-        ],
-    }));
+    return mdxPagePlugin(mdx({ remarkPlugins : plugins.remarkPlugins, rehypePlugins : plugins.rehypePlugins }));
 }

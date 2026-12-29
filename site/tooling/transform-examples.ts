@@ -1,6 +1,7 @@
 import { transformAsync } from "@babel/core";
 import preset from "../../src/babel/preset.ts";
-import { highlightLines, type CodeToken } from "./highlight.ts";
+import type { CodeToken } from "@mark1russell7/site-pages/mdx";
+import { highlightLines } from "./highlight.ts";
 
 /** One example of the transform viewer: the source code that the preset gets. */
 export type TransformInput = {
