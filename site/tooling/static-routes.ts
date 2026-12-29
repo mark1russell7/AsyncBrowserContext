@@ -25,9 +25,10 @@ import {
     type StaticSitePages,
     type StaticSiteResult,
 } from "@mark1russell7/site-pages";
+import { readContentFiles, type ContentFile } from "@mark1russell7/site-pages/mdx";
 import { REPOSITORY_URL, SITE_NAME, SITE_TAGLINE } from "../src/app/site.ts";
 import { LOADING_SELECTOR } from "../src/lib/readiness.ts";
-import { contentRegistryOf, readContentFiles, type ContentFile } from "./content-files.ts";
+import { contentRegistryOf } from "./content-files.ts";
 import { gitLastModified, newestDate } from "./lastmod.ts";
 import { ogCard, ogImageAlt, ogImageHtml } from "./og-image.ts";
 

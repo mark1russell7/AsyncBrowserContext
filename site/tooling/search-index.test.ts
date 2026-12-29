@@ -2,10 +2,10 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { collectToc, pageText, readPageTrees, searchText } from "@mark1russell7/site-pages/mdx";
+import { collectToc, contentSearchIndex, pageText, readPageTrees, searchText } from "@mark1russell7/site-pages/mdx";
 import { afterEach, describe, expect, it } from "vitest";
-import { pageProcessor } from "./mdx-pipeline";
-import { buildSearchIndex, siteSearchIndex } from "./search-index";
+import { pageProcessor } from "./mdx-plugin";
+import { siteSearchIndex } from "./search-index";
 
 const contentDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "content");
 
@@ -77,7 +77,7 @@ describe("the search index", () => {
     });
 
     it("has an entry for each page of the site, with its section and title, and finds words in code and late in a long page", async () => {
-        const entries = await buildSearchIndex(contentDir);
+        const { entries } = await contentSearchIndex(contentDir, pageProcessor);
         const debuggerPage = entries.find(entry => entry.path === "explore/debugger");
         expect(debuggerPage).toMatchObject({ section : "Explore", title : "Context debugger" });
         expect(debuggerPage?.headings.map(heading => heading.id)).toContain("how-to-use-the-debugger");
@@ -96,12 +96,12 @@ describe("the search index", () => {
         await writeFile(path.join(dir, "docs", "draft.mdx"), "---\ntitle: Draft\ndescription: D.\norder: 2\nstatus: draft\n---\nText");
         await writeFile(path.join(dir, "docs", "no-order.mdx"), "---\ntitle: No order\ndescription: D.\n---\nText");
         await writeFile(path.join(dir, "not-in-a-section.mdx"), "---\ntitle: Root\ndescription: D.\norder: 1\n---\nText");
-        expect((await buildSearchIndex(dir)).map(entry => entry.path)).toEqual(["docs/final"]);
+        expect((await contentSearchIndex(dir, pageProcessor)).entries.map(entry => entry.path)).toEqual(["docs/final"]);
     });
 
     it("gives the plugin the entries of the site and each page file, so the dev server makes the index again after a change", async () => {
         const { entries, files } = await siteSearchIndex(path.join(contentDir, ".."));
-        expect(entries).toEqual(await buildSearchIndex(contentDir));
+        expect(entries).toEqual((await contentSearchIndex(contentDir, pageProcessor)).entries);
         expect(files).toContain(path.join(contentDir, "docs", "index.mdx"));
         expect(files.length).toBeGreaterThanOrEqual(entries.length);
     });
