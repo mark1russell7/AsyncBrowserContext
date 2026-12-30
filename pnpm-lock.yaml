@@ -34,10 +34,10 @@ importers:
         version: 3.2.0
       '@mark1russell7/api-report':
         specifier: ^0.7.3
-        version: 0.7.3(zod@4.6.7)
+        version: 0.7.3(@mark1russell7/otel-ts@0.16.9)(@opentelemetry/api@1.10.0)(ws@8.23.4)(zod@4.6.7)
       '@mark1russell7/conventions':
-        specifier: ^0.69.1
-        version: 0.69.1
+        specifier: ^0.74.20
+        version: 0.74.20(@mark1russell7/otel-ts@0.16.9)(@opentelemetry/api@1.10.0)(ws@8.23.4)(zod@4.6.7)
       '@mark1russell7/rigor-generators':
         specifier: ^0.2.0
         version: 0.2.13
@@ -99,8 +99,8 @@ importers:
         specifier: ^0.6.1
         version: 0.6.1(zod@4.6.7)
       '@mark1russell7/site-pages':
-        specifier: ^0.14.0
-        version: 0.14.1(@types/react@19.3.4)(react@19.3.1)
+        specifier: ^0.14.2
+        version: 0.14.2(@types/react@19.3.4)(react@19.3.1)
       '@observablehq/plot':
         specifier: ^0.6.17
         version: 0.6.19
@@ -872,6 +872,15 @@ packages:
     resolution: {integrity: sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ==}
     engines: {node: '>=20.0.0'}
 
+  '@mark1russell7/algebra@0.8.10':
+    resolution: {integrity: sha512-+BrWHJHSMF/BTOegejCY14W2/3B4gmNhrSwLxitgQF0OYb7NcaovLILnDrDjNtTFgxuuA5Gd2jtlLJprTUO5Yw==}
+    engines: {node: '>=22.19'}
+    peerDependencies:
+      zod: ^4.1.0
+    peerDependenciesMeta:
+      zod:
+        optional: true
+
   '@mark1russell7/algebra@0.9.24':
     resolution: {integrity: sha512-88BOnLxZ05RdlGsi0+IBlqrke4zgwepr/vjLELUiwC5ALJ0Lqky5VyAqsx6V5ReYPd4xYb9uERj/HDxZCJHT9g==}
     engines: {node: '>=22.19'}
@@ -886,31 +895,29 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  '@mark1russell7/code-shape@0.0.2':
-    resolution: {integrity: sha512-gUZF7TJ4cQRvh4V3jQNSIzRNzMpGcI8u9MdfGbrR7rE7pkiOB+xbM45b3EWwK0YXu2FQpDEHUx/JjIQIMDOIXg==}
-    engines: {node: '>=22'}
-
   '@mark1russell7/code-shape@0.0.4':
     resolution: {integrity: sha512-z/YDqwiJeAsVWqDOlhBEPninUC7k1veZsQwA0YNGIJ0JW4oywzL9fHAsmUzbCmEc8Ym8/AwJYH/MlhBTQaL/Iw==}
     engines: {node: '>=22'}
+
+  '@mark1russell7/collections@0.11.6':
+    resolution: {integrity: sha512-7vYnlTkNTuPia5GXimxVildlFreRrbpZBqNEq92sNzd9e4pNRQ1r+BbAAH8x/uLzBLA3nr5oNJNp64tDs5zA8A==}
+    engines: {node: '>=22.12'}
 
   '@mark1russell7/collections@0.12.8':
     resolution: {integrity: sha512-A1PXFBmjIjrH72LL6yw0QlzZwCR9lbN6LepsUwYyIf/bHP9QhI8QvRPxMX9RGYj0+6eQKZ2JqFuf2Z8mnRo0Ug==}
     engines: {node: '>=22.12'}
 
-  '@mark1russell7/conventions@0.69.1':
-    resolution: {integrity: sha512-e7CcQDInmZ0z2ZddYjM/n/AxqZzjzVJB4htp6uZxQXOyFOvrSUzImM8g9RZtvL7pRkEjtF/U1EI06tY7Lpp4xw==}
-    engines: {node: '>=22'}
-    hasBin: true
-
-  '@mark1russell7/conventions@0.74.15':
-    resolution: {integrity: sha512-ndyDz8sUN1eqeziUHHcST1uw1HBRz4fCaWtmIPpgBRst3tX3YKwjQxkfRb/dgb+znq6ObBN1cm8qJRJAqh5HEw==}
+  '@mark1russell7/conventions@0.74.20':
+    resolution: {integrity: sha512-g1ngL9SHJIxyi09RWir+NuwigUeENbTh/SPaYYMeItXYlwMhfR/ASQzP5dOuwAp64lBBgxJ6aW167y88+zD7XA==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
+      '@opentelemetry/api': ^1.10.0
       '@procedures/client': ^0.77.0
       zod: ^4.0.0
     peerDependenciesMeta:
+      '@opentelemetry/api':
+        optional: true
       '@procedures/client':
         optional: true
       zod:
@@ -923,6 +930,10 @@ packages:
 
   '@mark1russell7/files@0.0.13':
     resolution: {integrity: sha512-i43ZLUa2jfIqz3FHm89S226usUWvgQ2dw7Vf58oGifLDNOWdOZAJ7H6ULKeYPpZItKJQkLn97RKxfC53QTZw9w==}
+    engines: {node: '>=22'}
+
+  '@mark1russell7/files@0.0.3':
+    resolution: {integrity: sha512-FiiKK/sAbp39ypGv+2XzYRc+s911pdCtu97UQ4LiKmQKHjqPiyocGO48r2YObucxUkQhnm9mCdkiQxW6rFjiAg==}
     engines: {node: '>=22'}
 
   '@mark1russell7/integer@0.1.3':
@@ -1008,6 +1019,24 @@ packages:
       page-lifecycle-tracker:
         optional: true
 
+  '@mark1russell7/quantity@0.4.8':
+    resolution: {integrity: sha512-E0R4RoDMdNN+oqSCGsWXVIUo/RCGJozvumrBSoBlWcooJ7ALgW3+OxJ3B2PyrMkvBDNSBBEL7jTZ5I53xkaOrQ==}
+    engines: {node: '>=22.19'}
+    peerDependencies:
+      zod: ^4.1.0
+    peerDependenciesMeta:
+      zod:
+        optional: true
+
+  '@mark1russell7/quantity@0.5.4':
+    resolution: {integrity: sha512-EPjGAKNre1SWiXnvK+V41FIK30r4wi9jogJUZVRLcwpG2chMHKmw3B2UvIYf8yjIqagr3xOHfcopdwsOZ06rKA==}
+    engines: {node: '>=22.19'}
+    peerDependencies:
+      zod: ^4.1.0
+    peerDependenciesMeta:
+      zod:
+        optional: true
+
   '@mark1russell7/quantity@0.6.1':
     resolution: {integrity: sha512-PSLrZOqnYkO//xsvvFT4SgV+s9VQgM6I+UAqRF+Es/L0GDFC4kYnOEQjVgEtJmYt8/xygmizP9yHRAxPbEOMtA==}
     engines: {node: '>=22.19'}
@@ -1021,6 +1050,10 @@ packages:
     resolution: {integrity: sha512-gZi/dKLnrGs/kjP7uLLwq+RUq8rHMcQ+N6aBU581bwGPopWCYtoSrGVTdaunnfC4VkzbOiCXVOaSCBltoREfFQ==}
     engines: {node: '>=22'}
 
+  '@mark1russell7/rigor-generators@0.1.19':
+    resolution: {integrity: sha512-WIo/zJhj8RRRdNCz8JKEXOMZ4iPSh1h3igFGiWgRoAZGgETPuW7bP2oBgKVbMKEHn66c+hoXuCnwrIjguBaByA==}
+    engines: {node: '>=22'}
+
   '@mark1russell7/rigor-generators@0.2.13':
     resolution: {integrity: sha512-X6C3JyB5rLbHlFy8rWfAHAqBny2xswvcNf2jtEEgQ5MBads1Wpf/GRxfTkwk+LsvsBaJn6kJD8tOWmNuFhQYYQ==}
     engines: {node: '>=22'}
@@ -1029,8 +1062,44 @@ packages:
     resolution: {integrity: sha512-5dm3zhuUnByHfSzO5srb3Xf8OgvfSzYAaxZwQDp6hPOYezknqh6kH+WVcKii0gVuqASr/VAbuH6imHuoEviDxw==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/site-pages@0.14.1':
-    resolution: {integrity: sha512-Hi3ai2ihJbKlzHM92aIk0efh2jRwlKSBcSduc3NP11dPIdvbipwhE9oH2xTjZxmgVd1Wve7eF0Yu4aen5NA+oQ==}
+  '@mark1russell7/service@0.13.9':
+    resolution: {integrity: sha512-FIVvtZvG4v7F79Bz7uPnTN+yqDRQM3JoeflqOePoROQ+d2vflHKwszlER1whzcHNKLDO8rgM9qJkNr0SUyttIA==}
+    engines: {node: '>=22.19'}
+    peerDependencies:
+      '@grpc/grpc-js': ^1.14.6
+      '@mark1russell7/otel-ts': ^0.11.1 || ^0.12.0 || ^0.13.0 || ^0.14.0 || ^0.15.0 || ^0.16.0
+      '@opentelemetry/api': ^1.9.0
+      '@opentelemetry/instrumentation-runtime-node': ^0.38.0
+      amqplib: ^2.2.0
+      ioredis: ^6.0.0
+      mongodb: ^7.7.0
+      pg: ^8.23.1
+      ws: ^8.22.0
+      zod: ^4.1.0
+    peerDependenciesMeta:
+      '@grpc/grpc-js':
+        optional: true
+      '@mark1russell7/otel-ts':
+        optional: true
+      '@opentelemetry/api':
+        optional: true
+      '@opentelemetry/instrumentation-runtime-node':
+        optional: true
+      amqplib:
+        optional: true
+      ioredis:
+        optional: true
+      mongodb:
+        optional: true
+      pg:
+        optional: true
+      ws:
+        optional: true
+      zod:
+        optional: true
+
+  '@mark1russell7/site-pages@0.14.2':
+    resolution: {integrity: sha512-b8BmsMbFuRtegEFCsVk0G6pqav7ShKB/HH87oy4kbgIM720tS++LvFtWCG5cIf3Ww/ldwqnRlQsLcMUWaLKc+A==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -1046,16 +1115,16 @@ packages:
     resolution: {integrity: sha512-QGryxFTutzBexpnOS/rZFs0fDpTH3XB+Vv+DbN6p87ftvnfNU4NZ/SPY0FXKUYRnoXtvq1mxgYiaCZ7faQaJgA==}
     engines: {node: '>=22.12'}
 
-  '@mark1russell7/text@0.0.39':
-    resolution: {integrity: sha512-M/z7uBlAtOVNuBym/FLT6CUfun+09qH/c1pOBV/PZIBEYPvhhqG/ivCGzYK2qKDXdWILp6zsslJPVmsCCZ6mXg==}
-    engines: {node: '>=22.12'}
-
   '@mark1russell7/text@0.0.40':
     resolution: {integrity: sha512-YwqEX0rKmUx0FZxwn3iXZ1N9VLdpnnix8VTYAaRowHGalpP39bYttUARkUDxWepuI3tN6kmUa2IUwLfz5lXO2g==}
     engines: {node: '>=22.12'}
 
   '@mark1russell7/text@0.0.52':
     resolution: {integrity: sha512-TvXGFPn/uNdv7NF0IiXzcqfeQCLy53S/2cjgiswPxEeYduoxtuWpa2mhTYnoYeHrk7DLd05HJutKmBEGsKqOUA==}
+    engines: {node: '>=22.12'}
+
+  '@mark1russell7/text@0.0.6':
+    resolution: {integrity: sha512-IwKQHx9U+k5AbEzZ8q4CxImQCuYXSFhvzMOSgy5UGYrZRIBO9RES7SYrXDrKqQFtMl5qD2QbibffevUPsrUW+A==}
     engines: {node: '>=22.12'}
 
   '@mdx-js/mdx@3.1.1':
@@ -3911,6 +3980,12 @@ snapshots:
       tinyglobby: 0.2.17
       yaml: 2.9.1
 
+  '@mark1russell7/algebra@0.8.10(zod@4.6.7)':
+    dependencies:
+      '@mark1russell7/quantity': 0.4.8(zod@4.6.7)
+    optionalDependencies:
+      zod: 4.6.7
+
   '@mark1russell7/algebra@0.9.24(zod@4.6.7)':
     dependencies:
       '@mark1russell7/quantity': 0.6.1(zod@4.6.7)
@@ -3918,13 +3993,16 @@ snapshots:
     optionalDependencies:
       zod: 4.6.7
 
-  '@mark1russell7/api-report@0.7.3(zod@4.6.7)':
+  '@mark1russell7/api-report@0.7.3(@mark1russell7/otel-ts@0.16.9)(@opentelemetry/api@1.10.0)(ws@8.23.4)(zod@4.6.7)':
     dependencies:
-      '@mark1russell7/conventions': 0.74.15(zod@4.6.7)
+      '@mark1russell7/conventions': 0.74.20(@mark1russell7/otel-ts@0.16.9)(@opentelemetry/api@1.10.0)(ws@8.23.4)(zod@4.6.7)
       '@mark1russell7/text': 0.0.40
     transitivePeerDependencies:
       - '@grafana/faro-web-sdk'
+      - '@grpc/grpc-js'
       - '@mark1russell7/lag'
+      - '@mark1russell7/otel-ts'
+      - '@opentelemetry/api'
       - '@opentelemetry/auto-instrumentations-web'
       - '@opentelemetry/context-async-hooks'
       - '@opentelemetry/context-zone'
@@ -3945,13 +4023,24 @@ snapshots:
       - '@opentelemetry/sdk-trace'
       - '@opentelemetry/semantic-conventions'
       - '@procedures/client'
+      - amqplib
       - async-browser-context
+      - ioredis
+      - mongodb
       - page-lifecycle-tracker
+      - pg
+      - ws
       - zod
 
-  '@mark1russell7/code-shape@0.0.2': {}
-
   '@mark1russell7/code-shape@0.0.4': {}
+
+  '@mark1russell7/collections@0.11.6(zod@4.6.7)':
+    dependencies:
+      '@mark1russell7/algebra': 0.8.10(zod@4.6.7)
+      '@mark1russell7/optional': 1.10.1
+      '@mark1russell7/rigor-statistics': 0.2.50
+    transitivePeerDependencies:
+      - zod
 
   '@mark1russell7/collections@0.12.8(zod@4.6.7)':
     dependencies:
@@ -3985,29 +4074,26 @@ snapshots:
       - page-lifecycle-tracker
       - zod
 
-  '@mark1russell7/conventions@0.69.1':
-    dependencies:
-      '@mark1russell7/code-shape': 0.0.2
-      '@mark1russell7/text': 0.0.39
-      acorn: 8.19.2
-      yaml: 2.9.1
-
-  '@mark1russell7/conventions@0.74.15(zod@4.6.7)':
+  '@mark1russell7/conventions@0.74.20(@mark1russell7/otel-ts@0.16.9)(@opentelemetry/api@1.10.0)(ws@8.23.4)(zod@4.6.7)':
     dependencies:
       '@mark1russell7/code-shape': 0.0.4
       '@mark1russell7/collections': 0.12.8(zod@4.6.7)
       '@mark1russell7/files': 0.0.13
       '@mark1russell7/optional': 1.10.1
       '@mark1russell7/rigor-generators': 0.2.13
+      '@mark1russell7/service': 0.13.9(@mark1russell7/otel-ts@0.16.9)(@opentelemetry/api@1.10.0)(ws@8.23.4)(zod@4.6.7)
       '@mark1russell7/text': 0.0.40
       acorn: 8.19.2
       semver: 7.8.6
       yaml: 2.9.1
     optionalDependencies:
+      '@opentelemetry/api': 1.10.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@grafana/faro-web-sdk'
+      - '@grpc/grpc-js'
       - '@mark1russell7/lag'
+      - '@mark1russell7/otel-ts'
       - '@opentelemetry/auto-instrumentations-web'
       - '@opentelemetry/context-async-hooks'
       - '@opentelemetry/context-zone'
@@ -4027,14 +4113,21 @@ snapshots:
       - '@opentelemetry/sdk-node'
       - '@opentelemetry/sdk-trace'
       - '@opentelemetry/semantic-conventions'
+      - amqplib
       - async-browser-context
+      - ioredis
+      - mongodb
       - page-lifecycle-tracker
+      - pg
+      - ws
 
   '@mark1russell7/cue@8.0.0':
     dependencies:
       '@mark1russell7/text': 0.0.52
 
   '@mark1russell7/files@0.0.13': {}
+
+  '@mark1russell7/files@0.0.3': {}
 
   '@mark1russell7/integer@0.1.3': {}
 
@@ -4044,6 +4137,18 @@ snapshots:
     dependencies:
       '@mark1russell7/text': 0.0.30
       '@opentelemetry/api': 1.10.0
+
+  '@mark1russell7/quantity@0.4.8(zod@4.6.7)':
+    dependencies:
+      '@mark1russell7/rational': 0.1.7
+    optionalDependencies:
+      zod: 4.6.7
+
+  '@mark1russell7/quantity@0.5.4(zod@4.6.7)':
+    dependencies:
+      '@mark1russell7/rational': 0.1.7
+    optionalDependencies:
+      zod: 4.6.7
 
   '@mark1russell7/quantity@0.6.1(zod@4.6.7)':
     dependencies:
@@ -4055,6 +4160,8 @@ snapshots:
     dependencies:
       '@mark1russell7/integer': 0.1.3
 
+  '@mark1russell7/rigor-generators@0.1.19': {}
+
   '@mark1russell7/rigor-generators@0.2.13': {}
 
   '@mark1russell7/rigor-statistics@0.2.50':
@@ -4062,7 +4169,22 @@ snapshots:
       '@mark1russell7/optional': 1.10.1
       '@mark1russell7/rigor-generators': 0.2.13
 
-  '@mark1russell7/site-pages@0.14.1(@types/react@19.3.4)(react@19.3.1)':
+  '@mark1russell7/service@0.13.9(@mark1russell7/otel-ts@0.16.9)(@opentelemetry/api@1.10.0)(ws@8.23.4)(zod@4.6.7)':
+    dependencies:
+      '@mark1russell7/algebra': 0.9.24(zod@4.6.7)
+      '@mark1russell7/collections': 0.11.6(zod@4.6.7)
+      '@mark1russell7/files': 0.0.3
+      '@mark1russell7/quantity': 0.5.4(zod@4.6.7)
+      '@mark1russell7/rational': 0.1.7
+      '@mark1russell7/rigor-generators': 0.1.19
+      '@mark1russell7/text': 0.0.6
+    optionalDependencies:
+      '@mark1russell7/otel-ts': 0.16.9
+      '@opentelemetry/api': 1.10.0
+      ws: 8.23.4
+      zod: 4.6.7
+
+  '@mark1russell7/site-pages@0.14.2(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
       '@mark1russell7/files': 0.0.13
       '@mark1russell7/optional': 1.10.1
@@ -4075,11 +4197,11 @@ snapshots:
 
   '@mark1russell7/text@0.0.30': {}
 
-  '@mark1russell7/text@0.0.39': {}
-
   '@mark1russell7/text@0.0.40': {}
 
   '@mark1russell7/text@0.0.52': {}
+
+  '@mark1russell7/text@0.0.6': {}
 
   '@mdx-js/mdx@3.1.1':
     dependencies:

@@ -27,12 +27,6 @@
     font-size: var(--text-xl);
     font-weight: 800;
     letter-spacing: -0.02em;
-    text-decoration: none;
-}
-
-.brand:hover {
-    color: var(--color-ink);
-    text-decoration: none;
 }
 
 .nav {

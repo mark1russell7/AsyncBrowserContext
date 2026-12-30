@@ -11,6 +11,9 @@
     color-scheme: light;
 
     --color-page: #f5f6f9;
+    /* The shared site bar (site-bar in .github/site.json) has the colors of the page, in both themes */
+    --site-bar-bg: var(--color-page);
+    --site-bar-rule: var(--color-rule);
     --color-surface: #ffffff;
     --color-surface-sunken: #eef1f6;
     --color-ink: #151c2e;
