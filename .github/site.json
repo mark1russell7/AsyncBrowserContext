@@ -18,5 +18,6 @@
   "site-check-pages": "/explore/playground/,/,/releases/,/status/",
   "site-check-probe": "site/src/check-probe.ts",
   "data-stamps": "site/dist/data-stamps.json",
-  "site-check-bare-errors": "fail"
+  "site-check-bare-errors": "fail",
+  "site-bar": true
 }
