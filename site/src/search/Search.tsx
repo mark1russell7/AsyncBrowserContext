@@ -2,11 +2,12 @@ import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 
 import { useNavigate } from "react-router";
 import { memoizePromise, SearchButton as KitSearchButton } from "@mark1russell7/site-pages/react";
 import { search, type SearchEntry, type SearchResult } from "./match";
+import { loadWithSecondTry } from "./second-try";
 import styles from "./Search.module.css";
 
 /**
  * The page loads the index when the reader opens the search the first time, or points to the button.
- * If the load fails, the next use loads the index again.
+ * If the load fails, the open dialog loads the index one more time (refer to `loadWithSecondTry`).
  */
 const loadIndex : () => Promise<SearchEntry[]> = memoizePromise(() => import("virtual:search-index").then(module => module.default));
 
@@ -41,7 +42,7 @@ function SearchDialog({ onClose } : { onClose() : void }) {
 
     useEffect(() => {
         dialog.current?.showModal();
-        loadIndex().then(setEntries, () => setFailed(true));
+        loadWithSecondTry(loadIndex).then(setEntries, () => setFailed(true));
     }, []);
 
     const results = useMemo(() => (entries === undefined ? [] : search(entries, query)), [entries, query]);
