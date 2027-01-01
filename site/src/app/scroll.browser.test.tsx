@@ -1,5 +1,5 @@
 import "../styles/global.css";
-import { createMemoryPreferenceStore } from "@mark1russell7/site-pages/react";
+import { createMemoryPreferenceStore, mountApp } from "@mark1russell7/site-pages/react";
 import { createRoot, type Root } from "react-dom/client";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -10,7 +10,6 @@ import probes from "../../public/data/probes.json";
 import { siteContent } from "../content/site-content";
 import { createMemoryDataSource } from "../data/source";
 import type { SiteDataMap } from "../data/types";
-import { mountApp } from "./prerender-handoff";
 import { createAppRoutes } from "./routes";
 import { documentEntryKey, scrollKey, scrollWhenShown } from "./scroll";
 import { siteSections } from "./sections";

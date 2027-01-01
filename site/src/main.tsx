@@ -6,12 +6,12 @@ import "@fontsource-variable/atkinson-hyperlegible-mono/index.css";
 // The fade at the edge of a code block that is wider than its box (the class scroll-cue)
 import "@mark1russell7/site-pages/scroll-cue.css";
 import "./styles/global.css";
+import { mountApp, routePathOf } from "@mark1russell7/site-pages/react";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { createDefaultServices } from "./app/default-services";
-import { mountApp, routePathOf } from "./app/prerender-handoff";
 import { createAppRoutes, routerBasename } from "./app/routes";
 import { SiteProviders } from "./app/SiteProviders";
 import { pathWithoutHtmlFile } from "./lib/page-path";

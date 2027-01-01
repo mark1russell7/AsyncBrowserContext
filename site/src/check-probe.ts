@@ -13,8 +13,8 @@
 declare const check: (name: string, ok: unknown, detail?: unknown) => boolean;
 declare const until: <T>(fn: () => T | Promise<T>, ms?: number) => Promise<T>;
 declare const $: (selector: string) => Element | null;
-declare const $$: (selector: string) => Element[];
 declare const click: (target: string | Element) => void;
+declare const button: (within: string | Element, text: string) => HTMLButtonElement;
 
 const ERROR = '[role="alert"]';
 const DEBUGGER = 'section[aria-label="Context debugger"]';
@@ -24,7 +24,7 @@ const COMPILE = 20_000;
 const editor = (): HTMLTextAreaElement | null => $("textarea") as HTMLTextAreaElement | null;
 const select = (): HTMLSelectElement | null => $("select") as HTMLSelectElement | null;
 /** This function presses the button that starts the code. */
-const start = (): void => click($$("button").find((b) => b.textContent?.trim() === "Run the code") as Element);
+const start = (): void => click(button("main", "Run the code"));
 /** This function writes code into the editor. React reads the value through the setter of the prototype. */
 const write = (value: string): void => {
   const box = editor() as HTMLTextAreaElement;

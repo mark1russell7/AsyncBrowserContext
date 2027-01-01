@@ -1,6 +1,5 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { formatCount, formatDate, formatDateTime, formatMs, formatPercent } from "./format";
-import { memoizePromise } from "./memoize-promise";
 import { pathWithoutHtmlFile } from "./page-path";
 
 describe("format", () => {
@@ -48,19 +47,5 @@ describe("pathWithoutHtmlFile", () => {
         expect(pathWithoutHtmlFile("/AsyncBrowserContext/docs")).toBe("/AsyncBrowserContext/docs");
         expect(pathWithoutHtmlFile("/")).toBe("/");
         expect(pathWithoutHtmlFile("/docs/.html")).toBe("/docs/.html");
-    });
-});
-
-describe("memoizePromise", () => {
-    it("returns the same promise and tries again after a rejection", async () => {
-        const load = vi.fn()
-            .mockRejectedValueOnce(new Error("first"))
-            .mockResolvedValue("ok");
-        const memo = memoizePromise(load);
-        await expect(memo()).rejects.toThrow("first");
-        const second = memo();
-        expect(memo()).toBe(second);
-        await expect(second).resolves.toBe("ok");
-        expect(load).toHaveBeenCalledTimes(2);
     });
 });

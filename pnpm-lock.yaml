@@ -99,8 +99,8 @@ importers:
         specifier: ^0.6.1
         version: 0.6.1(zod@4.6.7)
       '@mark1russell7/site-pages':
-        specifier: ^0.14.2
-        version: 0.14.2(@types/react@19.3.4)(react@19.3.1)
+        specifier: ^0.14.4
+        version: 0.14.5(@types/react@19.3.4)(react@19.3.1)
       '@observablehq/plot':
         specifier: ^0.6.17
         version: 0.6.19
@@ -1098,8 +1098,8 @@ packages:
       zod:
         optional: true
 
-  '@mark1russell7/site-pages@0.14.2':
-    resolution: {integrity: sha512-b8BmsMbFuRtegEFCsVk0G6pqav7ShKB/HH87oy4kbgIM720tS++LvFtWCG5cIf3Ww/ldwqnRlQsLcMUWaLKc+A==}
+  '@mark1russell7/site-pages@0.14.5':
+    resolution: {integrity: sha512-oqC73kR9FleU6P7TwkFtXoOS+SfSUoDV/pMhvvOR2oBM6Jt6lI+sRnb09equxxfOdVbAP1pb9U+jy99c8wYYLA==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -4184,7 +4184,7 @@ snapshots:
       ws: 8.23.4
       zod: 4.6.7
 
-  '@mark1russell7/site-pages@0.14.2(@types/react@19.3.4)(react@19.3.1)':
+  '@mark1russell7/site-pages@0.14.5(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
       '@mark1russell7/files': 0.0.13
       '@mark1russell7/optional': 1.10.1

@@ -52,7 +52,7 @@ export function ogCard(route : StaticRoute, site : SiteFacts, fallbackDescriptio
     };
 }
 
-/** The site mark (refer to `src/app/BrandMark.tsx`), larger. */
+/** The site mark: two frames, one in the other, and a value in the inner frame (also in `public/favicon.svg`). */
 const BRAND_MARK = `<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
     <rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="none" stroke="${COLORS.inkMuted}" stroke-width="1.5"/>
     <rect x="5.5" y="5.5" width="13" height="13" rx="3" fill="none" stroke="${COLORS.ink}" stroke-width="1.5"/>

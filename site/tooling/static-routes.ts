@@ -163,7 +163,7 @@ function sitemapEntries(result : StaticSiteResult) : SitemapEntry[] {
 /**
  * The options of the static site plugin. `404.html` is the app with an empty root element. For an unknown path,
  * GitHub Pages serves this file, and the router shows the page. The app replaces the prerendered HTML with no flash
- * (refer to `src/app/prerender-handoff.ts`). `SITE_PRERENDER=0` builds without Chromium: no page HTML and no images.
+ * (refer to `mountApp` of the site kit). `SITE_PRERENDER=0` builds without Chromium: no page HTML and no images.
  */
 export const STATIC_SITE : StaticSiteOptions = {
     name : "abc-site:static-site",
