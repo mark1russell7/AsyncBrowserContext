@@ -3,8 +3,8 @@ import { Outlet, ScrollRestoration, useLocation } from "react-router";
 import { getHandoffState, subscribeHandoff } from "./prerender-handoff";
 import { RouterSiteLinks } from "./site-links";
 import { documentEntryKey, scrollKey, useScrollToHashTarget } from "./scroll";
+import { SectionLinks } from "./SectionLinks";
 import { SiteFooter } from "./SiteFooter";
-import { SiteHeader } from "./SiteHeader";
 import styles from "./RootLayout.module.css";
 
 // Give the history entry of this document load its scroll key before a navigation can occur (refer to scroll.ts).
@@ -60,19 +60,24 @@ function SiteScrollRestoration({ afterSwap } : { afterSwap : boolean }) {
     );
 }
 
-/** The frame of every page: skip link, header, main content and footer. */
+/**
+ * The frame of every page: the links to the sections and the content in `main`, and the footer. The build writes the shared
+ * site bar above it, with a skip link to `main`. The skip link here goes past the links to the sections.
+ */
 export function RootLayout() {
     const handoff = useSyncExternalStore(subscribeHandoff, getHandoffState, getHandoffState);
     useScrollToHashTarget();
     return (
         <RouterSiteLinks>
             <div className={styles["shell"]}>
-                <a className={styles["skip"]} href="#main">Skip to the content</a>
-                <SiteHeader />
                 <main id="main" className={styles["main"]} tabIndex={-1}>
-                    <Suspense fallback={<p className={styles["loading"]} aria-busy="true" data-loading="">Loading the page.</p>}>
-                        <Outlet />
-                    </Suspense>
+                    <a className={styles["skip"]} href="#page-content">Skip the links to the sections</a>
+                    <SectionLinks />
+                    <div id="page-content" className={styles["content"]} tabIndex={-1}>
+                        <Suspense fallback={<p className={styles["loading"]} aria-busy="true" data-loading="">Loading the page.</p>}>
+                            <Outlet />
+                        </Suspense>
+                    </div>
                 </main>
                 <SiteFooter />
                 <RouteAnnouncer />

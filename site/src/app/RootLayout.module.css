@@ -14,20 +14,31 @@
     background: var(--color-accent);
     color: var(--color-surface);
     font-weight: 700;
-    transform: translateY(-200%);
+}
+
+/* The link is hidden until it has the focus. It stays in place, so it is not over the site bar. */
+.skip:not(:focus) {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 
 .skip:focus {
-    transform: none;
     color: var(--color-surface);
 }
 
+/* The skip link shows at the start of `main`, below the site bar */
 .main {
+    position: relative;
     flex: 1;
     width: 100%;
 }
 
-.main:focus {
+.main:focus,
+.content:focus {
     outline: none;
 }
 

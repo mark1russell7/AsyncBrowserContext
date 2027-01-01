@@ -76,28 +76,26 @@ async function renderPath(path : string) : Promise<void> {
 describe("site routes", () => {
     it.each([...APP_PATHS, ...CONTENT_PATHS])("renders %s without errors", async (path) => {
         await renderPath(path);
-        expect(container.querySelector("header nav[aria-label='Main']")).not.toBeNull();
+        expect(container.querySelector("main nav[aria-label='Main']")).not.toBeNull();
         expect(container.querySelector("main h1")?.textContent?.trim()).not.toBe("");
         expect(problems).toEqual([]);
     });
 
-    it("closes the menu with the Escape key and with a click outside, and writes the height of the header", async () => {
+    it("closes the menu with the Escape key and with a click outside", async () => {
         await renderPath("/");
-        const header = container.querySelector("header");
-        const menu = container.querySelector<HTMLButtonElement>("header nav button[aria-expanded]");
-        if (!header || !menu) throw new Error("No header or no menu button");
-        expect(document.documentElement.style.getPropertyValue("--header-height")).toBe(`${Math.ceil(header.getBoundingClientRect().height)}px`);
+        const menu = container.querySelector<HTMLButtonElement>("main nav button[aria-expanded]");
+        if (!menu) throw new Error("No menu button");
 
         menu.click();
         await vi.waitFor(() => expect(menu.getAttribute("aria-expanded")).toBe("true"));
-        container.querySelector<HTMLAnchorElement>("header nav a")?.focus();
+        container.querySelector<HTMLAnchorElement>("main nav a")?.focus();
         document.dispatchEvent(new KeyboardEvent("keydown", { key : "Escape", bubbles : true }));
         await vi.waitFor(() => expect(menu.getAttribute("aria-expanded")).toBe("false"));
         expect(document.activeElement).toBe(menu);
 
         menu.click();
         await vi.waitFor(() => expect(menu.getAttribute("aria-expanded")).toBe("true"));
-        container.querySelector("main")?.dispatchEvent(new PointerEvent("pointerdown", { bubbles : true }));
+        container.querySelector("#page-content")?.dispatchEvent(new PointerEvent("pointerdown", { bubbles : true }));
         await vi.waitFor(() => expect(menu.getAttribute("aria-expanded")).toBe("false"));
         expect(problems).toEqual([]);
     });

@@ -137,7 +137,7 @@ function SearchDialog({ onClose } : { onClose() : void }) {
     );
 }
 
-/** The search button of the header. Ctrl+K, Cmd+K or the "/" key also opens the search. */
+/** The search button. Ctrl+K, Cmd+K or the "/" key also opens the search. */
 export function SearchButton() {
     const [open, setOpen] = useState(false);
     useEffect(() => {
