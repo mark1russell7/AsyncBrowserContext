@@ -15,11 +15,12 @@ function sourceFiles(folder : string) : string[] {
     });
 }
 
-/** The functions of `@mark1russell7/site-pages` and its entries `/mdx` and `/vite`. A copy in this package is a defect: the fix is a change of the home. */
+/** The functions of `@mark1russell7/site-pages` and its entries `/mdx`, `/vite` and `/react`. A copy in this package is a defect: the fix is a change of the home. */
 const HOME_FUNCTIONS = [
     "extractFrontmatter", "isFrontmatterRequest", "mdxFrontmatterPlugin", "collectToc", "expressionText", "rehypeExportToc",
     "parseFenceMeta", "remarkMermaid", "replaceMermaidFences", "readPageTrees", "pageText", "searchText", "CODE_THEMES", "SEARCH_INDEX_ID",
     "folderRedirects", "redirectHtml", "readContentFiles", "contentSearchIndex", "mdxPlugins", "codeTokenLines", "BROWSER_API",
+    "mountApp", "routePathOf", "whenReady", "findCounterpart", "getHandoffState", "subscribeHandoff", "PRERENDERED_ATTRIBUTE", "ErrorBoundary", "memoizePromise",
 ];
 
 // The tests of the library have their own address of the browser API server, because the root package has no dependency on the home.
@@ -38,7 +39,7 @@ describe("the build tools of the pages", () => {
     });
 
     it.each(HOME_FUNCTIONS)("%s is not defined in this package: it comes from the home", name => {
-        const definition = new RegExp(`\\b(?:function|const|let)\\s+${name}\\b`);
+        const definition = new RegExp(`\\b(?:function|const|let|class)\\s+${name}\\b`);
         expect(files.filter(file => definition.test(readFileSync(file, "utf8"))).map(file => relative(SITE, file))).toEqual([]);
     });
 });

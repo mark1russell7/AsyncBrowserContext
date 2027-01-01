@@ -1,6 +1,6 @@
+import { getHandoffState, subscribeHandoff } from "@mark1russell7/site-pages/react";
 import { Suspense, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Outlet, ScrollRestoration, useLocation } from "react-router";
-import { getHandoffState, subscribeHandoff } from "./prerender-handoff";
 import { RouterSiteLinks } from "./site-links";
 import { documentEntryKey, scrollKey, useScrollToHashTarget } from "./scroll";
 import { SectionLinks } from "./SectionLinks";

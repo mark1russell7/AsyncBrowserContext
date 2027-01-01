@@ -1,6 +1,5 @@
-import { Callout, PageFooter, SectionSidebar, TableOfContents, useContentRegistry } from "@mark1russell7/site-pages/react";
+import { Callout, ErrorBoundary, PageFooter, SectionSidebar, TableOfContents, useContentRegistry } from "@mark1russell7/site-pages/react";
 import { Suspense, use } from "react";
-import { ErrorBoundary } from "../../components/ErrorBoundary";
 import { useMdxComponents } from "../../mdx/MdxComponentsContext";
 import { SITE_NAME } from "../../app/site";
 import type { ContentModule, ContentPage, PageMeta } from "../types";

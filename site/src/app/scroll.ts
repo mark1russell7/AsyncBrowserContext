@@ -1,6 +1,6 @@
+import { getHandoffState } from "@mark1russell7/site-pages/react";
 import { useEffect, useRef } from "react";
 import { useLocation, useNavigationType, type Location } from "react-router";
-import { getHandoffState } from "./prerender-handoff";
 
 /** The property of `history.state` with the key of the history entry of the document load. */
 const ENTRY_KEY = "abcEntry";

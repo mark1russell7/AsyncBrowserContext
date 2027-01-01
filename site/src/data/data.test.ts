@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { createHttpDataSource, createMemoryDataSource } from "./source";
 import type { SiteDataName } from "./types";
 import { validateDataFile } from "./validate";
@@ -84,7 +84,9 @@ describe("data sources", () => {
         expect(urls).toEqual(["/AsyncBrowserContext/data/probes.json"]);
     });
 
-    it("gives an error for a failed load, and loads the file again at the next use", async () => {
+    it("gives an error for a failed load, keeps it for one second, and then loads the file again", async () => {
+        vi.useFakeTimers();
+        onTestFinished(() => { vi.useRealTimers(); });
         let attempts = 0;
         const source = createHttpDataSource("/", () => {
             attempts++;
@@ -93,6 +95,10 @@ describe("data sources", () => {
                 : { ok : true, status : 200, json : () => Promise.resolve(bench as unknown) });
         });
         await expect(source.load("bench")).rejects.toThrow("HTTP 404");
+        // A component that reads the error with `use()` gets the same promise, so the load does not start again with no end
+        await expect(source.load("bench")).rejects.toThrow("HTTP 404");
+        expect(attempts).toBe(1);
+        vi.advanceTimersByTime(1000);
         await expect(source.load("bench")).resolves.toMatchObject({ rows : bench.rows });
     });
 

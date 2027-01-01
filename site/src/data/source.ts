@@ -1,4 +1,4 @@
-import { memoizePromise } from "../lib/memoize-promise";
+import { memoizePromiseByKey } from "@mark1russell7/site-pages/react";
 import type { SiteDataMap, SiteDataName } from "./types";
 import { validateDataFile } from "./validate";
 
@@ -11,26 +11,17 @@ type Fetch = (url : string) => Promise<{ ok : boolean; status : number; json() :
 
 /**
  * This function makes a source that loads `data/<name>.json` below the base
- * URL of the site. It loads each file one time. If a load fails, the next
- * use loads the file again.
+ * URL of the site. It loads each file one time. If a load fails, a use after
+ * one second loads the file again (refer to `memoizePromiseByKey` of the site kit).
  */
 export function createHttpDataSource(baseUrl : string, fetchFile : Fetch = (url) => fetch(url)) : SiteDataSource {
     const base = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
-    const loaders = new Map<SiteDataName, () => Promise<unknown>>();
-    return {
-        load<K extends SiteDataName>(name : K) : Promise<SiteDataMap[K]> {
-            let loader = loaders.get(name);
-            if (loader === undefined) {
-                loader = memoizePromise(async () => {
-                    const response = await fetchFile(`${base}data/${name}.json`);
-                    if (!response.ok) throw new Error(`The file data/${name}.json did not load (HTTP ${response.status}).`);
-                    return validateDataFile(name, await response.json());
-                });
-                loaders.set(name, loader);
-            }
-            return loader() as Promise<SiteDataMap[K]>;
-        },
-    };
+    const load = memoizePromiseByKey(async (name : SiteDataName) => {
+        const response = await fetchFile(`${base}data/${name}.json`);
+        if (!response.ok) throw new Error(`The file data/${name}.json did not load (HTTP ${response.status}).`);
+        return validateDataFile(name, await response.json()) as SiteDataMap[SiteDataName];
+    });
+    return { load : <K extends SiteDataName>(name : K) => load(name) as Promise<SiteDataMap[K]> };
 }
 
 /** This function makes a source from data in memory, for tests. A missing file gives an error. */

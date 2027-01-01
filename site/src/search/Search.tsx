@@ -1,7 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useNavigate } from "react-router";
-import { SearchButton as KitSearchButton } from "@mark1russell7/site-pages/react";
-import { memoizePromise } from "../lib/memoize-promise";
+import { memoizePromise, SearchButton as KitSearchButton } from "@mark1russell7/site-pages/react";
 import { search, type SearchEntry, type SearchResult } from "./match";
 import styles from "./Search.module.css";
 

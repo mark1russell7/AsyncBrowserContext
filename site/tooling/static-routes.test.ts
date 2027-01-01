@@ -3,8 +3,7 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { colorTokens, folderRedirects, headTags, PRERENDERED_ATTRIBUTE, redirectHtml, staticSitePlugin } from "@mark1russell7/site-pages";
-import { PRERENDERED_ATTRIBUTE as APP_PRERENDERED_ATTRIBUTE } from "../src/lib/readiness";
+import { colorTokens, folderRedirects, headTags, redirectHtml, staticSitePlugin } from "@mark1russell7/site-pages";
 import { contentRoutes, homeRoute, readingRoutes, siteFacts, siteHeadOptions, siteRoutes, STATIC_SITE, type SiteRoute } from "./static-routes";
 
 const TEMPLATE = `<!doctype html><html><head><meta name="description" content="The site &amp; more." /><title>async-browser-context: AsyncLocalStorage for browsers</title></head><body><div id="root"></div></body></html>`;
@@ -163,10 +162,5 @@ describe("static site", () => {
         expect(tokens).toContainEqual(["#2a78d6", "--series-1"]);
         expect(tokens).toContainEqual(["#2346c4", "--color-accent"]);
         expect(new Set(tokens.map(([color]) => color)).size).toBe(tokens.length);
-    });
-
-    // The app finds the HTML of the build through this attribute (refer to `src/app/prerender-handoff.ts`).
-    it("marks a prerendered page with the attribute that the app reads", () => {
-        expect(APP_PRERENDERED_ATTRIBUTE).toBe(PRERENDERED_ATTRIBUTE);
     });
 });
