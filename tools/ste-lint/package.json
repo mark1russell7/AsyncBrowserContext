@@ -5,6 +5,6 @@
   "description": "The STE linter of this repository. It comes from the lag project (github.com/mark1russell7/lag, packages/ste-lint, commit 1460848bc13e), with its tests and local changes. The root script lint:ste starts src/cli.ts with tsx, and test:ste-lint starts the tests.",
   "type": "module",
   "dependencies": {
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.0"
   }
 }
