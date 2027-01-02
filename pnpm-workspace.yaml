@@ -8,6 +8,14 @@ minimumReleaseAgeExclude:
   - "@mark1russell7/*"
   - "@procedures/*"
 
+# The install scripts of the dependencies, which pnpm 11 and later examine: an install fails on a script with no entry
+# here. pnpm 10 did not start these scripts, and nothing here needs them.
+allowBuilds:
+  # Its install script only makes the start of its command faster.
+  esbuild: false
+  # Its install script only checks the native package, which pnpm installs as an optional dependency.
+  "@swc/core": false
+
 # Fixed versions for the advisories of transitive dependencies (roadmap item C13 of otel-ts).
 # @stryker-mutator/core pins minimatch ~10.2.4, typed-rest-client pins qs 6.15.1, and no 10.x of minimatch has the fix.
 # The Mutation testing workflow runs Stryker on these versions.

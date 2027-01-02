@@ -31,6 +31,16 @@ export function plainVersion(version : string) : string {
     return start === -1 ? version : version.slice(0, start);
 }
 
+/**
+ * This function gives the lines of the document that holds the dependencies of the repository. pnpm 12 writes two YAML
+ * documents in `pnpm-lock.yaml`: the first one holds pnpm itself, and the last one holds the dependencies. The file of
+ * an earlier pnpm version has one document.
+ */
+function documentLines(lock : string) : readonly string[] {
+    const lines = lock.split("\n");
+    return lines.slice(lines.lastIndexOf("---") + 1);
+}
+
 /** This function gives the lines of a top-level section of the lockfile, with no header line. */
 function sectionLines(lines : readonly string[], header : string) : readonly string[] {
     const start = lines.indexOf(`${header}:`);
@@ -55,7 +65,7 @@ function blockLines(lines : readonly string[], indent : number, key : string) : 
 
 /** This function gives the resolved version of a direct dependency of the root importer, with its peer suffix. */
 export function importerVersion(lock : string, name : string) : string | undefined {
-    const root = blockLines(sectionLines(lock.split("\n"), "importers"), 2, ".");
+    const root = blockLines(sectionLines(documentLines(lock), "importers"), 2, ".");
     for (const group of ["dependencies", "devDependencies", "optionalDependencies"]) {
         const entry = blockLines(blockLines(root, 4, group), 6, name);
         const line = entry.find((text) => text.trim().startsWith("version:"));
@@ -68,7 +78,7 @@ export function importerVersion(lock : string, name : string) : string | undefin
 
 /** This function gives the dependencies of a snapshot (`<name>@<version>`) as a map of names to plain versions. */
 export function snapshotDependencies(lock : string, key : string) : ReadonlyMap<string, string> {
-    const entry = blockLines(sectionLines(lock.split("\n"), "snapshots"), 2, key);
+    const entry = blockLines(sectionLines(documentLines(lock), "snapshots"), 2, key);
     const result = new Map<string, string>();
     for (const group of ["dependencies", "optionalDependencies"]) {
         for (const line of blockLines(entry, 4, group)) {
