@@ -16,7 +16,7 @@
     "@mark1russell7/quantity": "^0.6.1",
     "@mark1russell7/site-pages": "^0.14.4",
     "@observablehq/plot": "^0.6.17",
-    "mermaid": "^12.3.0",
+    "mermaid": "^13.0.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-router": "^8.4.0"
